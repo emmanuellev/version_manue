@@ -26,7 +26,7 @@ export default function Carnet({ state, update, go, reward }: Props) {
 
   return (
     <div className="fade-in">
-      <div className="top"><h1 style={{ margin: 0 }}>Mon carnet</h1><button className="btn lien" onClick={() => go({ name: 'apropos' })}>À propos</button></div>
+      <div className="top"><h1 style={{ margin: 0 }}>Mon carnet</h1><span><button className="btn lien" onClick={() => go({ name: 'intro' })}>Comment ça marche</button><button className="btn lien" onClick={() => go({ name: 'apropos' })}>À propos</button></span></div>
 
       {id ? (
         <div className="card identity">

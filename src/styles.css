@@ -254,3 +254,21 @@ input[type=range] { width: 100%; accent-color: var(--terracotta); }
 .stats div { background: var(--blanc); border-radius: 18px; padding: 12px 6px; text-align: center; box-shadow: var(--ombre); }
 .stats strong { display: block; font: 700 1.5rem 'Fraunces', serif; color: var(--terracotta); }
 .stats span { font-size: .75rem; color: var(--texte-doux); font-weight: 700; }
+
+/* --- Intro & guide --- */
+.flow { display: flex; flex-direction: column; align-items: stretch; margin: 14px 0; }
+.flow-step { display: flex; gap: 12px; align-items: flex-start; border-radius: 18px; padding: 12px 14px; }
+.flow-step.rose { background: var(--rose); } .flow-step.sauge { background: var(--sauge); } .flow-step.soleil { background: var(--soleil-clair); }
+.flow-n { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--blanc); font: 700 1rem 'Fraunces', serif; color: var(--terracotta-fonce); }
+.flow-arrow { text-align: center; color: var(--terracotta); font-weight: 800; line-height: 1.6; }
+.howto { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+.howto > div { display: flex; gap: 12px; align-items: flex-start; background: var(--blanc); border-radius: 18px; padding: 12px 14px; box-shadow: var(--ombre); }
+.howto-ico { font-size: 1.6rem; line-height: 1.2; flex: none; }
+.aide { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--peche); background: var(--blanc); color: var(--terracotta); font: 800 1rem 'Nunito'; cursor: pointer; }
+.card.guide { background: var(--blanc); border: 2px solid var(--peche); }
+.guide-list { list-style: none; padding: 0; margin: 0 0 14px; display: flex; flex-direction: column; gap: 8px; }
+.guide-list li { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 14px; }
+.guide-list li.actuel { background: var(--peche); }
+.guide-list li.fait { opacity: .6; }
+.guide-n { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--creme-2); font-weight: 800; color: var(--terracotta-fonce); }
+.guide-list li.fait .guide-n { background: var(--terracotta); color: #fff; }

@@ -11,6 +11,7 @@ export type Screen =
   | { name: 'terrain' }
   | { name: 'sos' }
   | { name: 'apropos' }
+  | { name: 'intro' }
 
 export interface Props {
   state: State

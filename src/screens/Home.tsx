@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { CARDS } from '../data/content'
 import { levelOf, statementOfDay, today, uid } from '../store'
 import { Sun } from '../ui'
-import { nextStage } from './Parcours'
+import { nextStage, STAGES } from './Parcours'
 import type { Props } from './types'
 
 const KIND_LABEL = { question: 'Question', defi: 'Mini-défi', eclairage: 'Éclairage' }
@@ -68,21 +68,34 @@ export default function Home(p: Props) {
 
   return (
     <div className="fade-in">
-      <h1>{greeting()} {state.name} ☀</h1>
+      <div className="top" style={{ marginBottom: 4 }}>
+        <h1 style={{ margin: 0 }}>{greeting()} {state.name} ☀</h1>
+        <button className="aide" onClick={() => go({ name: 'intro' })} aria-label="Comment ça marche">?</button>
+      </div>
+
+      {stage && (
+        <div className="card guide">
+          <span className="tag">Par où commencer · {STAGES.filter(s => s.done(state)).length}/4</span>
+          <h3 style={{ marginBottom: 10 }}>{STAGES.some(s => s.done(state)) ? 'Continue ton parcours' : 'Bienvenue ! Voici ton chemin'}</h3>
+          <ol className="guide-list">
+            {STAGES.map(s => (
+              <li key={s.n} className={s.done(state) ? 'fait' : s.n === stage.n ? 'actuel' : ''}>
+                <span className="guide-n">{s.done(state) ? '✔' : s.n}</span>
+                <span><strong>{s.title}</strong> · {s.subtitle} <span className="muted small">({s.duree})</span></span>
+              </li>
+            ))}
+          </ol>
+          <button className="btn" onClick={() => go(stage.screen)}>{STAGES.some(s => s.done(state)) ? `Étape ${stage.n} : ${stage.title}` : 'Commencer (5 min)'}</button>
+          <p className="small muted" style={{ margin: '10px 0 0' }}>En attendant, tu peux déjà tirer ta carte du jour et noter tes votes plus bas.</p>
+        </div>
+      )}
 
       {statement ? (
         <div className="card identity">
           <span className="tag">Aujourd'hui, j'incarne</span>
           <h2 style={{ margin: 0 }}>{statement}</h2>
         </div>
-      ) : (
-        <div className="card identity">
-          <span className="tag">Le cœur de l'app</span>
-          <h2>Qui choisis-tu de devenir ?</h2>
-          <p>On ne réussit pas un objectif à la force de la volonté. On devient la personne pour qui c'est normal.</p>
-          <button className="btn" onClick={() => go({ name: 'identite' })}>Créer ma future moi</button>
-        </div>
-      )}
+      ) : null}
 
       <button className="sos" onClick={() => go({ name: 'sos' })}>
         <span className="sos-ico">🌊</span>
@@ -90,6 +103,7 @@ export default function Home(p: Props) {
       </button>
 
       <h2>Mes votes du jour</h2>
+      <p className="small muted" style={{ marginTop: -4 }}>Chaque action faite comme ta future toi est un vote pour elle. Plus tu votes, plus ton soleil grandit.</p>
       {state.recipe && (
         <div className="card sauge">
           <span className="tag">Mon vote quotidien</span>
@@ -160,14 +174,6 @@ export default function Home(p: Props) {
         </div>
       </div>
 
-      {stage && (
-        <div className="card peche">
-          <span className="tag">Ton parcours · étape {stage.n}</span>
-          <h3>{stage.title} : {stage.subtitle}</h3>
-          <p>{stage.teaser}</p>
-          <button className="btn" onClick={() => go(stage.screen)}>J'y vais</button>
-        </div>
-      )}
     </div>
   )
 }

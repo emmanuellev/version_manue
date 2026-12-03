@@ -3,6 +3,7 @@ import type { Props, Screen } from './types'
 
 interface Stage {
   n: number
+  duree: string
   title: string
   subtitle: string
   teaser: string
@@ -13,22 +14,22 @@ interface Stage {
 
 export const STAGES: Stage[] = [
   {
-    n: 1, title: 'Retrouver', subtitle: 'Le tri des valeurs', color: 'soleil',
+    n: 1, duree: '5 min', title: 'Retrouver', subtitle: 'Le tri des valeurs', color: 'soleil',
     teaser: "Faire le tri entre ce qui est toi, et ce qu'on t'a appris à être. Ta future toi se construit sur tes vraies valeurs.",
     screen: { name: 'valeurs' }, done: s => s.coreValues.length > 0,
   },
   {
-    n: 2, title: 'Démêler', subtitle: 'Le labo « je suis comme ça »', color: 'lilas',
+    n: 2, duree: '5 min', title: 'Démêler', subtitle: 'Le labo « je suis comme ça »', color: 'lilas',
     teaser: "Ton ancienne identité tient dans quelques phrases. On les regarde en face, gentiment mais sans détour.",
     screen: { name: 'croyance' }, done: s => s.beliefs.length > 0,
   },
   {
-    n: 3, title: 'Incarner', subtitle: 'Ma future moi', color: 'rose',
+    n: 3, duree: '10 min', title: 'Incarner', subtitle: 'Ma future moi', color: 'rose',
     teaser: "Qui choisis-tu de devenir ? Sa journée, ses réflexes, ses phrases « je suis une femme qui… », et la lettre qu'elle t'écrit.",
     screen: { name: 'identite' }, done: s => !!s.identity,
   },
   {
-    n: 4, title: 'Préparer le terrain', subtitle: 'Moments critiques & environnement', color: 'sauge',
+    n: 4, duree: '10 min', title: 'Préparer le terrain', subtitle: 'Moments critiques & environnement', color: 'sauge',
     teaser: "Tes moments où tu lâches, tes plans « si… alors… », ton environnement, et ton vote quotidien. Pour ne plus compter sur la volonté.",
     screen: { name: 'terrain' }, done: s => !!s.recipe,
   },
@@ -52,7 +53,7 @@ export default function Parcours({ state, go }: Props) {
               <span className="num">{done ? '✔' : st.n}</span>
               <span>
                 <h3 style={{ margin: 0 }}>{st.title}</h3>
-                <span style={{ fontWeight: 700 }}>{st.subtitle}{next?.n === st.n ? ' · à faire maintenant' : ''}</span>
+                <span style={{ fontWeight: 700 }}>{st.subtitle} · {st.duree}{next?.n === st.n ? ' · à faire maintenant' : ''}</span>
                 <span className="small" style={{ display: 'block' }}>{done ? 'Fait. Touche pour revoir ou mettre à jour.' : st.teaser}</span>
               </span>
             </button>

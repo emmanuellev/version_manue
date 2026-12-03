@@ -54,6 +54,7 @@ export default function App() {
     case 'sos': body = <Sos {...props} />; break
     case 'comprendre': body = <Comprendre {...props} />; break
     case 'apropos': body = <APropos {...props} reset={reset} />; break
+    case 'intro': return <div className="app"><Onboarding {...props} replay /></div>
   }
 
   return (
