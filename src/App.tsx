@@ -5,16 +5,19 @@ import APropos from './screens/APropos'
 import Carnet from './screens/Carnet'
 import Croyance from './screens/Croyance'
 import Home from './screens/Home'
-import Objectif from './screens/Objectif'
+import Identite from './screens/Identite'
+import Terrain from './screens/Terrain'
+import Sos from './screens/Sos'
+import Comprendre from './screens/Comprendre'
 import Onboarding from './screens/Onboarding'
 import Parcours from './screens/Parcours'
 import Valeurs from './screens/Valeurs'
-import Woop from './screens/Woop'
 import type { Props, Screen } from './screens/types'
 
-const TABS: { name: 'home' | 'parcours' | 'carnet'; label: string; ico: string }[] = [
+const TABS: { name: 'home' | 'parcours' | 'comprendre' | 'carnet'; label: string; ico: string }[] = [
   { name: 'home', label: "Aujourd'hui", ico: '☀' },
   { name: 'parcours', label: 'Parcours', ico: '🧭' },
+  { name: 'comprendre', label: 'Cerveau', ico: '🧠' },
   { name: 'carnet', label: 'Carnet', ico: '📖' },
 ]
 
@@ -27,7 +30,7 @@ export default function App() {
 
   const reward: Props['reward'] = (points, msg, confetti = false) => {
     update(s => ({ ...s, eclats: s.eclats + points }))
-    setToast({ id: Date.now(), msg: `+${points} ☀ · ${msg}`, confetti })
+    setToast({ id: Date.now(), msg: `+${points} 🗳 · ${msg}`, confetti })
   }
   useEffect(() => {
     if (!toast) return
@@ -46,8 +49,10 @@ export default function App() {
     case 'carnet': body = <Carnet {...props} />; break
     case 'valeurs': body = <Valeurs {...props} />; break
     case 'croyance': body = <Croyance {...props} />; break
-    case 'objectif': body = <Objectif {...props} />; break
-    case 'woop': body = <Woop {...props} goalId={screen.goalId} />; break
+    case 'identite': body = <Identite {...props} />; break
+    case 'terrain': body = <Terrain {...props} />; break
+    case 'sos': body = <Sos {...props} />; break
+    case 'comprendre': body = <Comprendre {...props} />; break
     case 'apropos': body = <APropos {...props} reset={reset} />; break
   }
 
@@ -56,13 +61,13 @@ export default function App() {
       {body}
       {toast && <div className="toast" key={toast.id}>{toast.msg}</div>}
       {toast?.confetti && <Confetti seed={toast.id} />}
-      <nav className="nav">
+      {screen.name !== 'sos' && <nav className="nav">
         {TABS.map(t => (
           <button key={t.name} className={screen.name === t.name ? 'on' : ''} onClick={() => setScreen({ name: t.name } as Screen)}>
             <span className="ico">{t.ico}</span>{t.label}
           </button>
         ))}
-      </nav>
+      </nav>}
     </div>
   )
 }

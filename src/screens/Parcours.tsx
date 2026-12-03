@@ -14,65 +14,55 @@ interface Stage {
 export const STAGES: Stage[] = [
   {
     n: 1, title: 'Retrouver', subtitle: 'Le tri des valeurs', color: 'soleil',
-    teaser: "Un jeu de cartes pour faire le tri entre ce qui est toi, et ce qu'on t'a appris à être.",
+    teaser: "Faire le tri entre ce qui est toi, et ce qu'on t'a appris à être. Ta future toi se construit sur tes vraies valeurs.",
     screen: { name: 'valeurs' }, done: s => s.coreValues.length > 0,
   },
   {
     n: 2, title: 'Démêler', subtitle: 'Le labo « je suis comme ça »', color: 'lilas',
-    teaser: "On prend une phrase qui t'enferme, et on la regarde en face. Gentiment, mais sans détour.",
+    teaser: "Ton ancienne identité tient dans quelques phrases. On les regarde en face, gentiment mais sans détour.",
     screen: { name: 'croyance' }, done: s => s.beliefs.length > 0,
   },
   {
-    n: 3, title: 'Choisir', subtitle: 'Le test de la vraie envie', color: 'rose',
-    teaser: "Ton objectif vient-il de toi, ou du « il faudrait » ? On vérifie avant de foncer.",
-    screen: { name: 'objectif' }, done: s => s.goals.length > 0,
+    n: 3, title: 'Incarner', subtitle: 'Ma future moi', color: 'rose',
+    teaser: "Qui choisis-tu de devenir ? Sa journée, ses réflexes, ses phrases « je suis une femme qui… », et la lettre qu'elle t'écrit.",
+    screen: { name: 'identite' }, done: s => !!s.identity,
   },
   {
-    n: 4, title: 'Oser', subtitle: 'Ton plan et ton mini-pas', color: 'sauge',
-    teaser: "Ton obstacle intérieur, ton plan « si… alors… », et un pas tellement petit que tu ne peux pas échouer.",
-    screen: { name: 'objectif' }, done: s => s.goals.some(g => !!g.recipe),
+    n: 4, title: 'Préparer le terrain', subtitle: 'Moments critiques & environnement', color: 'sauge',
+    teaser: "Tes moments où tu lâches, tes plans « si… alors… », ton environnement, et ton vote quotidien. Pour ne plus compter sur la volonté.",
+    screen: { name: 'terrain' }, done: s => !!s.recipe,
   },
 ]
 
 export function nextStage(s: State) {
-  const st = STAGES.find(x => !x.done(s))
-  if (!st) return undefined
-  if (st.n === 4) {
-    const g = s.goals.find(g => !g.recipe)
-    if (g) return { ...st, screen: { name: 'woop', goalId: g.id } as Screen }
-  }
-  return st
+  return STAGES.find(x => !x.done(s))
 }
 
 export default function Parcours({ state, go }: Props) {
-  const firstOpen = STAGES.findIndex(x => !x.done(state))
-  const allDone = firstOpen === -1
+  const next = nextStage(state)
   return (
     <div className="fade-in">
       <h1>Ton parcours</h1>
-      <p className="muted">Quatre étapes pour passer de « je m'adapte » à « je choisis ». Tu peux les refaire autant que tu veux : on change, et c'est le but.</p>
-      {STAGES.map((st, i) => {
+      <p className="muted">De « je m'adapte » à « je choisis qui je deviens ». Je te conseille l'ordre, mais tu es libre. Tu peux refaire chaque étape quand tu évolues.</p>
+      {STAGES.map(st => {
         const done = st.done(state)
-        const locked = !allDone && i > firstOpen
-        const target = st.n === 4 ? nextStage(state)?.n === 4 ? nextStage(state)!.screen : st.screen : st.screen
         return (
           <div key={st.n} className={`card ${st.color}`}>
-            <button className={`etape ${done ? 'fait' : ''} ${locked ? 'ferme' : ''}`} disabled={locked} onClick={() => go(target)}>
+            <button className={`etape ${done ? 'fait' : ''}`} onClick={() => go(st.screen)}>
               <span className="num">{done ? '✔' : st.n}</span>
               <span>
                 <h3 style={{ margin: 0 }}>{st.title}</h3>
-                <span style={{ fontWeight: 700 }}>{st.subtitle}</span>
-                <span className="small" style={{ display: 'block' }}>{locked ? `🔒 S'ouvre après l'étape ${st.n - 1}` : st.teaser}</span>
+                <span style={{ fontWeight: 700 }}>{st.subtitle}{next?.n === st.n ? ' · à faire maintenant' : ''}</span>
+                <span className="small" style={{ display: 'block' }}>{done ? 'Fait. Touche pour revoir ou mettre à jour.' : st.teaser}</span>
               </span>
             </button>
           </div>
         )
       })}
-      {allDone && (
+      {!next && (
         <div className="card">
-          <h3>Tu as fait tout le parcours 🌞</h3>
-          <p>Maintenant, le vrai travail, c'est le quotidien : ta carte du jour, ton mini-pas. Et quand un nouvel objectif arrive, repasse-le au test de la vraie envie.</p>
-          <button className="btn" onClick={() => go({ name: 'objectif' })}>Tester un nouvel objectif</button>
+          <h3>Tu as tout posé 🌞</h3>
+          <p>Maintenant, le vrai travail se fait au quotidien : tes votes, ta carte du jour, et le bouton « J'ai une envie » dans les moments critiques. Ton cerveau a besoin de répétitions, pas de perfection.</p>
         </div>
       )}
     </div>

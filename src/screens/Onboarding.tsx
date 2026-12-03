@@ -8,12 +8,12 @@ const SLIDES = [
     text: "…que tu ne sais plus très bien ce qui te ressemble. Tu sais ce qu'on attend de toi. Ce que tu veux, toi, c'est plus flou. Ce n'est pas un défaut : c'est une stratégie qui t'a longtemps protégée.",
   },
   {
-    title: 'La réponse est en toi.',
-    text: "Ici, personne ne va te dire qui tu dois être. Je vais te poser les bonnes questions, et tu vas retrouver tes propres réponses. Une carte par jour, des petits jeux, des mini-pas.",
+    title: 'Tu vas choisir qui tu deviens.',
+    text: "La réponse est en toi. Ici, tu crées ta future toi : celle que tu choisis d'incarner, pas celle qu'on attend de toi. Ensuite, chaque petite action devient un vote pour elle.",
   },
   {
     title: 'Et « je suis comme ça » ?',
-    text: "On va en parler. Franchement. Parce que cette phrase-là ferme souvent plus de portes qu'elle n'en explique. Ici pas de série à perdre, pas de culpabilité : chaque fois que tu reviens, ton soleil grandit.",
+    text: "Ce n'est pas ta nature, ce sont des automatismes. Et ton cerveau peut les reprogrammer. Tu vas comprendre comment, et je serai là dans les moments critiques. Pas de série à perdre, pas de culpabilité.",
   },
 ]
 

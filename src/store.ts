@@ -12,31 +12,46 @@ export interface Belief {
   date: string
 }
 
-export interface Step { id: string; text: string; done: boolean; date?: string }
-
-export interface Goal {
-  id: string
-  title: string
-  scores: { externe: number; introjecte: number; identifie: number; intrinseque: number }
-  value?: string
-  woop?: { outcome: string; obstacle: string; plan: string }
-  recipe?: { anchor: string; action: string }
-  log: { date: string; status: 'fait' | 'pas-aujourdhui' }[]
+export interface Identity {
+  domains: string[]
+  vision: string
+  portrait: Record<string, string>
+  statements: string[]
+  choice: { plaire: number; envie: number }
+  letter: string
   date: string
 }
 
-export interface JournalEntry { id: string; date: string; prompt?: string; text: string }
+export interface Plan { id: string; moment: string; response: string }
+export interface EnvItem { id: string; text: string; kind: 'facile' | 'difficile'; done: boolean }
+export interface Vote { id: string; date: string; text: string; source: 'mini' | 'sos' | 'libre' }
+export interface SosEntry {
+  id: string
+  date: string
+  envie: string
+  avant: number
+  besoin: string
+  outcome: 'vote' | 'craque'
+  note: string
+}
 
 export interface State {
   name: string
   onboarded: boolean
-  eclats: number
+  eclats: number // affiché comme « votes pour elle »
   valueSort: Record<string, Pile>
   coreValues: string[]
   beliefs: Belief[]
-  goals: Goal[]
-  journal: JournalEntry[]
+  identity: Identity | null
+  plans: Plan[]
+  environment: EnvItem[]
+  recipe: { anchor: string; action: string } | null
+  miniLog: { date: string; status: 'fait' | 'pas-aujourdhui' }[]
+  votes: Vote[]
+  sos: SosEntry[]
+  journal: { id: string; date: string; prompt?: string; text: string }[]
   card: { date: string; id: string; answered: boolean } | null
+  lessonsRead: string[]
 }
 
 const KEY = 'version_manue:v1'
@@ -48,9 +63,16 @@ export const initialState: State = {
   valueSort: {},
   coreValues: [],
   beliefs: [],
-  goals: [],
+  identity: null,
+  plans: [],
+  environment: [],
+  recipe: null,
+  miniLog: [],
+  votes: [],
+  sos: [],
   journal: [],
   card: null,
+  lessonsRead: [],
 }
 
 function load(): State {
@@ -71,26 +93,33 @@ export function useStore() {
   return { state, update, reset }
 }
 
-export const today = () => new Date().toISOString().slice(0, 10)
+export const today = () => {
+  const d = new Date()
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
 export const uid = () => Math.random().toString(36).slice(2, 10)
 
 export const LEVELS = [
-  { min: 0, name: 'Aube', text: "Tout commence par oser regarder." },
-  { min: 40, name: 'Lever du jour', text: "Quelque chose de toi remonte à la surface." },
-  { min: 100, name: 'Matin clair', text: "Tu commences à te reconnaître." },
-  { min: 180, name: 'Zénith', text: "Tu choisis, au lieu de t'adapter." },
-  { min: 300, name: 'Plein soleil', text: "Ta version prend toute sa place." },
-  { min: 450, name: 'Rayonnante', text: "Tu n'as plus besoin de te faire petite." },
+  { min: 0, name: 'Aube', text: 'Tu commences à la voir.' },
+  { min: 40, name: 'Lever du jour', text: 'Tes premiers votes pour elle.' },
+  { min: 100, name: 'Matin clair', text: 'Elle devient familière.' },
+  { min: 200, name: 'Zénith', text: 'Tu agis comme elle sans y penser.' },
+  { min: 350, name: 'Plein soleil', text: 'Elle et toi, ça se confond.' },
+  { min: 550, name: 'Rayonnante', text: "Ce n'est plus un effort. C'est qui tu es." },
 ]
 
-export function levelOf(eclats: number) {
+export function levelOf(points: number) {
   let i = 0
-  LEVELS.forEach((l, idx) => { if (eclats >= l.min) i = idx })
+  LEVELS.forEach((l, idx) => { if (points >= l.min) i = idx })
   const next = LEVELS[i + 1]
-  const progress = next ? (eclats - LEVELS[i].min) / (next.min - LEVELS[i].min) : 1
+  const progress = next ? (points - LEVELS[i].min) / (next.min - LEVELS[i].min) : 1
   return { index: i, level: LEVELS[i], next, progress }
 }
 
-export function concordance(g: Goal['scores']) {
-  return g.identifie + g.intrinseque - g.externe - g.introjecte
+/** Phrase d'identité du jour : on fait tourner ses phrases, une par jour. */
+export function statementOfDay(s: State) {
+  const list = s.identity?.statements.filter(Boolean) ?? []
+  if (!list.length) return ''
+  const n = Math.floor(Date.now() / 86400000)
+  return list[n % list.length]
 }

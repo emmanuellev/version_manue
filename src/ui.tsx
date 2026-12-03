@@ -70,7 +70,7 @@ export function Top({ onBack, eclats, label = '← Retour' }: { onBack?: () => v
   return (
     <div className="top">
       {onBack ? <button className="back" onClick={onBack}>{label}</button> : <span />}
-      {eclats !== undefined && <span className="eclats-pill">☀ {eclats} éclats</span>}
+      {eclats !== undefined && <span className="eclats-pill">🗳 {eclats} votes</span>}
     </div>
   )
 }

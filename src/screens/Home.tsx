@@ -1,18 +1,12 @@
 import { useState } from 'react'
 import { CARDS } from '../data/content'
-import { levelOf, today, uid, type Goal } from '../store'
+import { levelOf, statementOfDay, today, uid } from '../store'
 import { Sun } from '../ui'
 import { nextStage } from './Parcours'
 import type { Props } from './types'
 
 const KIND_LABEL = { question: 'Question', defi: 'Mini-défi', eclairage: 'Éclairage' }
 const KIND_COLOR = { question: 'peche', defi: 'sauge', eclairage: 'lilas' }
-
-function pickCard(lastIds: string[]) {
-  const pool = CARDS.filter(c => !lastIds.includes(c.id))
-  const list = pool.length ? pool : CARDS
-  return list[Math.floor(Math.random() * list.length)].id
-}
 
 function greeting() {
   const h = new Date().getHours()
@@ -27,11 +21,17 @@ export default function Home(p: Props) {
   const card = state.card?.date === today() ? CARDS.find(c => c.id === state.card!.id) : undefined
   const [open, setOpen] = useState(!!card)
   const [answer, setAnswer] = useState('')
+  const [libre, setLibre] = useState('')
+  const statement = statementOfDay(state)
+  const votesToday = state.votes.filter(v => v.date === today())
+  const stage = nextStage(state)
 
   const draw = () => {
     if (!card) {
-      const recent = state.journal.slice(0, 15).map(j => j.prompt).filter(Boolean) as string[]
-      const id = pickCard(CARDS.filter(c => recent.includes(c.title)).map(c => c.id))
+      const seen = new Set(state.journal.slice(0, 20).map(j => j.prompt))
+      const pool = CARDS.filter(c => !seen.has(c.title))
+      const list = pool.length ? pool : CARDS
+      const id = list[Math.floor(Math.random() * list.length)].id
       update(s => ({ ...s, card: { date: today(), id, answered: false } }))
     }
     setOpen(true)
@@ -44,22 +44,89 @@ export default function Home(p: Props) {
       card: s.card && { ...s.card, answered: true },
       journal: [{ id: uid(), date: today(), prompt: card.title, text: answer.trim() || '(fait ✔)' }, ...s.journal],
     }))
-    reward(5, card.kind === 'defi' ? 'Défi relevé. Tu t\'es choisie aujourd\'hui.' : 'Noté dans ton carnet ✍️')
+    reward(5, card.kind === 'defi' ? 'Défi relevé. Un vote de plus pour elle.' : 'Noté dans ton carnet.')
   }
 
-  const activeGoal = state.goals.find(g => g.recipe)
-  const stage = nextStage(state)
+  const addVote = () => {
+    update(s => ({ ...s, votes: [{ id: uid(), date: today(), text: libre.trim(), source: 'libre' as const }, ...s.votes] }))
+    setLibre('')
+    reward(5, 'Vote enregistré. Elle prend forme.')
+  }
+
+  const miniToday = state.miniLog.find(l => l.date === today())
+  const yesterday = (() => { const d = new Date(); d.setDate(d.getDate() - 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` })()
+  const missedYesterday = state.miniLog.find(l => l.date === yesterday)?.status === 'pas-aujourdhui'
+  const markMini = (status: 'fait' | 'pas-aujourdhui') => {
+    update(s => ({
+      ...s,
+      miniLog: [{ date: today(), status }, ...s.miniLog.filter(l => l.date !== today())],
+      votes: status === 'fait' && s.recipe ? [{ id: uid(), date: today(), text: s.recipe.action, source: 'mini' as const }, ...s.votes] : s.votes,
+    }))
+    if (status === 'fait') reward(10, 'YES ! Dis-toi « c\'est tout elle ». Cette émotion grave l\'habitude.', true)
+    else reward(2, missedYesterday ? 'Ok. Demain, on applique la règle : jamais deux fois de suite.' : 'Merci d\'être honnête. Rater une fois ne casse rien.')
+  }
 
   return (
     <div className="fade-in">
       <h1>{greeting()} {state.name} ☀</h1>
+
+      {statement ? (
+        <div className="card identity">
+          <span className="tag">Aujourd'hui, j'incarne</span>
+          <h2 style={{ margin: 0 }}>{statement}</h2>
+        </div>
+      ) : (
+        <div className="card identity">
+          <span className="tag">Le cœur de l'app</span>
+          <h2>Qui choisis-tu de devenir ?</h2>
+          <p>On ne réussit pas un objectif à la force de la volonté. On devient la personne pour qui c'est normal.</p>
+          <button className="btn" onClick={() => go({ name: 'identite' })}>Créer ma future moi</button>
+        </div>
+      )}
+
+      <button className="sos" onClick={() => go({ name: 'sos' })}>
+        <span className="sos-ico">🌊</span>
+        <span><strong>J'ai une envie, je vais craquer</strong><br /><span className="small">Ouvre ça avant de décider. 2 minutes.</span></span>
+      </button>
+
+      <h2>Mes votes du jour</h2>
+      {state.recipe && (
+        <div className="card sauge">
+          <span className="tag">Mon vote quotidien</span>
+          <p style={{ fontWeight: 700 }}>Après {state.recipe.anchor}, je {state.recipe.action}.</p>
+          {miniToday ? (
+            <p style={{ margin: 0 }}>{miniToday.status === 'fait' ? '🎉 Fait aujourd\'hui.' : '🌙 Pas aujourd\'hui. Demain, jamais deux fois de suite.'}</p>
+          ) : (
+            <>
+              {missedYesterday && <p className="small"><strong>Hier tu as raté, et c'est ok.</strong> Aujourd'hui compte double : jamais deux fois de suite.</p>}
+              <div className="row">
+                <button className="btn" onClick={() => markMini('fait')}>C'est fait !</button>
+                <button className="btn secondaire" onClick={() => markMini('pas-aujourdhui')}>Pas aujourd'hui</button>
+              </div>
+            </>
+          )}
+        </div>
+      )}
+      <div className="card">
+        <label className="q" htmlFor="vote-libre" style={{ marginTop: 0 }}>Qu'as-tu fait aujourd'hui comme elle l'aurait fait ?</label>
+        <div className="row">
+          <input id="vote-libre" type="text" value={libre} onChange={e => setLibre(e.target.value)} placeholder="J'ai pris une pomme au lieu des biscuits…" />
+          <button className="btn" style={{ flex: 'none', width: 'auto' }} disabled={!libre.trim()} onClick={addVote}>+1</button>
+        </div>
+        {votesToday.length > 0 && (
+          <ul className="votes">
+            {votesToday.map(v => <li key={v.id}>🗳 {v.text}</li>)}
+          </ul>
+        )}
+      </div>
+
       <div className="card soleil" style={{ textAlign: 'center' }}>
         <div className="sun-wrap"><Sun eclats={state.eclats} /></div>
         <h3 style={{ marginBottom: 2 }}>{level.name}</h3>
         <p className="muted small" style={{ marginBottom: 4 }}>{level.text}</p>
         <div className="bar"><span style={{ width: `${Math.round(progress * 100)}%` }} /></div>
         <p className="small muted" style={{ margin: 0 }}>
-          ☀ {state.eclats} éclats{next ? ` · encore ${next.min - state.eclats} pour « ${next.name} »` : ''}
+          {state.eclats} votes pour elle{next ? ` · encore ${next.min - state.eclats} pour « ${next.name} »` : ''}
         </p>
       </div>
 
@@ -77,13 +144,13 @@ export default function Home(p: Props) {
                 <p>{card.text}</p>
                 {card.source && <p className="small muted">📚 {card.source}</p>}
                 {state.card?.answered ? (
-                  <p style={{ fontWeight: 700, margin: 0 }}>✔ Fait pour aujourd'hui. Reviens demain pour une nouvelle carte.</p>
+                  <p style={{ fontWeight: 700, margin: 0 }}>✔ Fait pour aujourd'hui. Nouvelle carte demain.</p>
                 ) : (
                   <div className="stack">
                     <textarea value={answer} onChange={e => setAnswer(e.target.value)}
                       placeholder={card.kind === 'defi' ? "Comment ça s'est passé ? (facultatif)" : 'Écris ce qui vient, sans te censurer…'} />
                     <button className="btn" disabled={card.kind !== 'defi' && !answer.trim()} onClick={saveCard}>
-                      {card.kind === 'defi' ? 'Défi relevé (+5 ☀)' : 'Garder ma réponse (+5 ☀)'}
+                      {card.kind === 'defi' ? 'Défi relevé (+5)' : 'Garder ma réponse (+5)'}
                     </button>
                   </div>
                 )}
@@ -93,46 +160,14 @@ export default function Home(p: Props) {
         </div>
       </div>
 
-      {activeGoal && <MiniPas goal={activeGoal} {...p} />}
-
       {stage && (
         <div className="card peche">
           <span className="tag">Ton parcours · étape {stage.n}</span>
-          <h3>{stage.title}</h3>
+          <h3>{stage.title} : {stage.subtitle}</h3>
           <p>{stage.teaser}</p>
           <button className="btn" onClick={() => go(stage.screen)}>J'y vais</button>
         </div>
       )}
-    </div>
-  )
-}
-
-function MiniPas({ goal, update, reward, go }: Props & { goal: Goal }) {
-  const doneToday = goal.log.find(l => l.date === today())
-  const mark = (status: 'fait' | 'pas-aujourdhui') => {
-    update(s => ({
-      ...s,
-      goals: s.goals.map(g => g.id === goal.id ? { ...g, log: [{ date: today(), status }, ...g.log.filter(l => l.date !== today())] } : g),
-    }))
-    if (status === 'fait') reward(10, 'YES ! Célèbre-le vraiment : souris, danse, dis-toi « bien joué ».', true)
-    else reward(2, "Merci d'être honnête. Demain est un autre jour, sans rattrapage.")
-  }
-  const count = goal.log.filter(l => l.status === 'fait').length
-  return (
-    <div className="card sauge">
-      <span className="tag">Ton mini-pas</span>
-      <h3>{goal.title}</h3>
-      <p style={{ fontWeight: 700 }}>Après {goal.recipe!.anchor}, je {goal.recipe!.action}.</p>
-      {goal.woop && <p className="small">Si {goal.woop.obstacle} → {goal.woop.plan}</p>}
-      {doneToday ? (
-        <p style={{ margin: 0 }}>{doneToday.status === 'fait' ? '🎉 Fait aujourd\'hui.' : '🌙 Pas aujourd\'hui, et c\'est ok.'} <span className="muted">· {count} fois au total</span></p>
-      ) : (
-        <div className="row">
-          <button className="btn" onClick={() => mark('fait')}>C'est fait !</button>
-          <button className="btn secondaire" onClick={() => mark('pas-aujourdhui')}>Pas aujourd'hui</button>
-        </div>
-      )}
-      <button className="btn lien" onClick={() => go({ name: 'woop', goalId: goal.id })}>Modifier mon plan</button>
     </div>
   )
 }

@@ -215,3 +215,42 @@ label.q { display: block; font-weight: 700; margin: 14px 0 6px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* --- Future identité --- */
+.nav button { font-size: .78rem; }
+.card.identity {
+  background: linear-gradient(135deg, var(--peche), var(--rose) 55%, var(--soleil-clair));
+  border: 2px solid rgba(255,255,255,.7);
+}
+.card.identity h2 { font-size: 1.3rem; }
+.sos {
+  display: flex; align-items: center; gap: 14px; width: 100%; text-align: left;
+  border: none; cursor: pointer; margin-bottom: 18px;
+  background: var(--terracotta); color: #fff; border-radius: var(--rayon);
+  padding: 16px 18px; font: inherit; box-shadow: 0 5px 0 var(--terracotta-fonce);
+}
+.sos:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--terracotta-fonce); }
+.sos-ico { font-size: 2rem; line-height: 1; }
+.votes { list-style: none; padding: 0; margin: 12px 0 0; }
+.votes li { padding: 6px 0; border-top: 1px dashed var(--peche); font-size: .95rem; }
+.check { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.check input { width: 20px; height: 20px; accent-color: var(--terracotta); flex: none; margin-top: 2px; }
+input[type=range] { width: 100%; accent-color: var(--terracotta); }
+.breath { display: grid; place-items: center; height: 220px; }
+.breath span {
+  width: 120px; height: 120px; border-radius: 50%;
+  background: radial-gradient(circle, var(--soleil) 0 40%, var(--peche) 70%, transparent 71%);
+  animation: souffle 8s ease-in-out infinite;
+}
+@keyframes souffle { 0%, 100% { transform: scale(.7); } 50% { transform: scale(1.5); } }
+.lesson-head {
+  display: flex; align-items: center; gap: 12px; width: 100%; background: none; border: none;
+  font: 700 1.05rem 'Fraunces', serif; color: var(--terracotta-fonce); text-align: left; cursor: pointer; padding: 0;
+}
+.num-small { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.7); font-size: .9rem; }
+.hack { background: rgba(255,255,255,.65); border-radius: 14px; padding: 12px 14px; }
+.letter { background: var(--blanc); border-radius: 14px; padding: 14px; white-space: pre-wrap; font-family: 'Fraunces', serif; margin: 10px 0; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+.stats div { background: var(--blanc); border-radius: 18px; padding: 12px 6px; text-align: center; box-shadow: var(--ombre); }
+.stats strong { display: block; font: 700 1.5rem 'Fraunces', serif; color: var(--terracotta); }
+.stats span { font-size: .75rem; color: var(--texte-doux); font-weight: 700; }

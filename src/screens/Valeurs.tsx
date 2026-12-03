@@ -110,7 +110,7 @@ export default function Valeurs({ state, update, go, reward }: Props) {
   const finish = () => {
     const first = state.coreValues.length === 0
     update(s => ({ ...s, valueSort: sort, coreValues: picked }))
-    reward(first ? 20 : 5, 'Tes valeurs-soleil sont posées. Elles vont guider tes choix.', true)
+    reward(first ? 20 : 5, 'Tes valeurs-soleil sont posées. Ta future toi va se construire dessus.', true)
     go({ name: 'home' })
   }
   return (
@@ -122,7 +122,7 @@ export default function Valeurs({ state, update, go, reward }: Props) {
         {moi.map(v => <button key={v.id} className={`chip ${picked.includes(v.id) ? 'on' : ''}`} onClick={() => toggle(v.id)}>{v.label}</button>)}
       </div>
       <p className="muted small">{picked.length} / 5 choisies</p>
-      <button className="btn" disabled={picked.length < Math.min(3, moi.length)} onClick={finish}>Ce sont les miennes (+20 ☀)</button>
+      <button className="btn" disabled={picked.length < Math.min(3, moi.length)} onClick={finish}>Ce sont les miennes (+20)</button>
     </div>
   )
 }

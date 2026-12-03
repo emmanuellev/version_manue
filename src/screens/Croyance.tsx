@@ -116,7 +116,7 @@ export default function Croyance({ state, update, go, reward }: Props) {
           <div className="card ciel"><span className="tag">Avant</span><p style={{ margin: 0, textDecoration: 'line-through' }}>{b.text}</p></div>
           <div className="card soleil"><span className="tag">Maintenant</span><h3 style={{ margin: 0 }}>{b.reframe}</h3></div>
           <p>Elle va revenir, l'ancienne phrase. C'est normal. Quand tu l'entends, dis-toi juste : « Tiens, revoilà mon vieux réflexe. » Et choisis la nouvelle.</p>
-          {nav(true, 'Garder ma nouvelle phrase (+15 ☀)')}
+          {nav(true, 'Garder ma nouvelle phrase (+15)')}
         </>
       )}
     </div>

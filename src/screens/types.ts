@@ -3,11 +3,13 @@ import type { State } from '../store'
 export type Screen =
   | { name: 'home' }
   | { name: 'parcours' }
+  | { name: 'comprendre' }
   | { name: 'carnet' }
   | { name: 'valeurs' }
   | { name: 'croyance' }
-  | { name: 'objectif' }
-  | { name: 'woop'; goalId: string }
+  | { name: 'identite' }
+  | { name: 'terrain' }
+  | { name: 'sos' }
   | { name: 'apropos' }
 
 export interface Props {
