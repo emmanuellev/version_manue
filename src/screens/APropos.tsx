@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { SOURCES } from '../data/content'
+import { APP_VERSION } from '../store'
 import { Top } from '../ui'
 import type { Props } from './types'
 
@@ -33,6 +34,7 @@ export default function APropos({ go, reset }: Props & { reset: () => void }) {
 
       <div className="card">
         <h3>Tes données</h3>
+        <p className="small muted">Version {APP_VERSION}</p>
         <p className="small">Tout reste sur ton téléphone. Rien n'est envoyé.</p>
         {sure ? (
           <div className="row">

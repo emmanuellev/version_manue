@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { CARDS } from '../data/content'
-import { levelOf, statementOfDay, today, uid } from '../store'
+import { APP_VERSION, WHATS_NEW, levelOf, statementOfDay, today, uid } from '../store'
 import { Sun } from '../ui'
 import { nextStage, STAGES } from './Parcours'
 import type { Props } from './types'
@@ -72,6 +72,18 @@ export default function Home(p: Props) {
         <h1 style={{ margin: 0 }}>{greeting()} {state.name} ☀</h1>
         <button className="aide" onClick={() => go({ name: 'intro' })} aria-label="Comment ça marche">?</button>
       </div>
+
+      {state.seenVersion !== APP_VERSION && (
+        <div className="card soleil fade-in">
+          <span className="tag">✨ Nouveautés · version {APP_VERSION}</span>
+          <h3>L'app a évolué depuis ta dernière visite</h3>
+          <ul className="news">{WHATS_NEW.map(n => <li key={n}>{n}</li>)}</ul>
+          <div className="row">
+            <button className="btn" onClick={() => { update(s => ({ ...s, seenVersion: APP_VERSION })); go({ name: 'intro' }) }}>Voir l'intro</button>
+            <button className="btn secondaire" onClick={() => update(s => ({ ...s, seenVersion: APP_VERSION }))}>J'ai compris</button>
+          </div>
+        </div>
+      )}
 
       {stage && (
         <div className="card guide">

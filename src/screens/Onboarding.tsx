@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { APP_VERSION } from '../store'
 import { Dots, Sun } from '../ui'
 import type { Props } from './types'
 
@@ -88,7 +89,7 @@ export default function Onboarding({ update, go, state, replay }: Props & { repl
           <div className="card peche" style={{ marginTop: 16 }}>
             <strong>Ta première étape :</strong> sur l'accueil, je te montre par où commencer. Compte 5 minutes pour la première.
           </div>
-          <button className="btn" disabled={!name.trim()} onClick={() => update(s => ({ ...s, name: name.trim(), onboarded: true, eclats: s.eclats + 5 }))}>
+          <button className="btn" disabled={!name.trim()} onClick={() => update(s => ({ ...s, name: name.trim(), onboarded: true, seenVersion: APP_VERSION, eclats: s.eclats + 5 }))}>
             C'est parti ☀
           </button>
         </>

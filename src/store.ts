@@ -52,9 +52,20 @@ export interface State {
   journal: { id: string; date: string; prompt?: string; text: string }[]
   card: { date: string; id: string; answered: boolean } | null
   lessonsRead: string[]
+  seenVersion?: string
 }
 
 const KEY = 'version_manue:v1'
+
+/** À changer à chaque mise à jour visible : déclenche la carte « Nouveautés ». */
+export const APP_VERSION = '0.3'
+export const WHATS_NEW = [
+  'Une intro qui explique enfin comment marche l\'app.',
+  'Un guide « Par où commencer » sur l\'accueil.',
+  'Ta future moi : qui tu choisis d\'incarner.',
+  'Le bouton « J\'ai une envie » pour les moments critiques.',
+  'L\'onglet Cerveau : 10 clés pour comprendre tes habitudes.',
+]
 
 export const initialState: State = {
   name: '',

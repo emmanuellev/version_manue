@@ -272,3 +272,5 @@ input[type=range] { width: 100%; accent-color: var(--terracotta); }
 .guide-list li.fait { opacity: .6; }
 .guide-n { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--creme-2); font-weight: 800; color: var(--terracotta-fonce); }
 .guide-list li.fait .guide-n { background: var(--terracotta); color: #fff; }
+.news { margin: 0 0 14px; padding-left: 20px; }
+.news li { margin-bottom: 4px; }
