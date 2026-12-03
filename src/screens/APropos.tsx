@@ -1,8 +1,10 @@
+import { useState } from 'react'
 import { SOURCES } from '../data/content'
 import { Top } from '../ui'
 import type { Props } from './types'
 
 export default function APropos({ go, reset }: Props & { reset: () => void }) {
+  const [sure, setSure] = useState(false)
   return (
     <div className="fade-in">
       <Top onBack={() => go({ name: 'carnet' })} />
@@ -32,7 +34,12 @@ export default function APropos({ go, reset }: Props & { reset: () => void }) {
       <div className="card">
         <h3>Tes données</h3>
         <p className="small">Tout reste sur ton téléphone. Rien n'est envoyé.</p>
-        <button className="btn secondaire" onClick={() => { if (confirm('Tout effacer ? Cette action est définitive.')) { reset(); go({ name: 'home' }) } }}>Tout effacer</button>
+        {sure ? (
+          <div className="row">
+            <button className="btn secondaire" onClick={() => setSure(false)}>Annuler</button>
+            <button className="btn" onClick={() => { reset(); go({ name: 'home' }) }}>Oui, tout effacer</button>
+          </div>
+        ) : <button className="btn secondaire" onClick={() => setSure(true)}>Tout effacer</button>}
       </div>
     </div>
   )
