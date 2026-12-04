@@ -73,30 +73,38 @@ def retoucher(ep, raw, w):
     fr = os.path.join(w, "f.png")
     W, H = map(int, sh("ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
                        "stream=width,height", "-of", "csv=p=0", raw).strip().split(","))
-    fs = []
     o = np.asarray(Image.open(ep["image"]).convert("L").resize((W, H))).astype(int)
-    for t in (duree(raw) * 0.3, duree(raw) * 0.6):
-        sh("ffmpeg", "-loglevel", "error", "-y", "-ss", str(t), "-i", raw, "-frames:v", "1", fr)
-        fs.append(np.asarray(Image.open(fr).convert("L")).astype(int))
-    # texte parasite : différent de l'image d'origine, mais identique aux deux instants (le visage, lui, bouge)
-    m = (np.abs(fs[0] - o) > 35) & (np.abs(fs[1] - o) > 35) & (np.abs(fs[0] - fs[1]) < 14)
-    rows = m.sum(1)
-    ys = [y for y in range(int(H * 0.45), H) if rows[y] > W * 0.07]
+    D = duree(raw); lignes = {}  # y -> nombre d'images où la ligne ressemble à du texte
+    masques = []
+    for k in range(6):
+        sh("ffmpeg", "-loglevel", "error", "-y", "-ss", str(D * (0.08 + 0.16 * k)), "-i", raw, "-frames:v", "1", fr)
+        f = np.asarray(Image.open(fr).convert("L")).astype(int)
+        m = np.abs(f - o) > 35
+        masques.append(m)
+        dens = m.sum(1)
+        trans = np.abs(np.diff(m.astype(int), axis=1)).sum(1)  # beaucoup de petites lettres = beaucoup de transitions
+        for y in range(int(H * 0.04), H):
+            if dens[y] > W * 0.05 and trans[y] >= 14:
+                lignes[y] = lignes.get(y, 0) + 1
+    ys = sorted(lignes)
+    m = np.logical_or.reduce(masques)
     out = os.path.join(w, "clean.mp4")
-    # bandes de texte : suites de lignes contiguës, peu hautes (une ligne de sous-titre)
     runs, cur = [], []
     for y in ys:
-        if cur and y - cur[-1] > 3:
+        if cur and y - cur[-1] > 4:
             runs.append(cur); cur = []
         cur.append(y)
     if cur:
         runs.append(cur)
     bandes = []
     for r in runs:
-        if 12 <= len(r) <= 130:
-            y0, y1 = max(r[0] - 8, 0), min(r[-1] + 8, H - 1)
-            cols = m[y0:y1].sum(0); xs = [x for x in range(W) if cols[x] > 1]
-            if xs:
+        if 10 <= len(r) <= 140:
+            y0, y1 = max(r[0] - 10, 0), min(r[-1] + 10, H - 1)
+            cols = m[y0:y1].sum(0); xs = [x for x in range(W) if cols[x] > 2]
+            zv = ep.get("zone_visage")  # [y0, y1] : ne jamais retoucher le visage
+            if zv and y0 < zv[1] and y1 > zv[0]:
+                continue
+            if xs and (max(xs) - min(xs)) > W * 0.3:
                 bandes.append((y0, y1, max(min(xs) - 24, 0), min(max(xs) + 24, W - 1)))
     bandes += [tuple(b) for b in ep.get("bandes", [])]  # bandes repérées à la main
     if not bandes:

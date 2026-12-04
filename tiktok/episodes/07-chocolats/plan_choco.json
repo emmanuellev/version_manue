@@ -1,0 +1,60 @@
+{
+ "id": "07-chocolats",
+ "accroche": "Ce que la boîte de chocolats sait d'elle",
+ "sous_y": 620,
+ "segments": [
+  {
+   "anim": "cA_anim.mp4",
+   "image": "choco_talk.jpg",
+   "texte": "Je suis la boîte de chocolats, sur l'étagère du haut.",
+   "zone_visage": [
+    640,
+    940
+   ]
+  },
+  {
+   "video": "cMid.mp4",
+   "sous": [
+    [
+     0.69,
+     2.98,
+     "Elle vient me voir le soir quand tout le monde dort."
+    ],
+    [
+     3.43,
+     5.84,
+     "« Juste un. » … « Bon, deux. »"
+    ],
+    [
+     6.15,
+     9.54,
+     "Après, elle se dit qu'elle n'a aucune volonté, qu'elle est nulle."
+    ],
+    [
+     11.37,
+     13.48,
+     "Mais moi je sais ce qui s'est passé avant."
+    ],
+    [
+     13.57,
+     15.46,
+     "Personne ne lui a demandé comment elle allait."
+    ],
+    [
+     15.59,
+     16.92,
+     "Pas une fois de la journée."
+    ]
+   ]
+  },
+  {
+   "anim": "cF_anim.mp4",
+   "image": "choco_talk.jpg",
+   "texte": "Ce n'est pas du chocolat qu'elle cherche. C'est un peu de douceur.",
+   "zone_visage": [
+    640,
+    940
+   ]
+  }
+ ]
+}

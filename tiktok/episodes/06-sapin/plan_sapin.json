@@ -1,0 +1,60 @@
+{
+ "id": "06-sapin",
+ "accroche": "Ce que le sapin a vu le soir de Noël",
+ "sous_y": 1400,
+ "segments": [
+  {
+   "anim": "sA_anim.mp4",
+   "image": "sapin_talk.jpg",
+   "texte": "Je suis le sapin du salon. Elle m'a décoré pendant trois heures.",
+   "zone_visage": [
+    230,
+    570
+   ]
+  },
+  {
+   "video": "sMid.mp4",
+   "sous": [
+    [
+     0.26,
+     2.01,
+     "Elle a refait la guirlande quatre fois."
+    ],
+    [
+     2.16,
+     5.15,
+     "Elle a déplacé chaque boule pour que ce soit parfait."
+    ],
+    [
+     5.36,
+     9.53,
+     "Pour les photos, pour la famille, pour que tout le monde soit content."
+    ],
+    [
+     9.86,
+     12.79,
+     "Le soir de Noël, tout le monde m'a admiré."
+    ],
+    [
+     13.06,
+     15.4,
+     "« Il est magnifique, ce sapin. »"
+    ],
+    [
+     15.42,
+     16.93,
+     "Elle, elle était à la cuisine."
+    ]
+   ]
+  },
+  {
+   "anim": "sF_anim.mp4",
+   "image": "sapin_talk.jpg",
+   "texte": "Personne n'a dit : « Elle est magnifique, celle qui l'a fait. »",
+   "zone_visage": [
+    230,
+    570
+   ]
+  }
+ ]
+}

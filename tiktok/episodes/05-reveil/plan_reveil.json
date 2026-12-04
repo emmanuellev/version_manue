@@ -1,0 +1,46 @@
+{
+ "id": "05-reveil",
+ "accroche": "Ce que son réveil sait d'elle",
+ "sous_y": 235,
+ "segments": [
+  {
+   "anim": "rA_anim.mp4",
+   "image": "reveil_talk.jpg",
+   "texte": "Je suis son réveil. Je sonne six fois par jour.",
+   "sans_sous": true,
+   "zone_visage": [
+    600,
+    945
+   ]
+  },
+  {
+   "video": "rMid.mp4",
+   "sous": [
+    [
+     14.98,
+     18.2,
+     "Un soir, elle a ouvert mes réglages, et elle a tapé « Moi »."
+    ],
+    [
+     19.2,
+     20.5,
+     "Elle a hésité…"
+    ],
+    [
+     20.5,
+     22.0,
+     "Et elle a refermé."
+    ]
+   ]
+  },
+  {
+   "anim": "rF_anim.mp4",
+   "image": "reveil_talk.jpg",
+   "texte": "J'ai six alarmes pour tout le monde. Pas une seule pour elle.",
+   "zone_visage": [
+    600,
+    945
+   ]
+  }
+ ]
+}

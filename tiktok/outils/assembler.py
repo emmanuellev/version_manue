@@ -35,7 +35,7 @@ def main(planf, sortie):
     for i, s in enumerate(plan["segments"]):
         if "anim" in s:
             w = os.path.join(tmp, f"r{i}"); os.makedirs(w)
-            v = retoucher({"id": plan["id"], "image": os.path.join(base, s["image"]), "bandes": s.get("bandes", [])},
+            v = retoucher({"id": plan["id"], "image": os.path.join(base, s["image"]), "bandes": s.get("bandes", []), "zone_visage": s.get("zone_visage")},
                           os.path.join(base, s["anim"]), w)
             d = duree(v); loc = [] if s.get("sans_sous") else phrases(s["texte"], d)
         else:
