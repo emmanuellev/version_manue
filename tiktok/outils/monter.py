@@ -80,7 +80,7 @@ Style: Compte,Inter SemiBold,48,&H00E6F3FF,&H00E6F3FF,&H00302040,&H00000000,0,0,
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 1,{s2ass(0)},{s2ass(2.6)},Accroche,,0,0,0,,{{\\fad(150,250)}}{accroche}
+Dialogue: 1,{s2ass(0)},{s2ass(2.6)},Accroche,,0,0,0,,{{\\fad(0,250)}}{accroche}
 """
     for a, z, g in morceaux:
         ass += f"Dialogue: 0,{s2ass(a)},{s2ass(min(z, D))},Sous,,0,0,0,,{g}\n"

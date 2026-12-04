@@ -15,15 +15,15 @@ HTML = """<!DOCTYPE html><html><head><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0}
 body{width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;background:#000}
 #bg{position:absolute;inset:-60px;background:url('FOND') center/cover;filter:blur(28px) brightness(.72)}
-.ph{position:absolute;left:110px;top:150px;width:860px;height:1640px;border-radius:96px;background:#1d1720;padding:22px;box-shadow:0 30px 80px #0008}
+.ph{position:absolute;left:50px;top:110px;width:980px;height:1720px;border-radius:96px;background:#1d1720;padding:22px;box-shadow:0 30px 80px #0008}
 .sc{position:relative;width:100%;height:100%;border-radius:76px;background:#f6efe4;overflow:hidden;display:flex;flex-direction:column}
 .sb{display:flex;justify-content:space-between;padding:34px 58px 8px;font:700 40px Inter;color:#2a1d3a}
 .hd{display:flex;align-items:center;gap:22px;padding:18px 40px 26px;border-bottom:2px solid #e6dccd}
 .av{width:92px;height:92px;border-radius:50%;background:#d9774b;color:#fff;display:grid;place-items:center;font:800 42px Inter}
-.nm{font:800 44px Inter;color:#2a1d3a}
+.nm{font:800 50px Inter;color:#2a1d3a}
 .ms{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:22px;padding:30px 36px}
-.dt{align-self:center;font:600 30px Inter;color:#8a7c6c;margin-bottom:10px}
-.b{max-width:80%;padding:26px 34px;border-radius:44px;font:600 52px/1.25 Inter}
+.dt{align-self:center;font:600 34px Inter;color:#8a7c6c;margin-bottom:10px}
+.b{max-width:82%;padding:30px 38px;border-radius:48px;font:600 58px/1.25 Inter}
 .in{align-self:flex-start;background:#fff;color:#2a1d3a;border-bottom-left-radius:12px}
 .out{align-self:flex-end;background:#d9774b;color:#fff;border-bottom-right-radius:12px}
 .cp{display:flex;align-items:center;gap:18px;padding:22px 30px 48px}
@@ -44,7 +44,7 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;bac
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function show(e){
  document.getElementById('h').textContent=e.heure||'';
- document.getElementById('big').innerHTML=e.msgs&&e.msgs.length?'':esc(e.heure||'')+(e.sous?'<small>'+esc(e.sous)+'</small>':'');
+ document.getElementById('big').innerHTML=!e.big||(e.msgs&&e.msgs.length)?'':esc(e.heure||'')+(e.sous?'<small>'+esc(e.sous)+'</small>':'');
  document.getElementById('nm').textContent=e.contact||'';
  document.getElementById('av').textContent=(e.contact||'?')[0];
  document.getElementById('ms').innerHTML='<div class="dt">Aujourd\\'hui '+esc(e.heure||'')+'</div>'+(e.msgs||[]).map(m=>'<div class="b '+m[0]+'">'+esc(m[1])+'</div>').join('');

@@ -37,7 +37,7 @@ def main(planf, sortie):
             w = os.path.join(tmp, f"r{i}"); os.makedirs(w)
             v = retoucher({"id": plan["id"], "image": os.path.join(base, s["image"]), "bandes": s.get("bandes", []), "zone_visage": s.get("zone_visage")},
                           os.path.join(base, s["anim"]), w)
-            d = duree(v); loc = [] if s.get("sans_sous") else phrases(s["texte"], d)
+            d = duree(v); loc = [] if s.get("sans_sous") else (s["sous"] if "sous" in s else phrases(s["texte"], d))
         else:
             v = os.path.join(base, s["video"]); d = duree(v); loc = s.get("sous", [])
         n = os.path.join(tmp, f"n{i}.mp4")
