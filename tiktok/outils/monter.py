@@ -70,8 +70,8 @@ PlayResY: 1920
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sous,Inter ExtraBold,74,&H00FFFFFF,&H00FFFFFF,&H00302040,&H80000000,-1,0,0,0,100,100,0,0,1,7,2,2,90,140,700,1
-Style: Accroche,Inter ExtraBold,66,&H00302040,&H00302040,&H00E6F3FF,&H00E6F3FF,-1,0,0,0,100,100,0,0,3,26,0,8,80,80,250,1
+Style: Sous,Inter ExtraBold,74,&H00FFFFFF,&H00FFFFFF,&H00302040,&H80000000,-1,0,0,0,100,100,0,0,1,7,2,2,90,140,1020,1
+Style: Accroche,Inter ExtraBold,72,&H00302040,&H00302040,&H00E6F3FF,&H00E6F3FF,-1,0,0,0,100,100,0,0,3,26,0,8,80,80,250,1
 Style: Fin,Inter ExtraBold,78,&H00FFFFFF,&H00FFFFFF,&H00302040,&H00000000,-1,0,0,0,100,100,0,0,1,6,0,5,110,110,0,1
 Style: Compte,Inter SemiBold,48,&H00E6F3FF,&H00E6F3FF,&H00302040,&H00000000,0,0,0,0,100,100,0,0,1,4,0,2,80,80,520,1
 
