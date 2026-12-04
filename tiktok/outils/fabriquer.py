@@ -109,7 +109,8 @@ def main(epf, w):
     args = ["python3", os.path.join(ICI, "monter.py"), clean, srt, ep["accroche"], final]
     if ep.get("chute"):
         args.append(ep["chute"])
-    print(sh(*args).strip())
+    env = dict(os.environ, SOUS_Y=str(ep.get("sous_y", 900)))
+    print(sh(*args, env=env).strip())
 
 
 if __name__ == "__main__":

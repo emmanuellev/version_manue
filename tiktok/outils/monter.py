@@ -62,6 +62,7 @@ def duree(path):
 
 def main(video, srt, accroche, sortie, chute=""):
     D = duree(video)
+    SOUS_MV = 1920 - int(os.environ.get("SOUS_Y", "900"))  # hauteur des sous-titres
     F = 4.2 if chute else 3.2  # durée de l'écran de fin
     morceaux = decouper(lire_srt(srt))
     ass = f"""[Script Info]
@@ -71,7 +72,7 @@ PlayResY: 1920
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sous,Inter ExtraBold,74,&H00FFFFFF,&H00FFFFFF,&H00302040,&H80000000,-1,0,0,0,100,100,0,0,1,7,2,2,90,140,1020,1
+Style: Sous,Inter ExtraBold,74,&H00FFFFFF,&H00FFFFFF,&H00302040,&H80000000,-1,0,0,0,100,100,0,0,1,7,2,2,90,140,{SOUS_MV},1
 Style: Accroche,Inter ExtraBold,72,&H00302040,&H00302040,&H00E6F3FF,&H00E6F3FF,-1,0,0,0,100,100,0,0,3,26,0,8,80,80,250,1
 Style: Fin,Inter ExtraBold,78,&H00FFFFFF,&H00FFFFFF,&H00302040,&H00000000,-1,0,0,0,100,100,0,0,1,6,0,5,110,110,0,1
 Style: Chute,Inter ExtraBold,104,&H00FFFFFF,&H00FFFFFF,&H00302040,&H00000000,-1,0,0,0,100,100,0,0,1,7,0,5,90,90,0,1
@@ -84,10 +85,11 @@ Dialogue: 1,{s2ass(0)},{s2ass(2.6)},Accroche,,0,0,0,,{{\\fad(150,250)}}{accroche
     for a, z, g in morceaux:
         ass += f"Dialogue: 0,{s2ass(a)},{s2ass(min(z, D))},Sous,,0,0,0,,{g}\n"
     t0 = D + 0.2
+    fin_pos = "\\pos(540,1120)" if chute else "\\pos(540,1060)"
     if chute:
-        ass += f"Dialogue: 2,{s2ass(t0)},{s2ass(D + F)},Chute,,0,0,0,,{{\\pos(540,800)\\fad(250,0)}}{chute}\n"
+        ass += f"Dialogue: 2,{s2ass(t0)},{s2ass(D + F)},Chute,,0,0,0,,{{\\pos(540,700)\\fad(250,0)}}{chute}\n"
         t0 = D + 1.4
-    ass += f"Dialogue: 2,{s2ass(t0)},{s2ass(D + F)},Fin,,0,0,0,,{{\\pos(540,1060)\\fad(300,0)}}{FIN}\n"
+    ass += f"Dialogue: 2,{s2ass(t0)},{s2ass(D + F)},Fin,,0,0,0,,{{{fin_pos}\\fad(300,0)}}{FIN}\n"
     ass += f"Dialogue: 2,{s2ass(t0 + 0.4)},{s2ass(D + F)},Compte,,0,0,0,,{{\\fad(300,0)}}{COMPTE}\n"
 
     tmp = tempfile.mkdtemp()
