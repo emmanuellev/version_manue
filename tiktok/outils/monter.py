@@ -62,6 +62,9 @@ def duree(path):
 
 def main(video, srt, accroche, sortie, chute=""):
     D = duree(video)
+    Dv = float(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                                        "stream=duration", "-of", "csv=p=0", video]).decode().strip() or D)
+    Dv = min(D, Dv)  # dernière image réelle : sert à l'écran de fin
     SOUS_MV = 1920 - int(os.environ.get("SOUS_Y", "900"))  # hauteur des sous-titres
     F = 4.2 if chute else 3.2  # durée de l'écran de fin
     morceaux = decouper(lire_srt(srt))
@@ -98,9 +101,9 @@ Dialogue: 1,{s2ass(0)},{s2ass(2.6)},Accroche,,0,0,0,,{{\\fad(0,250)}}{accroche}
     base = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1"
     # écran de fin : dernière image floutée et assombrie pendant 3,2 s
     fc = (f"[0:v]{base},split[a][b];"
-          f"[b]trim=start={max(D-0.05,0)},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={F},"
+          f"[b]trim=start={max(Dv-0.1,0)},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={F},"
           f"trim=duration={F},boxblur=24:2,eq=brightness=-0.18,setpts=PTS-STARTPTS[end];"
-          f"[a]trim=duration={D},setpts=PTS-STARTPTS[main];"
+          f"[a]tpad=stop_mode=clone:stop_duration=1,trim=duration={D},setpts=PTS-STARTPTS[main];"
           f"[main][end]concat=n=2:v=1:a=0,ass={ass_path}[v];"
           f"[0:a]apad=pad_dur={F}[au]")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-filter_complex", fc,

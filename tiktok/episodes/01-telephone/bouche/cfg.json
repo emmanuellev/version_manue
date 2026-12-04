@@ -1,0 +1,3 @@
+{"base": "m1.jpg", "bouches": {"ferme": "m0.jpg", "petit": "m1.jpg", "grand": "m2.jpg", "moyen": "m3.jpg"},
+ "zone_bouche": [322, 974, 508, 1068], "cligne": "m4.jpg", "zone_yeux": [330, 866, 520, 952],
+ "zoom": [1.5, 0.55, 0.69], "whisper": "../tel3/whisper.json"}
