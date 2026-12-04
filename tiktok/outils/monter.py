@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Monte une vidéo « Si mes objets parlaient » au format TikTok (1080x1920).
 
-Usage : python3 monter.py video_brute.mp4 voix.srt "Accroche" sortie.mp4
+Usage : python3 monter.py video_brute.mp4 voix.srt "Accroche" sortie.mp4 ["Chute écrite à la fin"]
 - recadre en 9:16, ajoute l'accroche en haut pendant 2,5 s,
 - sous-titres façon TikTok (3 à 5 mots à la fois),
 - écran de fin de 3 s : « Et toi… qu'est-ce que tes objets diraient de toi ? »
@@ -60,8 +60,9 @@ def duree(path):
     return float(json.loads(r.stdout)["format"]["duration"])
 
 
-def main(video, srt, accroche, sortie):
+def main(video, srt, accroche, sortie, chute=""):
     D = duree(video)
+    F = 4.2 if chute else 3.2  # durée de l'écran de fin
     morceaux = decouper(lire_srt(srt))
     ass = f"""[Script Info]
 ScriptType: v4.00+
@@ -73,6 +74,7 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: Sous,Inter ExtraBold,74,&H00FFFFFF,&H00FFFFFF,&H00302040,&H80000000,-1,0,0,0,100,100,0,0,1,7,2,2,90,140,1020,1
 Style: Accroche,Inter ExtraBold,72,&H00302040,&H00302040,&H00E6F3FF,&H00E6F3FF,-1,0,0,0,100,100,0,0,3,26,0,8,80,80,250,1
 Style: Fin,Inter ExtraBold,78,&H00FFFFFF,&H00FFFFFF,&H00302040,&H00000000,-1,0,0,0,100,100,0,0,1,6,0,5,110,110,0,1
+Style: Chute,Inter ExtraBold,104,&H00FFFFFF,&H00FFFFFF,&H00302040,&H00000000,-1,0,0,0,100,100,0,0,1,7,0,5,90,90,0,1
 Style: Compte,Inter SemiBold,48,&H00E6F3FF,&H00E6F3FF,&H00302040,&H00000000,0,0,0,0,100,100,0,0,1,4,0,2,80,80,520,1
 
 [Events]
@@ -81,8 +83,12 @@ Dialogue: 1,{s2ass(0)},{s2ass(2.6)},Accroche,,0,0,0,,{{\\fad(150,250)}}{accroche
 """
     for a, z, g in morceaux:
         ass += f"Dialogue: 0,{s2ass(a)},{s2ass(min(z, D))},Sous,,0,0,0,,{g}\n"
-    ass += f"Dialogue: 2,{s2ass(D + 0.2)},{s2ass(D + 3.2)},Fin,,0,0,0,,{{\\fad(300,0)}}{FIN}\n"
-    ass += f"Dialogue: 2,{s2ass(D + 0.6)},{s2ass(D + 3.2)},Compte,,0,0,0,,{{\\fad(300,0)}}{COMPTE}\n"
+    t0 = D + 0.2
+    if chute:
+        ass += f"Dialogue: 2,{s2ass(t0)},{s2ass(D + F)},Chute,,0,0,0,,{{\\pos(540,800)\\fad(250,0)}}{chute}\n"
+        t0 = D + 1.4
+    ass += f"Dialogue: 2,{s2ass(t0)},{s2ass(D + F)},Fin,,0,0,0,,{{\\pos(540,1060)\\fad(300,0)}}{FIN}\n"
+    ass += f"Dialogue: 2,{s2ass(t0 + 0.4)},{s2ass(D + F)},Compte,,0,0,0,,{{\\fad(300,0)}}{COMPTE}\n"
 
     tmp = tempfile.mkdtemp()
     ass_path = os.path.join(tmp, "s.ass")
@@ -90,18 +96,18 @@ Dialogue: 1,{s2ass(0)},{s2ass(2.6)},Accroche,,0,0,0,,{{\\fad(150,250)}}{accroche
     base = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1"
     # écran de fin : dernière image floutée et assombrie pendant 3,2 s
     fc = (f"[0:v]{base},split[a][b];"
-          f"[b]trim=start={max(D-0.05,0)},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=3.2,"
-          f"trim=duration=3.2,boxblur=24:2,eq=brightness=-0.18,setpts=PTS-STARTPTS[end];"
+          f"[b]trim=start={max(D-0.05,0)},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={F},"
+          f"trim=duration={F},boxblur=24:2,eq=brightness=-0.18,setpts=PTS-STARTPTS[end];"
           f"[a]trim=duration={D},setpts=PTS-STARTPTS[main];"
           f"[main][end]concat=n=2:v=1:a=0,ass={ass_path}[v];"
-          f"[0:a]apad=pad_dur=3.2[au]")
+          f"[0:a]apad=pad_dur={F}[au]")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-filter_complex", fc,
-                    "-map", "[v]", "-map", "[au]", "-t", str(D + 3.2),
+                    "-map", "[v]", "-map", "[au]", "-t", str(D + F),
                     "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
                     "-r", "30", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", sortie],
                    check=True)
-    print(sortie, round(D + 3.2, 1), "s")
+    print(sortie, round(D + F, 1), "s")
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:5])
+    main(*sys.argv[1:6])
