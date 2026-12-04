@@ -103,6 +103,30 @@ footer{color:var(--mute);font-size:14px}
 @media(max-width:860px){.hero,.two,.body{grid-template-columns:minmax(0,1fr)}.phone{max-width:380px;margin:0 auto}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:800}details.ep summary{grid-template-columns:minmax(0,1fr) auto}.date{grid-column:1/-1;width:auto}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-top:18px}
+.figs div{background:#fff;color:#2a1d3a;border-radius:16px;padding:12px 14px}
+.figs b{display:block;font:600 clamp(24px,3vw,30px)/1.1 Fredoka,sans-serif;white-space:nowrap}
+.figs span{font-size:14px;color:#5c4e6a}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.cards article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.cards h3{margin-bottom:8px}
+.cards p{color:var(--mute);margin:0}
+.cards a{color:var(--ink);font-weight:800}
+.take{background:var(--ink);color:var(--bg);border-radius:18px;padding:20px;margin-top:18px}
+.take ol{margin:6px 0 0;padding-left:22px}
+.take li{margin:6px 0}
+.state{font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;white-space:nowrap;background:var(--soft);color:var(--ink)}
+.state.go{background:#2f8f3e;color:#fff}
+.script{white-space:pre-line;background:var(--soft);border-radius:12px;padding:12px 14px;margin:6px 0;font-size:15px}
+.verdict{border-radius:16px;padding:16px 18px;font-weight:700;margin:12px 0;background:var(--soft)}
+.verdict.bad{background:#ffe2e6;color:#2a1d3a}
+.verdict.good{background:var(--sun);color:#2a1d3a}
+.trk input{font:16px Nunito,sans-serif;width:6.5em;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 8px;background:var(--bg);color:var(--ink);text-align:right}
+.trk td.n{text-align:right}
+.flag{font-size:13px;font-weight:800;color:var(--coral)}
+.cost td:last-child,.cost th:last-child{text-align:right;white-space:nowrap}
+.src{font-size:14px;color:var(--mute);margin-top:14px}
+.src a{color:var(--mute)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -122,8 +146,14 @@ footer{color:var(--mute);font-size:14px}
 
 <header class="band top">
   <div class="wrap">
-    <h1>Si mes objets parlaient</h1>
-    <p class="lead">Le kit de lancement de ta chaîne TikTok : le profil, 30 vidéos prêtes à tourner, le calendrier et la méthode CapCut. Les objets observent, ils ne jugent pas, et c'est celle qui regarde qui se reconnaît.</p>
+    <h1>La maison qui parle : ton plan pour décembre</h1>
+    <p class="lead">Une série où les objets de la maison observent celle qui fait tout. Des vidéos de plus d'une minute, deux drôles pour une émouvante, à environ 0,30 $ l'unité, et un point d'étape chiffré après 10 vidéos avant de remettre un centime.</p>
+    <div class="figs">
+      <div><b>0,30 $</b><span>par vidéo produite</span></div>
+      <div><b>≈ 33</b><span>vidéos pour 10 $</span></div>
+      <div><b>65–75 s</b><span>pour être payée par TikTok</span></div>
+      <div><b>10 vidéos</b><span>avant le point d'étape</span></div>
+    </div>
     <div class="hero">
       <div class="phone" aria-label="Aperçu du profil TikTok">
         <div class="prof">
@@ -132,7 +162,6 @@ footer{color:var(--mute);font-size:14px}
             <path d="M132 92 q34 0 30 26 q-4 22 -30 20" fill="none" stroke="#ff5d73" stroke-width="12"/>
             <rect x="52" y="62" width="86" height="96" rx="16" fill="#ff5d73"/>
             <rect x="52" y="62" width="86" height="12" rx="6" fill="#ff8a9a"/>
-            <path d="M80 46 q-8 -10 2 -20 M100 46 q-8 -10 2 -20" stroke="#2a1d3a" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/>
             <use href="#face" transform="translate(95 108) scale(.95)"/>
           </svg>
           <b>Si mes objets parlaient</b>
@@ -143,84 +172,87 @@ footer{color:var(--mute);font-size:14px}
         <div class="grid" id="tiles"></div>
       </div>
       <div class="steps">
-        <h2>Lancement en 6 étapes</h2>
-        <ol>
-          <li><div><b>Crée le compte</b><p>Avec une adresse e-mail dédiée et ton téléphone. Reste sur un compte personnel (pas « Entreprise ») : tu gardes accès à tous les sons tendance.</p></div></li>
-          <li><div><b>Remplis le profil</b><p>Nom, identifiant, bio et photo : tout est dans la partie « Profil » ci-dessous, prêt à copier.</p></div></li>
-          <li><div><b>Échauffe le compte pendant 3 jours</b><p>15 minutes par jour : regarde, aime et commente des vidéos sur la charge mentale, les mamans et le développement personnel. TikTok comprend ainsi à qui te montrer.</p></div></li>
-          <li><div><b>Tourne les 3 premières vidéos d'un coup</b><p>Téléphone, café froid, miroir. Compte environ 1 h, en suivant le guide de tournage.</p></div></li>
-          <li><div><b>Publie lundi, mercredi et vendredi à 20 h 30</b><p>Ne supprime jamais une vidéo qui marche mal : publie la suivante.</p></div></li>
-          <li><div><b>Réponds à chaque commentaire dans l'heure</b><p>Après 9 vidéos, regarde le suivi : on refera plus de vidéos du thème qui a le plus de partages.</p></div></li>
-        </ol>
-        <p class="warn">Je ne peux pas créer le compte ni publier à ta place : TikTok demande ton téléphone pour la vérification. Tout le reste est prêt ici.</p>
+        <h2>Les 10 prochains jours</h2>
+        <ol id="week"></ol>
+        <p class="warn">Je ne vois pas tes statistiques TikTok. 48 heures après chaque vidéo, note les chiffres dans « Suivi » ou envoie-moi une capture : c'est ce qui décide de la suite.</p>
       </div>
     </div>
   </div>
 </header>
 
 <nav aria-label="Sections"><div class="scroll">
-  <a href="#profil">Profil</a><a href="#tournage">Tournage</a><a href="#episodes">30 vidéos</a><a href="#commentaires">Commentaires</a><a href="#suivi">Suivi</a><a href="#regles">Règles d'or</a>
+  <a href="#veille">Veille</a><a href="#episodes">Épisodes</a><a href="#publier">Publier</a><a href="#suivi">Suivi</a><a href="#budget">Budget</a><a href="#regles">Règles</a><a href="#profil">Profil</a>
 </div></nav>
 
-<section class="band" id="profil"><div class="wrap">
-  <h2>Profil, prêt à copier</h2>
+<section class="band" id="veille"><div class="wrap">
+  <h2>Ce qui marche chez les autres, et ce qu'on en fait</h2>
+  <div class="cards">
+    <article><h3>Le format cartonne, mais il est saturé</h3><p>Les objets qui parlent font des millions de vues depuis début 2026. La série de fruits IA la plus vue (300 millions de vues) a pourtant été en partie supprimée après des signalements, jugée « IA de faible qualité ». Un objet qui parle ne suffit plus : il faut une écriture et un univers.</p></article>
+    <article><h3>Les séries font revenir</h3><p>Ce qui a fait exploser les fruits IA, c'est un casting fixe et des épisodes. Les gens s'abonnent pour connaître la suite et retrouver des personnages, pas pour une vidéo isolée.</p></article>
+    <article><h3>Le partage compte plus que la vue</h3><p>Dans la niche charge mentale, ce qui part en partage, c'est la scène précise et reconnaissable : le distributeur de savon vide depuis une semaine, le frigo « vide » qui est plein. On envoie la vidéo à sa copine avec « c'est toi ».</p></article>
+    <article><h3>Être payée : des règles strictes</h3><p>Il faut 10 000 abonnés, environ 100 000 vues sur 30 jours et des vidéos de plus d'une minute. Comptez 0,50 à 1,20 € pour 1 000 vues (estimation, TikTok ne publie rien). Les contenus jugés « non originaux » ne sont pas payés, et l'IA doit être déclarée.</p></article>
+  </div>
+  <div class="take">
+    <h3>Ce qu'on change</h3>
+    <ol>
+      <li>Une série, « La maison qui parle » : toujours les mêmes objets, chacun avec son caractère, qui se citent entre eux.</li>
+      <li>Deux vidéos drôles pour une émouvante, toujours sur une scène précise du quotidien.</li>
+      <li>Toutes les vidéos durent plus d'une minute, et le détail le plus concret arrive dans les 3 premières secondes.</li>
+      <li>On déclare l'IA à chaque publication : ce qui nous protège, c'est l'écriture.</li>
+    </ol>
+  </div>
+  <p class="src">Sources : <a href="https://www.opus.pro/blog/ai-talking-object-videos">OpusClip</a>, <a href="https://en.wikipedia.org/wiki/Fruit_Love_Island">Fruit Love Island</a>, <a href="https://fruitloveisland.ai/blog/how-much-tiktok-pays-ai-creators/">rémunération IA</a>, <a href="https://tiktrendsonline.com/tiktok-creator-rewards-program-france/">Creator Rewards France</a>, <a href="https://www.flowcree.com/fr/blog/programme-recompenses-createurs-tiktok-2026">RPM 2026</a>, <a href="https://vdtik.com/blog/can-ai-tiktoks-get-monetized-creator-rewards/">IA et monétisation</a>, <a href="https://mother.ly/news/viral-trending/motherhood-makes-you-less-fun/">Motherly</a>, <a href="https://www.airbridge.io/en/resources/handbook/ugc/04-hooks-and-soft-cta">rétention à 3 s</a>.</p>
+</div></section>
+
+<section class="band" id="episodes" style="background:var(--soft)"><div class="wrap">
+  <h2>Les épisodes</h2>
+  <p>Ouvre un épisode pour copier la légende et le commentaire à épingler. Le texte de la voix sert à le relire avant que je produise la vidéo.</p>
+  <div id="list"></div>
+  <h3 style="margin-top:22px">Prochains objets du casting</h3>
+  <p id="next"></p>
+</div></section>
+
+<section class="band" id="publier"><div class="wrap">
+  <h2>À chaque publication, dans cet ordre</h2>
+  <div class="two">
+    <div class="box"><ol style="margin:0;padding-left:22px">
+      <li>Importe la vidéo que je t'ai envoyée, sans la recouper.</li>
+      <li>Colle la légende de l'épisode (hashtags compris).</li>
+      <li>Dans « Plus d'options », active <b>« Contenu généré par l'IA »</b>.</li>
+      <li>Choisis comme couverture l'image où l'objet parle, avec l'accroche lisible.</li>
+      <li>Publie à 20 h 30.</li>
+    </ol></div>
+    <div class="box"><ol start="6" style="margin:0;padding-left:22px">
+      <li>Poste le commentaire de l'épisode et épingle-le.</li>
+      <li>Réponds à chaque commentaire dans la première heure.</li>
+      <li>Ne supprime jamais une vidéo qui marche mal : publie la suivante.</li>
+      <li>48 heures après, note les chiffres dans « Suivi ».</li>
+    </ol></div>
+  </div>
+</div></section>
+
+<section class="band" id="suivi" style="background:var(--soft)"><div class="wrap">
+  <h2>Suivi et point d'étape</h2>
+  <p>Les chiffres sont dans TikTok, en touchant « … » sous la vidéo puis « Statistiques ». La part de gens encore là à 3 s se lit sur la courbe de rétention. Les chiffres restent dans ce navigateur seulement.</p>
+  <div id="verdict" class="verdict"></div>
+  <div class="scroll"><table class="stack trk" id="trk"><thead><tr><th>Vidéo</th><th>Vues à 48 h</th><th>Encore là à 3 s (%)</th><th>Visionnage moyen (s)</th><th>Partages</th><th>Abonnés gagnés</th><th></th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="budget"><div class="wrap">
   <div class="two">
     <div>
-      <div class="lab">Nom affiché</div>
-      <div class="copyline"><span>Si mes objets parlaient</span><button data-c="Si mes objets parlaient">Copier</button></div>
-      <div class="lab">Identifiant (si pris, essaie les suivants dans l'ordre)</div>
-      <div class="copyline"><span>simesobjetsparlaient</span><button data-c="simesobjetsparlaient">Copier</button></div>
-      <div class="copyline"><span>si.mes.objets.parlaient</span><button data-c="si.mes.objets.parlaient">Copier</button></div>
-      <div class="copyline"><span>simesobjets_parlaient</span><button data-c="simesobjets_parlaient">Copier</button></div>
-      <div class="lab">Bio (80 caractères maximum)</div>
-      <div class="copyline"><span id="bio"></span><button id="bioBtn">Copier</button></div>
+      <h2>Où va ton argent</h2>
+      <p>Avant, une vidéo coûtait 0,60 à 1 $ et la bouche était décalée. Maintenant je fabrique les bouches de l'objet et je les anime moi-même sur la voix : synchro exacte, plus de texte parasite.</p>
+      <p>Les écrans de messages, les carnets et le montage sont faits sur ma machine et ne coûtent rien.</p>
     </div>
-    <div class="box">
-      <h3>Photo de profil</h3>
-      <p>Une tasse avec des yeux, sur fond jaune soleil. Le fichier <b>photo-profil.png</b> (1080 × 1080) t'est envoyé dans la conversation : enregistre-le dans ta galerie.</p>
-      <h3 style="margin-top:16px">Pas de lien pour l'instant</h3>
-      <p>La chaîne vit par elle-même : pas de produit à vendre, juste des vidéos qui touchent. On pourra ajouter un lien plus tard si tu en as envie.</p>
-    </div>
+    <div class="scroll"><table class="cost"><thead><tr><th>Pour une vidéo</th><th>Coût</th></tr></thead><tbody>
+      <tr><td>Image de l'objet dans son décor</td><td>0,03 $</td></tr>
+      <tr><td>5 positions de bouche et d'yeux</td><td>0,20 $</td></tr>
+      <tr><td>Voix de Jessica (environ 1 min)</td><td>0,05 $</td></tr>
+      <tr><td>Minutage mot à mot des sous-titres</td><td>0,01 $</td></tr>
+      <tr><td><b>Total</b></td><td><b>≈ 0,30 $</b></td></tr>
+    </tbody></table></div>
   </div>
-</div></section>
-
-<section class="band" id="tournage" style="background:var(--soft)"><div class="wrap">
-  <h2>Tourner 3 vidéos en 1 heure, le dimanche</h2>
-  <div class="tour">
-    <div><h3>La photo</h3><p>Téléphone à la verticale, objet au centre, dans son vrai décor, près d'une fenêtre ou d'une lampe. Laisse un peu de vie autour : pas besoin de ranger.</p><small>5 min par objet</small></div>
-    <div><h3>La voix</h3><p>Enregistre les 3 plans avec ta voix, lentement, en souriant pour les vidéos drôles et plus bas pour les douces. Laisse une demi-seconde de silence avant la phrase « claque ».</p><small>5 min</small></div>
-    <div><h3>L'animation</h3><p>Dans CapCut, ouvre l'outil IA « image en vidéo », importe la photo et colle la consigne de l'épisode (bouton « Copier la consigne IA »). Génère un plan de 5 secondes par phrase.</p><small>10 min, selon l'attente</small></div>
-    <div><h3>La bouche</h3><p>Utilise la synchronisation labiale de CapCut pour caler la bouche sur ta voix. Les noms des menus changent selon les versions : cherche « IA », « avatar » ou « synchro labiale ».</p><small>5 min</small></div>
-    <div><h3>Le montage</h3><p>Accroche écrite pendant la première seconde, sous-titres automatiques (vérifie les fautes), puis la phrase de fin écrite : « Et toi… qu'est-ce que tes objets diraient de toi ? ». Son doux en fond, très bas.</p><small>10 min</small></div>
-    <div><h3>La programmation</h3><p>Programme la publication à 20 h 30 depuis TikTok (option « Programmer » sur ordinateur, ou dans l'app selon ton compte). Colle la légende et les hashtags.</p><small>2 min</small></div>
-  </div>
-  <p style="margin-top:16px"><b>Marques :</b> cache tout logo quand l'objet dit quelque chose de négatif (chocolats, gâteaux). Les objets sans marque, c'est plus simple.</p>
-</div></section>
-
-<section class="band" id="episodes"><div class="wrap">
-  <h2>Les 30 vidéos</h2>
-  <p>Trois par semaine du lundi 7 décembre au vendredi 12 février. Les épisodes de Noël tombent avant le 25. Coche « Publiée » au fur et à mesure : la case reste enregistrée sur cet appareil.</p>
-  <div class="prog" aria-hidden="true"><i id="bar"></i></div>
-  <p id="count" style="font-weight:800"></p>
-  <div class="filters" id="filters" role="group" aria-label="Filtrer par thème"></div>
-  <div id="list"></div>
-</div></section>
-
-<section class="band pin" id="commentaires" style="background:var(--soft)"><div class="wrap">
-  <h2>Commentaires à épingler</h2>
-  <p>Publie l'un d'eux sous ta vidéo juste après la mise en ligne, puis épingle-le. Il lance la conversation.</p>
-  <div id="pins"></div>
-  <div class="two" style="margin-top:20px">
-    <div class="box" style="background:var(--card)"><h3>Quand quelqu'un se confie</h3><p>Réponds avec douceur, sans conseil : « Merci de l'avoir écrit. Tu n'es pas la seule, et ça compte déjà de le voir. 🤍 »</p></div>
-    <div class="box" style="background:var(--card)"><h3>Quand quelqu'un propose un objet</h3><p>Réponds avec une vidéo : TikTok permet de répondre à un commentaire en vidéo. L'objet proposé devient un épisode, et la personne revient forcément le voir.</p></div>
-  </div>
-</div></section>
-
-<section class="band" id="suivi"><div class="wrap">
-  <h2>Suivi : ce qui marche</h2>
-  <p>48 heures après chaque publication, note les vues et les partages dans l'épisode (ouvre-le dans la liste). Ce sont les <b>partages</b> qui font grandir une chaîne comme la tienne : on envoie la vidéo « à celle qui s'oublie toujours ».</p>
-  <div id="bestBox"></div>
-  <div class="scroll" style="margin-top:12px"><table class="stack" id="pillTable"><thead><tr><th>Thème</th><th>Vidéos notées</th><th>Vues moyennes</th><th>Partages moyens</th></tr></thead><tbody></tbody></table></div>
 </div></section>
 
 <section class="band" id="regles" style="background:var(--soft)"><div class="wrap">
@@ -230,72 +262,59 @@ footer{color:var(--mute);font-size:14px}
       <li>L'objet <b>observe</b>, il ne donne jamais de conseil.</li>
       <li>Elle est toujours « elle » : chaque femme peut s'y voir.</li>
       <li>La dernière phrase fait la claque. Le reste prépare.</li>
-      <li>On ne culpabilise jamais, ni sur le poids, ni sur la nourriture, ni sur la flemme.</li>
+      <li>On ne culpabilise jamais : ni le poids, ni la nourriture, ni la fatigue.</li>
     </ul></div>
     <div class="box" style="background:var(--card)"><ul>
-      <li>Même fin à chaque fois : « Et toi… qu'est-ce que tes objets diraient de toi ? »</li>
-      <li>Une vidéo sur trois environ fait sourire, les autres touchent.</li>
-      <li>15 secondes maximum : 3 plans de 5 secondes.</li>
-      <li>Ta voix, jamais ton visage.</li>
+      <li>Plus d'une minute, l'objet parle au début et à la fin.</li>
+      <li>Une scène concrète dans les 3 premières secondes.</li>
+      <li>Deux vidéos drôles pour une émouvante.</li>
+      <li>Toujours la voix de Jessica et la même fin : « Et toi… qu'est-ce que tes objets diraient de toi ? »</li>
     </ul></div>
   </div>
-  <footer style="margin-top:24px">Calendrier de départ : lundi, mercredi et vendredi à 20 h 30. C'est un bon point de départ ; on l'ajustera selon les heures où tes abonnées sont connectées (statistiques TikTok, onglet « Abonnés »).</footer>
+</div></section>
+
+<section class="band" id="profil"><div class="wrap">
+  <h2>Profil, prêt à copier</h2>
+  <div class="copyline"><span>Si mes objets parlaient</span><button data-c="Si mes objets parlaient">Copier le nom</button></div>
+  <div class="copyline"><span>simesobjetsparlaient</span><button data-c="simesobjetsparlaient">Copier l'identifiant</button></div>
+  <div class="copyline"><span id="bio"></span><button id="bioBtn">Copier la bio</button></div>
 </div></section>
 
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 {
-const BIO="Mes objets savent des choses sur moi 🤍\nEt les tiens, ils diraient quoi ?";
-const PIL={o:{n:"S'oublier",c:"#e8475d",h:"#chargementale #maman #penseramoi"},v:{n:"La petite voix",c:"#6b4fc8",h:"#confianceensoi #developpementpersonnel #bienveillance"},e:{n:"L'envie enfouie",c:"#178f85",h:"#seretrouver #oser #reves"},p:{n:"Le premier pas",c:"#2f8f3e",h:"#petitspas #prendresoindesoi #changerdevie"}};
-const TONE={
-h:"comes to life as a Pixar-style talking character, keeping its exact real shape, material and setting. Big expressive 3D cartoon eyes, mobile eyebrows and a rubbery mouth sculpted naturally into its surface. It speaks a witty monologue straight to camera in tight lip-sync, snapping between exaggerated expressions: annoyed glare, raised eyebrow, shocked gasp. Gentle side-to-side wobble and squash-and-stretch bounces in rhythm with speech. Keep the real background with soft depth of field, warm ambient light, bright catchlights in the eyes. Centered medium shot, vertical 9:16, 4K, smooth 24fps. No extra limbs, no warping of the silhouette, hide any brand logo.",
-d:"comes to life as a Pixar-style talking character, keeping its exact real shape, material and setting. Big gentle 3D cartoon eyes, soft eyebrows and a subtle mouth sculpted naturally into its surface. It speaks calmly and tenderly straight to camera in tight lip-sync, with caring, slightly sad then warm expressions: soft blinks, a small knowing smile, eyes glistening. Very slight slow breathing motion, no bouncing. Keep the real background with soft depth of field, warm cozy evening light, catchlights in the eyes. Centered medium shot, vertical 9:16, 4K, smooth 24fps. No extra limbs, no warping of the silhouette, hide any brand logo."};
-const E=[
-["Le téléphone","smartphone lying on a kitchen table","o","h","J'ai laissé mon téléphone parler",["« Oui, pas de souci. » « Oui, je peux. » « Oui, bien sûr. »","J'ai relu tout son historique. Un an de messages.","Elle n'a jamais écrit « non ». Pas une seule fois."],"Le dernier « non » que tu as dit, c'était quand ?"],
-["Le café froid","coffee mug on a kitchen counter","o","d","Mon café a quelque chose à me dire",["Tous les matins, elle me prépare avec amour…","…et tous les matins, elle m'oublie sur le plan de travail.","Elle pense à tout le monde. À elle, jamais avant que je sois froid."],"Le café froid, ce n'est pas un détail. 🤍"],
-["Le miroir","bathroom mirror","v","d","Mon miroir a craqué",["Tous les matins, elle cherche ce qui ne va pas.","Elle soupire : « Je suis comme ça, c'est tout. »","Moi, je vois quelqu'un qui ne s'est jamais regardée avec douceur."],"Et si tu te regardais comme tu regardes ta meilleure amie ?"],
-["La liste de cadeaux","handwritten Christmas gift list on paper","o","d","Sa liste de Noël m'a tout dit",["Elle a écrit 23 cadeaux. Les enfants, sa mère, la maîtresse…","Même le gardien de l'immeuble.","Sur sa propre ligne : « rien, ça me fait plaisir ». Elle ne sait plus ce qui lui ferait plaisir."],"Cette année, qu'est-ce qui TE ferait plaisir ? Écris-le ici 👇"],
-["Le réveil","alarm clock on a bedside table","o","h","Mon réveil en a marre",["6 h 02, le biberon. 6 h 45, l'école. 7 h 30, le travail.","Je sonne six fois par jour.","Pas une seule alarme ne s'appelle « Moi »."],"Programme une alarme pour toi. Juste 10 minutes."],
-["Le sapin","decorated Christmas tree in a living room","o","h","Mon sapin a vu toute la scène",["Elle m'a décoré pendant trois heures pour que tout soit parfait.","Elle a refait la guirlande quatre fois.","Tout le monde m'admire. Personne ne lui a dit merci."],"Le Noël parfait, il est pour qui ?"],
-["La boîte de chocolats","open box of chocolates on a coffee table","v","h","La boîte de chocolats balance",["« J'en prends juste un. » … « Bon, deux. »","Après, elle se dit qu'elle n'a aucune volonté.","Elle a surtout eu une journée où personne ne lui a demandé comment elle allait."],"Ce n'est pas un manque de volonté. 🤍"],
-["Le sac à main","open handbag on a chair","o","h","J'ai vidé mon sac à main",["Mouchoirs, pansements, gâteaux, un doudou, du paracétamol.","Tout pour tout le monde.","Et pour elle ? Un rouge à lèvres. Jamais ouvert."],"Montre-moi ton sac, je te dirai qui tu portes."],
-["Le canapé","living room sofa with a blanket","v","d","Mon canapé la voit tous les soirs",["Elle s'effondre sur moi : « Je suis nulle, j'ai rien fait. »","Trois lessives, deux repas, une réunion, un chagrin consolé.","Ce n'est pas de la flemme. C'est de l'épuisement."],"Joyeux Noël à toutes celles qui tiennent la maison debout. 🎄"],
-["L'agenda","paper planner open on a desk","o","h","Mon agenda a fait le bilan de l'année",["Dentiste du petit. Réunion. Anniversaire de belle-maman.","J'ai 365 pages.","Elle n'a jamais noté un seul rendez-vous avec elle-même."],"Et si ton premier rendez-vous de 2027, c'était avec toi ?"],
-["Le carnet vide","blank notebook on a bedside table","p","d","Mon carnet attendait depuis 3 ans",["Elle m'a acheté pour écrire ses rêves. Il y a trois ans.","Hier, elle a enfin ouvert la première page…","Elle a écrit une seule phrase : « Ce qui me ressemble vraiment. » C'est un début."],"Et toi, quelle phrase tu écrirais sur ta première page ? 👇"],
-["Le tapis de yoga","rolled yoga mat behind a door","e","d","Mon tapis de yoga, un an après",["Elle m'a acheté en janvier : « Cette année, je prends du temps pour moi. »","Je suis derrière la porte depuis.","Elle ne manque pas de motivation. Elle manque de permission."],"Ta bonne résolution, c'est quoi ? Pas pour eux. Pour toi."],
-["Les baskets","pair of sneakers by the front door","p","h","Mes baskets ont un message",["Elle me regarde. Je la regarde.","« Je suis pas sportive, je suis comme ça. »","Personne ne lui demande un marathon. Juste le tour du quartier. Pour elle."],"« Je suis comme ça », c'est rarement vrai."],
-["La robe au placard","dress hanging at the back of a wardrobe","e","d","Elle ne m'a jamais portée",["Elle m'a achetée parce que j'étais tellement elle.","Puis elle s'est dit : « C'est pas un peu trop… pour moi ? »","Ce n'est pas moi qui suis trop. C'est elle qui s'est faite toute petite."],"Toi aussi, tu as un vêtement « trop toi » qui attend ?"],
-["La chaise de la cuisine","wooden kitchen chair at a family table","o","d","La chaise qui l'attend toujours",["Elle est toujours la dernière à s'asseoir.","Et la première à se lever si quelqu'un a besoin d'un truc.","Ce soir, j'aimerais qu'elle reste assise jusqu'au bout."],"Tag celle qui mange toujours debout."],
-["La balance","bathroom scale on a tiled floor","v","d","Ma balance a quelque chose à avouer",["Elle monte sur moi tous les matins…","…comme si j'allais lui dire si elle a le droit d'être bien aujourd'hui.","Je mesure son poids. Pas sa valeur."],"Ta valeur ne tient pas sur une balance. 🤍"],
-["La machine à laver","washing machine in a laundry room","o","h","Ma machine à laver sait tout",["Quatre lessives par semaine. Maillots de foot, doudous, chemises.","Je connais les vêtements de toute la famille.","Les siens ? Toujours les trois mêmes tenues. « Pas besoin, c'est pour moi. »"],"« C'est pour moi, pas besoin. » Tu le dis souvent ?"],
-["La bougie parfumée","unlit scented candle on a shelf","e","d","Ma bougie n'a jamais été allumée",["Elle m'a achetée pour « les moments pour elle ».","Ça fait huit mois.","Elle attend d'avoir le temps. Mais le temps, on ne le trouve pas. On le prend."],"Ce soir, allume-la. Même 10 minutes."],
-["L'élastique à cheveux","hair tie on a bathroom sink","v","h","Mon élastique témoigne",["Chignon de crise depuis 2019.","Elle dit : « Je suis pas du genre à me faire belle. »","Elle était de ce genre-là. Avant de ne plus avoir le temps."],"Elle est où, celle que tu étais avant ?"],
-["L'oreiller","pillow on a bed in soft night light","v","d","Ce que mon oreiller entend chaque soir",["Chaque soir, elle me raconte tout ce qu'elle a mal fait.","Elle repasse sa journée dix fois.","Personne ne lui dit ce qu'elle a bien fait. Alors moi, je le pense très fort."],"Écris ici une chose que tu as bien faite aujourd'hui. 👇"],
-["Les clés de voiture","car keys on an entryway table","o","h","Mes clés connaissent la ville par cœur",["École, courses, foot, danse, pharmacie.","Je connais toutes les routes de la ville.","Elle ne m'a jamais prises pour aller là où elle, elle avait envie."],"Si tu prenais la voiture juste pour toi, tu irais où ?"],
-["Les crayons de couleur","box of colored pencils in a drawer","e","d","Les crayons du fond du tiroir",["Petite, elle dessinait partout.","Un jour, quelqu'un a dit : « Ce n'est pas un métier. »","Elle ne dessine plus. Mais nous, on est toujours là."],"Qu'est-ce que tu aimais faire avant qu'on te dise d'arrêter ?"],
-["L'assiette ébréchée","chipped plate on a kitchen table","o","h","L'assiette ébréchée parle enfin",["C'est toujours moi qu'elle prend, l'assiette ébréchée.","Les belles, c'est pour les invités, les enfants, son mari.","Elle mange les restes. Dans moi. Debout."],"Ce soir, prends la belle assiette. Tu es une invitée aussi."],
-["La porte d'entrée","front door of a family home seen from inside","p","d","Ce que ma porte a remarqué",["Le soir, elle rentre et redevient « maman », « chérie », « la cheffe ».","Hier, elle est restée deux minutes dans la voiture avant d'entrer.","Ces deux minutes, c'est le début. J'espère qu'elle les gardera."],"Tes deux minutes à toi, c'est quand ?"],
-["Le livre de chevet","book with a bookmark on a bedside table","e","d","Mon livre de chevet a abandonné",["Page 34. Depuis le mois de mars.","Elle s'endort dès qu'elle m'ouvre.","Elle n'a pas arrêté de lire. Elle a perdu le seul moment calme de sa journée."],"Tu es à quelle page, toi ?"],
-["Le post-it du frigo","sticky note on a fridge door","o","h","Mon frigo est couvert de post-it",["« Pédiatre. Pain. Cadeau maîtresse. Rappeler maman. »","Elle colle des post-it partout pour ne rien oublier.","Elle n'a oublié qu'une seule personne : elle."],"Écris ton prénom sur ta liste de demain."],
-["Le frigo","fridge in a kitchen at night","v","h","Mon frigo m'a grillée",["Elle m'ouvre toutes les vingt minutes.","Elle ne cherche même pas à manger.","Ce qu'elle cherche, c'est une pause. Et je n'en ai pas en stock."],"Ce n'est pas la faim, c'est la fatigue."],
-["La bouteille d'eau","reusable water bottle on a kitchen counter","p","h","Ma gourde a vu un petit miracle",["Elle m'a achetée pour « reprendre sa vie en main ».","Pendant trois semaines, je l'ai regardée depuis le plan de travail.","Ce matin, elle a bu une gorgée. Pour elle. Je compte ça comme une victoire."],"Les petits pas comptent. Tous."],
-["La valise","suitcase on top of a wardrobe","e","d","Ma valise rêvait de partir",["Elle voulait faire le tour du monde. J'étais prête.","Je ne sers plus qu'aux week-ends chez sa belle-mère.","Le rêve n'est pas mort. Il attend qu'elle le reprenne au sérieux."],"Ton rêve rangé en haut du placard, c'est quoi ?"],
-["La tasse « Meilleure maman »","mug with the words Best Mom on a table","p","d","Ma tasse « meilleure maman » a un aveu",["Elle m'a reçue pour la fête des mères : « Meilleure maman du monde ».","Elle boit dedans en se disant qu'elle ne mérite pas.","Cette année, j'aimerais qu'il soit écrit autre chose : « Une femme qui sait ce qui lui ressemble »."],"30 objets plus tard… et toi, qu'est-ce que tes objets diraient de toi ? 🌞"]
-];
-const FIN="Et toi… qu'est-ce que tes objets diraient de toi ?";
-const start=new Date(2026,11,7);
-const off=[0,2,4];
-const dates=E.map((_,i)=>{const d=new Date(start);d.setDate(d.getDate()+Math.floor(i/3)*7+off[i%3]);return d});
-const fmt=d=>d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
-let st={};try{st=JSON.parse(localStorage.getItem('smop')||'{}')}catch(e){st={}}
-const save=()=>{try{localStorage.setItem('smop',JSON.stringify(st))}catch(e){}};
+const BIO="La maison parle. Elle a des choses à dire sur toi 🤍\nUne série sur celle qui fait tout.";
+const H="#simesobjetsparlaient #lamaisonquiparle #chargementale #maman #objetsquiparlent";
+const EP=[
+{o:"Le téléphone",d:"2026-12-07",t:"Émouvant",ok:1,a:"Ce qu'elle efface tous les soirs…",
+v:"Tous les soirs, elle tape le même message. Et tous les soirs… elle l'efface.\nMoi, c'est son téléphone. Je vois tout. Absolument tout.\nSept heures douze. Marc : « Tu peux récupérer le petit ? » « Oui, pas de souci ! »\nNeuf heures. Le groupe des mamans : « Qui peut faire les crêpes pour vendredi ? » « Moi ! » Elle n'a pas de poêle à crêpes.\nMidi quarante. Claire, du boulot : « Tu peux me remplacer jeudi ? » « Oui, je peux ! »\nSeize heures. L'école : « Il manque un parent pour la sortie piscine. » Elle a répondu en quatre secondes. Record battu.\nVingt-deux heures. Maman : « Tu me rends un service, ma chérie ? » Devinez.\nEt puis vers minuit, quand tout le monde dort… elle écrit ça. « En fait… je suis épuisée. J'aurais besoin… » Effacé.\nJ'ai relu un an de messages. Elle n'a jamais écrit « non ». Pas une seule fois.",
+s:"Le téléphone parle en gros plan, puis ses écrans de messages défilent heure par heure, et on la voit taper puis effacer.",
+l:"Elle tape. Elle efface. Tous les soirs.\nEt toi, c'est quoi le message que tu n'envoies jamais ?",
+p:"C'est quoi le message que tu as déjà tapé… puis effacé ? 👇"},
+{o:"Le frigo",d:"2026-12-09",t:"Drôle",a:"On m'a ouvert 23 fois aujourd'hui.",
+v:"Je suis le frigo. Aujourd'hui, on m'a ouvert vingt-trois fois.\nSept heures. Le grand ouvre. Il regarde. Il dit : « Y a rien à manger. » Il referme. Il y avait quarante-deux produits.\nDix heures. Lui : « Il est où, le beurre ? » Devant lui. Depuis toujours.\nSeize heures trente. Les enfants. Ouvrir, regarder, refermer. Trois fois. Comme si j'allais changer d'avis.\nDix-neuf heures. Elle ouvre. Elle ne regarde même pas. Elle sait déjà : il manque le lait, les œufs, et un plan pour demain.\nVingt-deux heures. Tout le monde dort. Elle m'ouvre une dernière fois. Elle ne prend rien. Elle reste là, dans le froid, trente secondes.\nC'est le seul endroit de la maison où personne ne lui demande rien.\n… Bon. Ferme la porte, quand même.",
+s:"Un compteur d'ouvertures écrit au feutre sur la porte (post-it et bâtons), une ligne par personne. Pour elle, la case reste vide jusqu'à 22 h.",
+l:"23 ouvertures. 1 seule personne qui sait ce qu'il manque.\nTague celle qui fait les courses chez toi.",
+p:"Chez toi, c'est quoi la phrase préférée devant le frigo ? 👇"},
+{o:"Le panier à linge",d:"2026-12-11",t:"Drôle",a:"Personne ne m'a jamais vidé. Sauf elle.",
+v:"Je suis le panier à linge. Tout le monde me connaît. Personne ne m'a jamais vidé.\nLundi. Il a posé un t-shirt… à côté de moi. À dix centimètres. Si près du but.\nMardi. Le petit a mis une chaussette dedans. Une seule. L'autre vit sa vie.\nMercredi. Je déborde. On me prend en photo, on rigole, on s'en va.\nJeudi. Elle trie. Blanc, couleur, « ça, c'est à qui ? ». Elle plie à minuit devant une série qu'elle ne regarde pas.\nVendredi. Quelqu'un crie : « Il est où mon jean ? » Dans le placard. Plié. Par magie.\nCette année, j'ai vu passer quatre cents chaussettes. Et zéro « merci ».\n… Bon. J'en ai perdu quelques-unes, moi aussi.",
+s:"Un carnet de bord de la semaine écrit à la main, jour par jour, avec un compteur de chaussettes orphelines qui grimpe.",
+l:"400 chaussettes. 0 merci.\nEnvoie ça à quelqu'un qui croit que le linge se plie tout seul.",
+p:"Combien de chaussettes orphelines chez toi en ce moment ? 👇"},
+{o:"Le miroir",d:"2026-12-14",t:"Émouvant",a:"Ce qu'elle se dit à 6 h 52.",
+v:"Je suis le miroir de la salle de bain. Elle me regarde quatre secondes par jour. Le temps de vérifier que ça tient.\nLundi, six heures cinquante-deux : « T'as vu ta tête. »\nMardi : « Allez. Ça va aller. »\nMercredi, elle ne dit rien. Elle cache ses cernes. Deux couches.\nJeudi, elle sourit. Juste pour vérifier qu'elle sait encore.\nVendredi, sa fille passe derrière elle : « T'es belle, maman. » Elle répond : « Arrête, je suis pas coiffée. »\nÇa fait des années qu'elle se regarde.\nEt des années qu'elle ne se voit plus.",
+s:"Le miroir embué : ce qu'elle se dit s'écrit au doigt dans la buée, jour après jour, puis s'efface.",
+l:"4 secondes par jour devant moi.\nEt toi, tu te dis quoi le matin ?",
+p:"Écris ici une chose gentille que tu ne te dis jamais. 🤍"}];
+const NEXT=["Le réveil qui sonne pour tout le monde sauf pour elle","Le sapin qu'elle a fait seule","La boîte de chocolats dont elle ne mange que les cassés","Le siège de la voiture, son seul moment calme","Le café qu'elle ne boit jamais chaud","Le canapé où elle ne s'assoit jamais"];
+
+let st={};try{st=JSON.parse(localStorage.getItem('smop2')||'{}')}catch(e){st={}}
+const save=()=>{try{localStorage.setItem('smop2',JSON.stringify(st))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const tags=e=>"#simesobjetsparlaient "+PIL[e[2]].h+" #fyp";
-const prompt=e=>"The "+e[1]+" in the uploaded photo "+TONE[e[3]];
-const caption=e=>e[6]+"\n\n"+tags(e);
-const voice=e=>e[5].join("\n")+"\n"+FIN;
-let filt='all';
+const day=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=s=>day(s).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
+const cap=e=>e.l+"\n\n"+H;
 const toast=t=>{const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),1600)};
 const copy=t=>{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copié ✓'),()=>toast('Sélectionne le texte pour le copier'))};
 
@@ -304,55 +323,42 @@ document.getElementById('bioPrev').textContent=BIO;
 document.getElementById('bioBtn').onclick=()=>copy(BIO);
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>copy(b.dataset.c));
 
-const TC=['#ff5d73','#6b4fc8','#178f85','#e8a400','#2f8f3e','#e8475d'];
+const TC=['#ff5d73','#178f85','#6b4fc8','#e8a400','#2f8f3e','#e8475d'];
 const shapes=[
 '<rect x="38" y="30" width="44" height="86" rx="8" fill="#2a1d3a"/><rect x="42" y="36" width="36" height="72" rx="4" fill="#9ad7ff"/>',
-'<rect x="30" y="52" width="50" height="58" rx="10" fill="#fff"/><path d="M80 66 q18 0 16 14 q-2 12 -16 11" fill="none" stroke="#fff" stroke-width="7"/>',
+'<rect x="28" y="18" width="64" height="112" rx="10" fill="#f4f1ea"/><line x1="28" y1="58" x2="92" y2="58" stroke="#c9c2b5" stroke-width="3"/><rect x="80" y="30" width="5" height="18" rx="2" fill="#9a9184"/>',
+'<path d="M28 52 h64 l-8 70 h-48z" fill="#e9d3a8"/><path d="M34 62 h52 M33 76 h54 M32 90 h56 M31 104 h58" stroke="#c7a56b" stroke-width="3"/>',
 '<ellipse cx="60" cy="74" rx="34" ry="46" fill="#cfe9f5" stroke="#fff" stroke-width="6"/>',
-'<path d="M60 22 l34 84 h-68z" fill="#1f7a3a"/><rect x="54" y="104" width="12" height="16" fill="#7a4a24"/>',
 '<circle cx="60" cy="74" r="38" fill="#fff"/><circle cx="34" cy="38" r="10" fill="#fff"/><circle cx="86" cy="38" r="10" fill="#fff"/>',
-'<rect x="16" y="64" width="88" height="40" rx="12" fill="#fff"/><rect x="22" y="48" width="76" height="26" rx="10" fill="#ffe3ea"/>'];
-const tnames=['Le téléphone','Le café froid','Le miroir','Le sapin','Le réveil','Le canapé'];
-document.getElementById('tiles').innerHTML=shapes.map((s,i)=>'<div class="tile" style="background:'+TC[i]+'"><svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+s+'<use href="#face" transform="translate(60 '+(i==3?80:76)+') scale(.62)"/></svg><span>'+tnames[i]+'</span></div>').join('');
+'<path d="M60 22 l34 84 h-68z" fill="#1f7a3a"/><rect x="54" y="104" width="12" height="16" fill="#7a4a24"/>'];
+const tn=['Le téléphone','Le frigo','Le panier','Le miroir','Le réveil','Le sapin'];
+document.getElementById('tiles').innerHTML=shapes.map((s,i)=>'<div class="tile" style="background:'+TC[i]+'"><svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+s+'<use href="#face" transform="translate(60 '+(i==1?58:i==2?82:i==5?80:76)+') scale(.62)"/></svg><span>'+tn[i]+'</span></div>').join('');
 
-document.getElementById('filters').innerHTML='<button data-f="all" aria-pressed="true">Toutes</button>'+Object.entries(PIL).map(([k,p])=>'<button data-f="'+k+'" aria-pressed="false">'+p.n+'</button>').join('')+'<button data-f="todo" aria-pressed="false">À publier</button>';
-document.getElementById('filters').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;filt=b.dataset.f;document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()};
+document.getElementById('week').innerHTML=EP.map(e=>'<li><div><b>'+esc(fmt(e.d))+' à 20 h 30 : '+esc(e.o)+'</b><p>'+(e.ok?'Vidéo prête, tu peux la publier.':'Texte prêt ci-dessous. Je produis la vidéo dès que tu le valides.')+'</p></div></li>').join('');
+document.getElementById('next').textContent=NEXT.join(' · ');
 
-function render(){
-  let html='',wk=-1;
-  E.forEach((e,i)=>{
-    const s=st[i]||{};const p=PIL[e[2]];
-    if(filt==='todo'&&s.d)return;
-    if(filt!=='all'&&filt!=='todo'&&filt!==e[2])return;
-    const w=Math.floor(i/3);if(w!==wk){wk=w;html+='<div class="wk">Semaine '+(w+1)+'</div>'}
-    html+='<details class="ep'+(s.d?' done':'')+'" data-i="'+i+'"><summary><span class="date">'+esc(fmt(dates[i]))+'</span><span class="obj">'+(i+1)+'. '+esc(e[0])+'<small>'+(e[3]==='h'?'Drôle':'Douce')+'</small></span><span class="chip" style="background:'+p.c+'">'+p.n+'</span></summary><div class="body"><div><div class="lab">Accroche écrite (1re seconde)</div><p class="hook">'+esc(e[4])+'</p><ol class="plans">'+e[5].map((t,j)=>'<li><b>Plan '+(j+1)+(j===2?' : la claque':'')+'</b>'+esc(t)+'</li>').join('')+'<li><b>Fin écrite</b>'+esc(FIN)+'</li></ol><div class="row"><button data-a="v">Copier le texte de la voix</button></div></div><div><div class="lab">Légende et hashtags</div><p style="white-space:pre-line">'+esc(caption(e))+'</p><div class="row"><button data-a="l">Copier la légende</button></div><div class="lab">Consigne IA pour CapCut (en anglais, c\'est normal)</div><div class="prompt">'+esc(prompt(e))+'</div><div class="row"><button data-a="p" class="ok">Copier la consigne IA</button></div><div class="stat"><label class="check" style="flex-direction:row"><input type="checkbox" data-a="d"'+(s.d?' checked':'')+'> Publiée</label><label>Vues à 48 h<input type="number" inputmode="numeric" min="0" id="v'+i+'" data-a="views" value="'+(s.v??'')+'"></label><label>Partages<input type="number" inputmode="numeric" min="0" id="s'+i+'" data-a="shares" value="'+(s.s??'')+'"></label></div></div></div></details>';
-  });
-  document.getElementById('list').innerHTML=html||'<p>Tout est publié dans ce filtre. Bravo 🌞</p>';
-  stats();
+document.getElementById('list').innerHTML=EP.map((e,i)=>'<details class="ep" data-i="'+i+'"'+(i===0?' open':'')+'><summary><span class="date">'+esc(fmt(e.d))+'</span><span class="obj">'+(i+1)+'. '+esc(e.o)+'<small>'+esc(e.t)+'</small></span><span class="state'+(e.ok?' go':'')+'">'+(e.ok?'Vidéo prête':'Texte prêt')+'</span></summary><div class="body"><div><div class="lab">Accroche (1re seconde)</div><p class="hook">'+esc(e.a)+'</p><div class="lab">Texte de la voix</div><div class="script">'+esc(e.v)+'</div><div class="lab">Ce qu\'on voit au milieu</div><p>'+esc(e.s)+'</p></div><div><div class="lab">Légende et hashtags</div><p style="white-space:pre-line">'+esc(cap(e))+'</p><div class="row"><button class="ok" data-a="l">Copier la légende</button></div><div class="lab">Commentaire à épingler</div><p>'+esc(e.p)+'</p><div class="row"><button data-a="p">Copier le commentaire</button><button data-a="v">Copier le texte de la voix</button></div></div></div></details>').join('');
+document.getElementById('list').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const e=EP[+b.closest('details').dataset.i];copy(b.dataset.a==='l'?cap(e):b.dataset.a==='p'?e.p:e.v)};
+
+const F=[['v','Vues à 48 h'],['r','Encore là à 3 s (%)'],['m','Visionnage moyen (s)'],['s','Partages'],['a','Abonnés gagnés']];
+document.querySelector('#trk tbody').innerHTML=EP.map((e,i)=>'<tr><td><b>'+esc(e.o)+'</b><br><small>'+esc(fmt(e.d))+'</small></td>'+F.map(([k,l])=>'<td class="n"><input type="number" inputmode="numeric" min="0" id="t'+i+k+'" data-i="'+i+'" data-k="'+k+'" aria-label="'+esc(l+' : '+e.o)+'" value="'+esc((st[i]||{})[k]??'')+'"></td>').join('')+'<td class="flag" id="f'+i+'"></td></tr>').join('');
+document.getElementById('trk').oninput=ev=>{const x=ev.target;if(!x.dataset.k)return;const i=x.dataset.i;st[i]=st[i]||{};st[i][x.dataset.k]=x.value===''?null:+x.value;save();verdict()};
+
+function verdict(){
+  const rows=EP.map((e,i)=>[e,st[i]||{}]).filter(([,s])=>s.v!=null);
+  EP.forEach((e,i)=>{const s=st[i]||{};document.getElementById('f'+i).textContent=s.r!=null&&s.r<70?'Ouverture à revoir':''});
+  const box=document.getElementById('verdict');box.className='verdict';
+  if(!rows.length){box.textContent="Pas encore de chiffres. Le point d'étape se fera après 10 vidéos publiées ; d'ici là, chaque vidéo sous 70 % à 3 s est signalée pour qu'on retravaille son ouverture.";return}
+  const avg=k=>{const r=rows.filter(([,s])=>s[k]!=null);return r.length?r.reduce((a,[,s])=>a+s[k],0)/r.length:null};
+  const v=avg('v'),r=avg('r'),n=rows.length;
+  const top=rows.slice().sort((a,b)=>(b[1].s||0)-(a[1].s||0))[0];
+  let t=n+' vidéo'+(n>1?'s':'')+' notée'+(n>1?'s':'')+'. Vues moyennes : '+Math.round(v).toLocaleString('fr-FR')+(r!=null?' · encore là à 3 s : '+Math.round(r)+' %':'')+'. La plus partagée : '+top[0].o+'.';
+  if(n<10){box.textContent=t+" Point d'étape dans "+(10-n)+' vidéo'+(10-n>1?'s':'')+'.';return}
+  if(v<1000&&(r==null||r<70)){box.classList.add('bad');t+=" Point d'étape : on change l'ouverture et le format avant de recharger le crédit."}
+  else{box.classList.add('good');t+=" Point d'étape : ça prend. On continue, et on fait vite une suite de « "+top[0].o+" »."}
+  box.textContent=t;
 }
-const L=document.getElementById('list');
-L.addEventListener('click',ev=>{const b=ev.target.closest('button[data-a]');if(!b)return;const e=E[+b.closest('details').dataset.i];const a=b.dataset.a;copy(a==='v'?voice(e):a==='l'?caption(e):prompt(e))});
-L.addEventListener('change',ev=>{const t=ev.target;const d=t.closest('details');if(!d)return;const i=+d.dataset.i;st[i]=st[i]||{};
-  if(t.dataset.a==='d'){st[i].d=t.checked;d.classList.toggle('done',t.checked)}
-  if(t.dataset.a==='views')st[i].v=t.value===''?undefined:+t.value;
-  if(t.dataset.a==='shares')st[i].s=t.value===''?undefined:+t.value;
-  save();stats()});
-
-function stats(){
-  const n=E.filter((_,i)=>st[i]&&st[i].d).length;
-  document.getElementById('bar').style.width=(n/E.length*100)+'%';
-  document.getElementById('count').textContent=n+' vidéo'+(n>1?'s':'')+' publiée'+(n>1?'s':'')+' sur 30';
-  const rows=Object.entries(PIL).map(([k,p])=>{const r=E.map((e,i)=>[e,st[i]||{}]).filter(([e,s])=>e[2]===k&&s.v!=null);const av=f=>r.length?Math.round(r.reduce((a,[,s])=>a+(s[f]||0),0)/r.length).toLocaleString('fr-FR'):'–';return '<tr><td><span class="chip" style="background:'+p.c+'">'+p.n+'</span></td><td>'+r.length+'</td><td>'+av('v')+'</td><td>'+av('s')+'</td></tr>'});
-  document.querySelector('#pillTable tbody').innerHTML=rows.join('');
-  let best=-1;E.forEach((_,i)=>{const s=st[i];if(s&&s.s!=null&&(best<0||s.s>st[best].s))best=i});
-  document.getElementById('bestBox').innerHTML=best<0?'<p class="box">Pas encore de chiffres. Note les vues et les partages de ta première vidéo 48 heures après sa publication.</p>':'<p class="best">Ta vidéo la plus partagée : '+esc(E[best][0])+' ('+st[best].s+' partages). Refais un épisode du même thème, sur le même ton.</p>';
-}
-
-const PINS=["Et toi, c'est quel objet chez toi qui en aurait le plus à dire ? 👇","Dis-moi quel objet doit parler la prochaine fois. Je lis tout 🤍","Envoie cette vidéo à celle qui s'oublie toujours."];
-document.getElementById('pins').innerHTML=PINS.map((t,i)=>'<div class="copyline"><span>'+esc(t)+'</span><button data-pin="'+i+'">Copier</button></div>').join('');
-document.getElementById('pins').onclick=ev=>{const b=ev.target.closest('button');if(b)copy(PINS[+b.dataset.pin])};
-
-render();
+verdict();
 }
 </script>
 </body>
