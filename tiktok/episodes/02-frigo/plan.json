@@ -1,0 +1,52 @@
+{
+ "id": "02-frigo",
+ "accroche": "On m'a ouvert 23 fois aujourd'hui.",
+ "chute": "Vendredi : le panier à linge parle.",
+ "sous_y": 1545,
+ "segments": [
+  {
+   "video": "A_parle.mp4",
+   "sous": [
+    [
+     0.05,
+     1.5,
+     "Je suis le frigo."
+    ],
+    [
+     1.6,
+     5.1,
+     "Aujourd'hui, on m'a ouvert 23 fois."
+    ],
+    [
+     5.95,
+     7.6,
+     "Oui. Je compte."
+    ]
+   ]
+  },
+  {
+   "video": "milieu.mp4",
+   "sous": []
+  },
+  {
+   "video": "F_parle.mp4",
+   "sous": [
+    [
+     0.1,
+     2.0,
+     "C'est le seul endroit de la maison"
+    ],
+    [
+     2.0,
+     4.1,
+     "où personne ne lui demande rien."
+    ],
+    [
+     5.4,
+     7.4,
+     "Bon. Ferme la porte, quand même."
+    ]
+   ]
+  }
+ ]
+}

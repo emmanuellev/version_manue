@@ -1,0 +1,115 @@
+{
+ "titre": "Ouvertures du frigo",
+ "sous_titre": "aujourd'hui",
+ "compteur": [
+  [
+   0.36,
+   4
+  ],
+  [
+   9.16,
+   9
+  ],
+  [
+   15.36,
+   16
+  ],
+  [
+   22.56,
+   21
+  ],
+  [
+   31.96,
+   23
+  ]
+ ],
+ "lignes": [
+  {
+   "t": 0.31,
+   "heure": "7:00",
+   "qui": "Le grand",
+   "notes": [
+    [
+     3.26,
+     "« Y a rien à manger. »"
+    ],
+    [
+     7.08,
+     "(42 produits dedans)",
+     "rouge"
+    ]
+   ]
+  },
+  {
+   "t": 9.09,
+   "heure": "10:00",
+   "qui": "Lui",
+   "notes": [
+    [
+     10.71,
+     "« Il est où le beurre ? »"
+    ],
+    [
+     12.36,
+     "→ devant lui",
+     "rouge"
+    ]
+   ]
+  },
+  {
+   "t": 15.28,
+   "heure": "16:30",
+   "qui": "Les enfants",
+   "notes": [
+    [
+     16.36,
+     "ouvrir, regarder, refermer… ×3"
+    ],
+    [
+     20.26,
+     "(comme si j'allais changer d'avis)",
+     "rouge"
+    ]
+   ]
+  },
+  {
+   "t": 22.49,
+   "heure": "19:00",
+   "qui": "Elle",
+   "notes": [
+    [
+     23.71,
+     "ne regarde même pas"
+    ],
+    [
+     27.26,
+     "manque : lait, œufs"
+    ],
+    [
+     29.56,
+     "+ un plan pour demain"
+    ]
+   ]
+  },
+  {
+   "t": 31.93,
+   "heure": "22:00",
+   "qui": "Elle",
+   "notes": [
+    [
+     32.66,
+     "tout le monde dort"
+    ],
+    [
+     36.46,
+     "rien pris. reste là, au froid",
+     "rouge"
+    ]
+   ]
+  }
+ ],
+ "tampon": [
+  40.21,
+  "30 s"
+ ]
+}
