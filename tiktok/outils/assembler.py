@@ -5,7 +5,7 @@ Usage : python3 assembler.py plan.json sortie.mp4
 plan.json :
 {"id": "01-telephone", "accroche": "...", "chute": "", "sous_y": 520,
  "segments": [
-   {"anim": "A_anim.mp4", "image": "img.jpg", "texte": "Je suis son téléphone. Je vois tout."},
+   {"anim": "A_anim.mp4", "image": "img.jpg", "texte": "Je suis son téléphone. Je vois tout.", "zoom": [1.5, 0.55, 0.69]},
    {"video": "milieu.mp4", "sous": [[t0, t1, "texte"], ...]},
    {"anim": "F_anim.mp4", "image": "img.jpg", "texte": "..."}]}
 """
@@ -41,7 +41,12 @@ def main(planf, sortie):
         else:
             v = os.path.join(base, s["video"]); d = duree(v); loc = s.get("sous", [])
         n = os.path.join(tmp, f"n{i}.mp4")
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", v, "-vf",
+        zf = ""
+        if s.get("zoom"):  # [facteur, cx, cy] en fraction de l'image : resserre le cadre sur le visage
+            z, cx, cy = s["zoom"]
+            zf = (f"crop=iw/{z}:ih/{z}:min(max(iw*{cx}-iw/{z}/2\\,0)\\,iw-iw/{z}):"
+                  f"min(max(ih*{cy}-ih/{z}/2\\,0)\\,ih-ih/{z}),")
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", v, "-vf", zf +
                         "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30",
                         "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "aac", "-ar", "44100",
                         "-ac", "1", n], check=True)
