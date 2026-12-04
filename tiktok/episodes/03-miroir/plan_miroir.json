@@ -1,0 +1,62 @@
+{
+ "id": "03-miroir",
+ "accroche": "Ce que mon miroir voit chaque matin",
+ "sous_y": 1250,
+ "segments": [
+  {
+   "anim": "mA_anim.mp4",
+   "image": "/home/user/version_manue/tiktok/videos/03-miroir-v2.jpg",
+   "texte": "Je suis le miroir de sa salle de bain."
+  },
+  {
+   "video": "mMid.mp4",
+   "sous": [
+    [
+     0.18,
+     2.97,
+     "Tous les matins, elle passe devant moi en 30 secondes."
+    ],
+    [
+     3.44,
+     7.15,
+     "Elle regarde ses cernes, son ventre, ses cheveux qu'elle n'a pas eu le temps de faire."
+    ],
+    [
+     7.78,
+     10.23,
+     "Elle dit rien, mais je l'entends quand même."
+    ],
+    [
+     10.4,
+     11.67,
+     "« T'as vu ta tête ? »"
+    ],
+    [
+     12.82,
+     14.83,
+     "Hier, sa fille s'est arrêtée devant moi."
+    ],
+    [
+     15.0,
+     19.73,
+     "Elle a pris la même pose que sa maman, et elle a dit : « Moi, plus tard, je veux être comme maman. »"
+    ],
+    [
+     20.28,
+     21.05,
+     "Elle n'a pas entendu."
+    ],
+    [
+     21.1,
+     22.79,
+     "Elle était déjà repartie."
+    ]
+   ]
+  },
+  {
+   "anim": "mF_anim.mp4",
+   "image": "/home/user/version_manue/tiktok/videos/03-miroir-v2.jpg",
+   "texte": "Moi, j'aimerais qu'un jour, elle se regarde comme sa fille la regarde."
+  }
+ ]
+}

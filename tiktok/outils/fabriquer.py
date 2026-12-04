@@ -73,29 +73,47 @@ def retoucher(ep, raw, w):
     fr = os.path.join(w, "f.png")
     W, H = map(int, sh("ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
                        "stream=width,height", "-of", "csv=p=0", raw).strip().split(","))
-    masks = []
+    fs = []
+    o = np.asarray(Image.open(ep["image"]).convert("L").resize((W, H))).astype(int)
     for t in (duree(raw) * 0.3, duree(raw) * 0.6):
         sh("ffmpeg", "-loglevel", "error", "-y", "-ss", str(t), "-i", raw, "-frames:v", "1", fr)
-        f = np.asarray(Image.open(fr).convert("L")).astype(int)
-        o = np.asarray(Image.open(ep["image"]).convert("L").resize((W, H))).astype(int)
-        masks.append(np.abs(f - o) > 60)
-    m = masks[0] & masks[1]  # le texte est fixe, le visage bouge
+        fs.append(np.asarray(Image.open(fr).convert("L")).astype(int))
+    # texte parasite : différent de l'image d'origine, mais identique aux deux instants (le visage, lui, bouge)
+    m = (np.abs(fs[0] - o) > 35) & (np.abs(fs[1] - o) > 35) & (np.abs(fs[0] - fs[1]) < 14)
     rows = m.sum(1)
-    ys = [y for y in range(int(H * 0.45), H) if rows[y] > W * 0.12]
+    ys = [y for y in range(int(H * 0.45), H) if rows[y] > W * 0.07]
     out = os.path.join(w, "clean.mp4")
-    if not ys:
+    # bandes de texte : suites de lignes contiguës, peu hautes (une ligne de sous-titre)
+    runs, cur = [], []
+    for y in ys:
+        if cur and y - cur[-1] > 3:
+            runs.append(cur); cur = []
+        cur.append(y)
+    if cur:
+        runs.append(cur)
+    bandes = []
+    for r in runs:
+        if 12 <= len(r) <= 130:
+            y0, y1 = max(r[0] - 8, 0), min(r[-1] + 8, H - 1)
+            cols = m[y0:y1].sum(0); xs = [x for x in range(W) if cols[x] > 1]
+            if xs:
+                bandes.append((y0, y1, max(min(xs) - 24, 0), min(max(xs) + 24, W - 1)))
+    bandes += [tuple(b) for b in ep.get("bandes", [])]  # bandes repérées à la main
+    if not bandes:
         print(ep["id"], "pas de sous-titres parasites")
         sh("cp", raw, out); return out
-    y0, y1 = max(min(ys) - 8, 0), min(max(ys) + 8, H - 1)
-    cols = m[y0:y1].sum(0); xs = [x for x in range(W) if cols[x] > 1]
-    x0, x1 = max(min(xs) - 24, 0), min(max(xs) + 24, W - 1)
-    bw, bh = x1 - x0, y1 - y0
-    print(ep["id"], f"retouche bande y={y0}-{y1} x={x0}-{x1}")
-    fc = (f"[1:v]scale={W}:{H},crop={bw}:{bh}:{x0}:{y0},format=rgba,"
-          f"geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='255*min(1,min(Y,{bh-1}-Y)/8)*min(1,min(X,{bw-1}-X)/16)'[p];"
-          f"[0:v][p]overlay={x0}:{y0}:shortest=1[v]")
+    chain, lab = "[0:v]", 0
+    fc = ""
+    for i, (y0, y1, x0, x1) in enumerate(bandes):
+        bw, bh = x1 - x0, y1 - y0
+        print(ep["id"], f"retouche bande y={y0}-{y1} x={x0}-{x1}")
+        fc += (f"[1:v]scale={W}:{H},crop={bw}:{bh}:{x0}:{y0},format=rgba,"
+               f"geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='255*min(1,min(Y,{bh-1}-Y)/8)*min(1,min(X,{bw-1}-X)/16)'[p{i}];"
+               f"{chain}[p{i}]overlay={x0}:{y0}:shortest=1[v{i}];")
+        chain = f"[v{i}]"
+    fc = fc.rstrip(";")
     sh("ffmpeg", "-loglevel", "error", "-y", "-i", raw, "-loop", "1", "-i", ep["image"], "-filter_complex", fc,
-       "-map", "[v]", "-map", "0:a", "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "copy", out)
+       "-map", chain, "-map", "0:a", "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "copy", out)
     return out
 
 

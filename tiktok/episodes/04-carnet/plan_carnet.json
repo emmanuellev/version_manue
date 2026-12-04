@@ -1,0 +1,71 @@
+{
+ "id": "04-carnet",
+ "accroche": "Ce que cache sa liste de Noël",
+ "sous_y": 235,
+ "segments": [
+  {
+   "anim": "cA_anim.mp4",
+   "image": "/home/user/version_manue/tiktok/videos/04-liste.jpg",
+   "texte": "Je suis le carnet de sa liste de Noël.",
+   "sans_sous": true
+  },
+  {
+   "video": "cMid.mp4",
+   "sous": [
+    [
+     0.26,
+     2.03,
+     "Page 1, les enfants."
+    ],
+    [
+     2.3,
+     5.79,
+     "Le Lego que le grand réclame depuis octobre, le pyjama licorne."
+    ],
+    [
+     6.2,
+     10.73,
+     "En page 2, sa mère, sa belle-mère, la maîtresse, la nounou et même le gardien."
+    ],
+    [
+     11.18,
+     12.47,
+     "23 cadeaux."
+    ],
+    [
+     12.76,
+     16.23,
+     "Elle connaît leur taille, leur couleur préférée, ce qui les fera sourire."
+    ],
+    [
+     16.94,
+     20.07,
+     "Et puis il y a cette ligne où son mari a écrit."
+    ],
+    [
+     20.74,
+     21.93,
+     "Et toi tu veux quoi?"
+    ],
+    [
+     22.83,
+     30.24,
+     "Elle a posé le stylo sur la page, longtemps, et elle a écrit rien, ça me fait plaisir »."
+    ]
+   ]
+  },
+  {
+   "anim": "cF_anim.mp4",
+   "image": "/home/user/version_manue/tiktok/videos/04-liste.jpg",
+   "texte": "Ce n'est pas qu'elle ne veut rien. C'est qu'elle ne sait plus.",
+   "bandes": [
+    [
+     1118,
+     1166,
+     160,
+     560
+    ]
+   ]
+  }
+ ]
+}
