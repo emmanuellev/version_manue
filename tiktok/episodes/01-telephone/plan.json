@@ -1,0 +1,37 @@
+{
+ "id": "01-telephone",
+ "accroche": "Ce que mon téléphone sait d'elle",
+ "sous_y": 630,
+ "segments": [
+  {
+   "anim": "A_anim.mp4",
+   "image": "/home/user/version_manue/tiktok/videos/01-telephone.jpg",
+   "texte": "Je suis son téléphone. Je vois tout."
+  },
+  {
+   "video": "milieu.mp4",
+   "sous": [
+    [
+     14.085,
+     17.04,
+     "Et puis il y a ce message, qu'elle commence tous les soirs."
+    ],
+    [
+     21.898,
+     22.82,
+     "Elle l'efface."
+    ],
+    [
+     23.07,
+     23.963,
+     "Tous les soirs."
+    ]
+   ]
+  },
+  {
+   "anim": "F_anim.mp4",
+   "image": "/home/user/version_manue/tiktok/videos/01-telephone.jpg",
+   "texte": "J'ai relu un an de messages. Elle n'a jamais écrit « non ». Pas une seule fois."
+  }
+ ]
+}
