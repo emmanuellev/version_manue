@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Fabrique une vidéo « Si mes objets parlaient » de bout en bout.
+
+Usage : python3 fabriquer.py episode.json dossier_de_travail
+episode.json : {"id","image","texte","accroche","chute"(optionnel),"voix"(optionnel)}
+
+Étapes : voix (edge-tts, gratuite) -> animation (fal.ai Kling avatar, payante, lancée UNE fois)
+-> retouche des sous-titres parasites ajoutés par Kling -> montage (monter.py).
+Si raw.mp4 existe déjà dans le dossier, l'animation n'est pas relancée (aucun frais).
+"""
+import base64, json, os, subprocess, sys, time, urllib.request
+import numpy as np
+from PIL import Image
+
+ICI = os.path.dirname(os.path.abspath(__file__))
+KLING = "https://queue.fal.run/fal-ai/kling-video/v1/standard/ai-avatar"
+PROMPT = ("The object with a cute cartoon face speaks to camera with clear lip-sync, soft blinks and "
+          "expressive eyebrows. The object stays still in place. Static camera, still background, warm "
+          "golden light. Clean image with absolutely no text, no captions, no subtitles, no letters.")
+MAX_SECONDES = 10.5
+
+
+def sh(*a, **k):
+    return subprocess.run(a, check=True, capture_output=True, text=True, **k).stdout
+
+
+def duree(p):
+    return float(sh("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p))
+
+
+def voix(ep, w):
+    mp3, srt = os.path.join(w, "voix.mp3"), os.path.join(w, "voix.srt")
+    v = ep.get("voix", "fr-FR-VivienneMultilingualNeural")
+    env = dict(os.environ, SSL_CERT_FILE="/root/.ccr/ca-bundle.crt")
+    for rate in (-8, -2, 4, 10):
+        cmd = ["edge-tts", "--voice", v, f"--rate={rate:+d}%", "--text", ep["texte"],
+               "--write-media", mp3, "--write-subtitles", srt]
+        px = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+        if px:
+            cmd[1:1] = ["--proxy", px]
+        subprocess.run(cmd, check=True, capture_output=True, env=env)
+        if duree(mp3) <= MAX_SECONDES:
+            break
+    print(ep["id"], "voix", round(duree(mp3), 1), "s")
+    return mp3, srt
+
+
+def animer(ep, mp3, w):
+    raw = os.path.join(w, "raw.mp4")
+    if os.path.exists(raw):
+        print(ep["id"], "animation déjà faite, pas de frais")
+        return raw
+    b64 = lambda p, m: f"data:{m};base64," + base64.b64encode(open(p, "rb").read()).decode()
+    body = json.dumps({"image_url": b64(ep["image"], "image/jpeg"), "audio_url": b64(mp3, "audio/mpeg"),
+                       "prompt": PROMPT})
+    jp = os.path.join(w, "kling.json"); open(jp, "w").write(body)
+    r = json.loads(sh("curl", "-s", "-X", "POST", KLING, "-H", "Content-Type: application/json", "-d", "@" + jp))
+    json.dump(r, open(os.path.join(w, "kling_req.json"), "w"))
+    u = r["response_url"]
+    for _ in range(240):
+        s = json.loads(sh("curl", "-s", u + "/status")).get("status")
+        if s == "COMPLETED":
+            break
+        time.sleep(10)
+    d = json.loads(sh("curl", "-s", u))
+    urllib.request.urlretrieve(d["video"]["url"], raw)
+    print(ep["id"], "animation ok")
+    return raw
+
+
+def retoucher(ep, raw, w):
+    """Repère la bande de faux sous-titres et la recouvre avec l'image d'origine."""
+    fr = os.path.join(w, "f.png")
+    W, H = map(int, sh("ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                       "stream=width,height", "-of", "csv=p=0", raw).strip().split(","))
+    masks = []
+    for t in (duree(raw) * 0.3, duree(raw) * 0.6):
+        sh("ffmpeg", "-loglevel", "error", "-y", "-ss", str(t), "-i", raw, "-frames:v", "1", fr)
+        f = np.asarray(Image.open(fr).convert("L")).astype(int)
+        o = np.asarray(Image.open(ep["image"]).convert("L").resize((W, H))).astype(int)
+        masks.append(np.abs(f - o) > 60)
+    m = masks[0] & masks[1]  # le texte est fixe, le visage bouge
+    rows = m.sum(1)
+    ys = [y for y in range(int(H * 0.45), H) if rows[y] > W * 0.12]
+    out = os.path.join(w, "clean.mp4")
+    if not ys:
+        print(ep["id"], "pas de sous-titres parasites")
+        sh("cp", raw, out); return out
+    y0, y1 = max(min(ys) - 8, 0), min(max(ys) + 8, H - 1)
+    cols = m[y0:y1].sum(0); xs = [x for x in range(W) if cols[x] > 1]
+    x0, x1 = max(min(xs) - 24, 0), min(max(xs) + 24, W - 1)
+    bw, bh = x1 - x0, y1 - y0
+    print(ep["id"], f"retouche bande y={y0}-{y1} x={x0}-{x1}")
+    fc = (f"[1:v]scale={W}:{H},crop={bw}:{bh}:{x0}:{y0},format=rgba,"
+          f"geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='255*min(1,min(Y,{bh-1}-Y)/8)*min(1,min(X,{bw-1}-X)/16)'[p];"
+          f"[0:v][p]overlay={x0}:{y0}:shortest=1[v]")
+    sh("ffmpeg", "-loglevel", "error", "-y", "-i", raw, "-loop", "1", "-i", ep["image"], "-filter_complex", fc,
+       "-map", "[v]", "-map", "0:a", "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "copy", out)
+    return out
+
+
+def main(epf, w):
+    ep = json.load(open(epf)); os.makedirs(w, exist_ok=True)
+    mp3, srt = voix(ep, w) if not os.path.exists(os.path.join(w, "raw.mp4")) else (
+        os.path.join(w, "voix.mp3"), os.path.join(w, "voix.srt"))
+    raw = animer(ep, mp3, w)
+    clean = retoucher(ep, raw, w)
+    final = os.path.join(w, ep["id"] + ".mp4")
+    args = ["python3", os.path.join(ICI, "monter.py"), clean, srt, ep["accroche"], final]
+    if ep.get("chute"):
+        args.append(ep["chute"])
+    print(sh(*args).strip())
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])
