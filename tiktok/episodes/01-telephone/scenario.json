@@ -1,15 +1,168 @@
 [
-{"audio":"b1","pause":0.15,"ecran":{"heure":"7:12","contact":"Marc","msgs":[]}},
-{"audio":"b2","pause":0.2,"ecran":{"heure":"7:12","contact":"Marc","msgs":[["in","Tu peux récupérer le petit ?"]]}},
-{"audio":"b3","pause":0.4,"ecran":{"heure":"7:12","contact":"Marc","msgs":[["in","Tu peux récupérer le petit ?"],["out","Oui, pas de souci !"]]}},
-{"audio":"c1","pause":0.15,"ecran":{"heure":"12:40","contact":"Claire (boulot)","msgs":[]}},
-{"audio":"c2","pause":0.2,"ecran":{"heure":"12:40","contact":"Claire (boulot)","msgs":[["in","Tu peux me remplacer jeudi ?"]]}},
-{"audio":"c3","pause":0.4,"ecran":{"heure":"12:40","contact":"Claire (boulot)","msgs":[["in","Tu peux me remplacer jeudi ?"],["out","Oui, je peux !"]]}},
-{"audio":"d1","pause":0.15,"ecran":{"heure":"21:58","contact":"Maman","msgs":[]}},
-{"audio":"d2","pause":0.2,"ecran":{"heure":"21:58","contact":"Maman","msgs":[["in","Tu me rends un service ma chérie ?"]]}},
-{"audio":"d3","pause":0.6,"ecran":{"heure":"21:58","contact":"Maman","msgs":[["in","Tu me rends un service ma chérie ?"],["out","Oui, bien sûr !"]]}},
-{"audio":"e1","pause":0.3,"ecran":{"heure":"23:47","contact":"Marc","msgs":[],"saisie":"","curseur":true}},
-{"audio":"e2","pause":0.7,"taper":"En fait… je suis épuisée. J'aurais besoin…","ecran":{"heure":"23:47","contact":"Marc","msgs":[]}},
-{"audio":"e3","pause":0.25,"effacer":true,"ecran":{"heure":"23:47","contact":"Marc","msgs":[],"saisie":"En fait… je suis épuisée. J'aurais besoin…"}},
-{"audio":"e4","pause":0.8,"ecran":{"heure":"23:47","contact":"Marc","msgs":[],"saisie":"","curseur":true}}
+ {
+  "audio": "b1",
+  "pause": 0,
+  "ecran": {
+   "heure": "7:12",
+   "contact": "Marc",
+   "msgs": []
+  }
+ },
+ {
+  "audio": "b2",
+  "pause": 0,
+  "ecran": {
+   "heure": "7:12",
+   "contact": "Marc",
+   "msgs": [
+    [
+     "in",
+     "Tu peux récupérer le petit ?"
+    ]
+   ]
+  }
+ },
+ {
+  "audio": "b3",
+  "pause": 0,
+  "ecran": {
+   "heure": "7:12",
+   "contact": "Marc",
+   "msgs": [
+    [
+     "in",
+     "Tu peux récupérer le petit ?"
+    ],
+    [
+     "out",
+     "Oui, pas de souci !"
+    ]
+   ]
+  }
+ },
+ {
+  "audio": "c1",
+  "pause": 0,
+  "ecran": {
+   "heure": "12:40",
+   "contact": "Claire (boulot)",
+   "msgs": []
+  }
+ },
+ {
+  "audio": "c2",
+  "pause": 0,
+  "ecran": {
+   "heure": "12:40",
+   "contact": "Claire (boulot)",
+   "msgs": [
+    [
+     "in",
+     "Tu peux me remplacer jeudi ?"
+    ]
+   ]
+  }
+ },
+ {
+  "audio": "c3",
+  "pause": 0,
+  "ecran": {
+   "heure": "12:40",
+   "contact": "Claire (boulot)",
+   "msgs": [
+    [
+     "in",
+     "Tu peux me remplacer jeudi ?"
+    ],
+    [
+     "out",
+     "Oui, je peux !"
+    ]
+   ]
+  }
+ },
+ {
+  "audio": "d1",
+  "pause": 0,
+  "ecran": {
+   "heure": "21:58",
+   "contact": "Maman",
+   "msgs": []
+  }
+ },
+ {
+  "audio": "d2",
+  "pause": 0,
+  "ecran": {
+   "heure": "21:58",
+   "contact": "Maman",
+   "msgs": [
+    [
+     "in",
+     "Tu me rends un service ma chérie ?"
+    ]
+   ]
+  }
+ },
+ {
+  "audio": "d3",
+  "pause": 0,
+  "ecran": {
+   "heure": "21:58",
+   "contact": "Maman",
+   "msgs": [
+    [
+     "in",
+     "Tu me rends un service ma chérie ?"
+    ],
+    [
+     "out",
+     "Oui, bien sûr !"
+    ]
+   ]
+  }
+ },
+ {
+  "audio": "e1",
+  "pause": 0,
+  "ecran": {
+   "heure": "23:47",
+   "contact": "Marc",
+   "msgs": [],
+   "saisie": "",
+   "curseur": true
+  }
+ },
+ {
+  "audio": "e2",
+  "pause": 0,
+  "taper": "En fait… je suis épuisée. J'aurais besoin…",
+  "ecran": {
+   "heure": "23:47",
+   "contact": "Marc",
+   "msgs": []
+  }
+ },
+ {
+  "audio": "e3",
+  "pause": 0,
+  "effacer": true,
+  "ecran": {
+   "heure": "23:47",
+   "contact": "Marc",
+   "msgs": [],
+   "saisie": "En fait… je suis épuisée. J'aurais besoin…"
+  }
+ },
+ {
+  "audio": "e4",
+  "pause": 0,
+  "ecran": {
+   "heure": "23:47",
+   "contact": "Marc",
+   "msgs": [],
+   "saisie": "",
+   "curseur": true
+  }
+ }
 ]
