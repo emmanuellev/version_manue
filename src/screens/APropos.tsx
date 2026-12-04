@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { SOURCES } from '../data/content'
 import { APP_VERSION } from '../store'
+import { InstallGuide, detectPlatform } from '../install'
 import { Top } from '../ui'
 import type { Props } from './types'
 
@@ -30,6 +31,11 @@ export default function APropos({ go, reset }: Props & { reset: () => void }) {
       <div className="card ciel">
         <h3>Important</h3>
         <p className="small" style={{ margin: 0 }}>Cette app est un outil d'accompagnement personnel. Elle ne remplace pas un suivi médical ou psychologique. Si tu traverses une période très difficile, parles-en à un·e professionnel·le. En France : 3114 (numéro national de prévention du suicide, 24h/24).</p>
+      </div>
+
+      <div className="card install">
+        <h3>Installer l'app sur ton téléphone</h3>
+        <InstallGuide platform={detectPlatform()} />
       </div>
 
       <div className="card">

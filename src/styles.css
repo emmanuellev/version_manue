@@ -274,3 +274,8 @@ input[type=range] { width: 100%; accent-color: var(--terracotta); }
 .guide-list li.fait .guide-n { background: var(--terracotta); color: #fff; }
 .news { margin: 0 0 14px; padding-left: 20px; }
 .news li { margin-bottom: 4px; }
+
+/* --- Installation --- */
+.card.install { background: var(--ciel); }
+.install-steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+.ios-share { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: var(--blanc); color: #1a73e8; font-weight: 800; }

@@ -58,8 +58,9 @@ export interface State {
 const KEY = 'version_manue:v1'
 
 /** À changer à chaque mise à jour visible : déclenche la carte « Nouveautés ». */
-export const APP_VERSION = '0.3'
+export const APP_VERSION = '0.4'
 export const WHATS_NEW = [
+  'Un bouton pour installer l\'app sur ton téléphone, avec les étapes pour iPhone et Android.',
   'Une intro qui explique enfin comment marche l\'app.',
   'Un guide « Par où commencer » sur l\'accueil.',
   'Ta future moi : qui tu choisis d\'incarner.',

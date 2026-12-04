@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { CARDS } from '../data/content'
 import { APP_VERSION, WHATS_NEW, levelOf, statementOfDay, today, uid } from '../store'
 import { Sun } from '../ui'
+import { InstallBanner } from '../install'
 import { nextStage, STAGES } from './Parcours'
 import type { Props } from './types'
 
@@ -72,6 +73,8 @@ export default function Home(p: Props) {
         <h1 style={{ margin: 0 }}>{greeting()} {state.name} ☀</h1>
         <button className="aide" onClick={() => go({ name: 'intro' })} aria-label="Comment ça marche">?</button>
       </div>
+
+      <InstallBanner />
 
       {state.seenVersion !== APP_VERSION && (
         <div className="card soleil fade-in">
