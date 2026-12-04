@@ -4,27 +4,32 @@
  "sous_y": 575,
  "segments": [
   {
-   "video": "../bouche/A_parle.mp4",
+   "video": "A_parle.mp4",
    "sous": [
     [
-     0.1,
-     2.7,
+     0.15,
+     2.8,
      "Tous les soirs, elle tape le même message."
     ],
     [
-     3.1,
-     6.2,
+     3.4,
+     6.5,
      "Et tous les soirs… elle l'efface."
     ],
     [
-     6.8,
-     8.9,
+     7.5,
+     9.0,
      "Moi, c'est son téléphone."
     ],
     [
-     9.1,
-     11.2,
+     9.0,
+     10.0,
      "Je vois tout."
+    ],
+    [
+     10.05,
+     11.9,
+     "Absolument tout."
     ]
    ]
   },
@@ -32,33 +37,58 @@
    "video": "milieu.mp4",
    "sous": [
     [
-     14.0,
-     16.4,
-     "Et puis vers minuit, elle écrit ça."
+     11.13,
+     12.499999999999998,
+     "Elle n'a pas de poêle à crêpes."
     ],
     [
-     21.6,
-     23.0,
+     24.739999999999995,
+     26.39,
+     "Elle a répondu en 4 secondes."
+    ],
+    [
+     26.439999999999998,
+     27.739999999999995,
+     "Record battu."
+    ],
+    [
+     33.29,
+     34.44,
+     "Devinez."
+    ],
+    [
+     35.629999999999995,
+     38.11,
+     "Et puis vers minuit, quand tout le monde dort…"
+    ],
+    [
+     38.739999999999995,
+     39.64,
+     "elle écrit ça."
+    ],
+    [
+     45.65,
+     46.54,
      "Effacé."
     ]
    ]
   },
   {
-   "video": "../bouche/F_parle.mp4",
+   "video": "F_parle.mp4",
    "sous": [
     [
-     0.2,
-     2.4,
+     0.25,
+     2.2,
      "J'ai relu un an de messages."
     ],
     [
-     2.3,
-     4.6,
+     2.85,
+     4.3,
      "Elle n'a jamais écrit « non »."
     ],
     [
-     4.6,
-     6.3,
+     4.3,
+     6.2,
      "Pas une seule fois."
     ]
    ]
