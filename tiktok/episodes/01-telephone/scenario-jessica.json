@@ -1,0 +1,12 @@
+[
+{"audio":"b1","pause":0,"ecran":{"heure":"7:12","contact":"Marc","msgs":[["in","Tu peux récupérer le petit ?"]]}},
+{"audio":"b3","pause":0,"ecran":{"heure":"7:12","contact":"Marc","msgs":[["in","Tu peux récupérer le petit ?"],["out","Oui, pas de souci !"]]}},
+{"audio":"c2","pause":0,"ecran":{"heure":"12:40","contact":"Claire (boulot)","msgs":[["in","Tu peux me remplacer jeudi ?"]]}},
+{"audio":"c3","pause":0,"ecran":{"heure":"12:40","contact":"Claire (boulot)","msgs":[["in","Tu peux me remplacer jeudi ?"],["out","Oui, je peux !"]]}},
+{"audio":"d2","pause":0,"ecran":{"heure":"22:00","contact":"Maman","msgs":[["in","Tu me rends un service ma chérie ?"]]}},
+{"audio":"d3","pause":0,"ecran":{"heure":"22:00","contact":"Maman","msgs":[["in","Tu me rends un service ma chérie ?"],["out","Oui, bien sûr !"]]}},
+{"audio":"e1","pause":0,"ecran":{"heure":"23:58","contact":"Marc","msgs":[["in","Bonne nuit"]],"saisie":"","curseur":true}},
+{"audio":"e2","pause":0,"taper":"En fait… je suis épuisée. J'aurais besoin…","ecran":{"heure":"23:58","contact":"Marc","msgs":[["in","Bonne nuit"]]}},
+{"audio":"e3","pause":0,"effacer":true,"ecran":{"heure":"23:58","contact":"Marc","msgs":[["in","Bonne nuit"]],"saisie":"En fait… je suis épuisée. J'aurais besoin…"}},
+{"audio":"e4","pause":0,"ecran":{"heure":"23:58","contact":"Marc","msgs":[["in","Bonne nuit"]],"saisie":"","curseur":true}}
+]

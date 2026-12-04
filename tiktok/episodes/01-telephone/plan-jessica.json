@@ -1,0 +1,97 @@
+{
+ "id": "01-telephone",
+ "accroche": "Ce qu'elle efface tous les soirs…",
+ "sous_y": 630,
+ "segments": [
+  {
+   "anim": "A_anim.mp4",
+   "image": "/home/user/version_manue/tiktok/videos/01-telephone.jpg",
+   "zone_visage": [
+    700,
+    1000
+   ],
+   "texte": "",
+   "sous": [
+    [
+     0.1,
+     2.7,
+     "Tous les soirs, elle tape le même message."
+    ],
+    [
+     3.1,
+     6.2,
+     "Et tous les soirs… elle l'efface."
+    ],
+    [
+     6.8,
+     8.9,
+     "Moi, c'est son téléphone."
+    ],
+    [
+     9.1,
+     11.2,
+     "Je vois tout."
+    ]
+   ],
+   "zoom": [
+    1.5,
+    0.55,
+    0.69
+   ]
+  },
+  {
+   "video": "milieu.mp4",
+   "sous": [
+    [
+     14.0,
+     16.4,
+     "Et puis vers minuit, elle écrit ça."
+    ],
+    [
+     21.6,
+     23.0,
+     "Effacé."
+    ]
+   ]
+  },
+  {
+   "anim": "F_anim.mp4",
+   "image": "/home/user/version_manue/tiktok/videos/01-telephone.jpg",
+   "zone_visage": [
+    700,
+    1000
+   ],
+   "texte": "",
+   "sous": [
+    [
+     0.2,
+     2.4,
+     "J'ai relu un an de messages."
+    ],
+    [
+     2.3,
+     4.6,
+     "Elle n'a jamais écrit « non »."
+    ],
+    [
+     4.6,
+     6.3,
+     "Pas une seule fois."
+    ]
+   ],
+   "zoom": [
+    1.5,
+    0.55,
+    0.69
+   ],
+   "bandes": [
+    [
+     966,
+     1024,
+     165,
+     595
+    ]
+   ]
+  }
+ ]
+}
