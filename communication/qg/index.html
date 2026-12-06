@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QG version_manue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, solaire : l'agenda d'une créatrice qui a enfin un système
+   IDEA un planner papier de la semaine, posé sur une table au soleil
+   PICTURE la semaine en 7 colonnes, chaque post comme une carte à cocher
+   COLOUR soleil #F2B84B dominant, terracotta #C8643B accent, sauge #CFE0C3 support (ta marque)
+   TYPE Fraunces (titres) + Nunito (texte), celles de version_manue
+   LAYOUT titre + jauge 5000 en haut, semaine pleine largeur ; sur téléphone la semaine défile de côté */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFF8EE,#1C130F);--paper:light-dark(#FFFDF9,#2A1D17);--ink:light-dark(#3E2418,#F7E9DC);--soft:light-dark(#8C6A58,#C9AE9C);
+--sun:#F2B84B;--sunbg:light-dark(#FCE3A6,#4A3517);--terra:light-dark(#C8643B,#E98A5E);--deep:light-dark(#8A3E22,#F4B08C);
+--sage:light-dark(#CFE0C3,#2F3D2A);--rose:light-dark(#F8D3C0,#4A2A20);--sky:light-dark(#CFE3EA,#22343B);--lilac:light-dark(#E3D5EA,#3A2E42);
+--line:light-dark(#EBD9C6,#4A372C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;color:var(--deep);line-height:1.08;letter-spacing:-.01em;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:clamp(23px,3vw,30px)}h3{font-size:19px}
+p{margin:0 0 .7em}a{color:var(--terra)}
+.top{display:flex;align-items:center;gap:14px;padding:12px max(4vw,16px);background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-family:Fraunces,serif;font-weight:700;color:var(--deep);font-size:19px}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;justify-content:flex-end}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 13px;border-radius:999px;font-size:15px}
+nav a[aria-current=page]{background:var(--terra);color:#fff}
+.band{padding:clamp(22px,3.4vw,48px) max(4vw,16px)}
+.sunband{background:var(--sunbg)}
+.wrap{max-width:1240px;margin:0 auto}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin-bottom:22px}
+.sub{color:var(--soft);font-weight:600}
+.gauge{background:var(--paper);border-radius:20px;padding:14px 18px;min-width:250px}
+.gauge b{font-family:Fraunces,serif;font-size:30px;color:var(--deep)}
+.meter{height:12px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0 4px}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),var(--terra));border-radius:9px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.day{background:var(--paper);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px;scroll-snap-align:start;min-height:230px}
+.day.today{outline:3px solid var(--terra)}
+.dname{display:flex;justify-content:space-between;font-weight:800}.dname span{color:var(--soft);font-weight:700}
+.post{border:0;text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--rose);border-radius:14px;padding:10px 11px;display:flex;flex-direction:column;gap:5px}
+.post:hover{filter:brightness(1.03);transform:translateY(-1px)}
+.post.f-carrousel{background:var(--sage)}.post.f-post{background:var(--sky)}.post.f-live{background:var(--lilac)}
+.post.done{opacity:.6}.post .h{font-weight:700;font-size:14.5px;line-height:1.3}
+.chip{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:800;color:var(--deep)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--line);flex:none}.dot.ecrit{background:var(--sun)}.dot.tourne{background:var(--terra)}.dot.publie{background:#5C9A4E}
+.story{font-size:13.5px;color:var(--soft);border-top:1px dashed var(--line);padding-top:7px;margin-top:auto}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.card{background:var(--paper);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.card.sun{background:var(--sunbg);border:0}.card.sage{background:var(--sage);border:0}.card.rose{background:var(--rose);border:0}
+.check{list-style:none;padding:0;margin:0}.check li{display:flex;gap:10px;align-items:flex-start;padding:7px 0}
+input[type=range]{accent-color:var(--terra);padding:0;border:0;background:transparent}
+.check input{width:22px;height:22px;accent-color:var(--terra);flex:none;margin-top:1px}
+button,.btn{font:inherit;font-weight:800;border:0;border-radius:999px;padding:11px 18px;min-height:44px;cursor:pointer;background:var(--terra);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+button.ghost,.btn.ghost{background:transparent;color:var(--deep);border:2px solid var(--line)}
+button.small{min-height:36px;padding:6px 13px;font-size:14px}
+button:disabled{opacity:.5;cursor:wait}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+label.l{display:block;font-weight:800;margin:12px 0 5px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.mic{position:relative}.mic button{position:absolute;right:8px;bottom:10px;min-height:38px;padding:6px 12px}
+.mic button.on{background:#B23A2E;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.65}}
+@media(prefers-reduced-motion:reduce){.mic button.on{animation:none}.post:hover{transform:none}}
+.hooks label{display:flex;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg);margin-bottom:6px;cursor:pointer;font-weight:600}
+.hooks input{width:20px;height:20px;accent-color:var(--terra);flex:none}
+ol.slides{padding-left:22px;margin:0}ol.slides li{padding:4px 0}
+.muted{color:var(--soft)}.small{font-size:14px}
+.pill{display:inline-block;background:var(--bg);border-radius:999px;padding:3px 11px;font-size:13.5px;font-weight:700;margin:0 6px 6px 0}
+dialog{border:0;border-radius:24px;padding:0;width:min(760px,96vw);max-height:92vh;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(40,20,10,.45)}
+.dlg{padding:22px clamp(16px,3vw,30px);overflow-y:auto;max-height:92vh}
+.dlg header{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.sec{margin-top:16px}.sec>h3{margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--deep);color:var(--bg);padding:11px 20px;border-radius:999px;font-weight:800;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+.notice{background:var(--sunbg);border-radius:14px;padding:10px 14px;font-weight:600;margin-bottom:14px}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--paper);stroke-width:4px;font:13px Nunito,sans-serif;fill:var(--soft)}
+.note{border-left:4px solid var(--sun);padding:8px 12px;background:var(--bg);border-radius:0 12px 12px 0;margin-bottom:8px}
+.note.douleur{border-color:var(--terra)}.note.victoire{border-color:#5C9A4E}.note.question{border-color:#5B8FA8}.note.envie{border-color:#9B7BB0}
+.qbig{font-family:Fraunces,serif;font-size:clamp(22px,2.8vw,28px);color:var(--deep);line-height:1.2}
+.view{display:none}.view.on{display:block}
+.sig label{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--bg);margin-bottom:6px;font-family:Fraunces,serif;font-size:19px;color:var(--deep);cursor:pointer}
+.sig input{width:20px;height:20px;accent-color:var(--terra)}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--soft)}
+.scroll{overflow-x:auto}
+@media(max-width:760px){.head{grid-template-columns:1fr}.week{grid-template-columns:repeat(7,78%)}nav{justify-content:flex-start;flex:1 1 100%}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 200 200" aria-hidden="true"><g stroke="#C8643B" stroke-width="12" stroke-linecap="round"><line x1="100" y1="12" x2="100" y2="38"/><line x1="100" y1="162" x2="100" y2="188"/><line x1="12" y1="100" x2="38" y2="100"/><line x1="162" y1="100" x2="188" y2="100"/><line x1="38" y1="38" x2="56" y2="56"/><line x1="144" y1="144" x2="162" y2="162"/><line x1="38" y1="162" x2="56" y2="144"/><line x1="144" y1="56" x2="162" y2="38"/></g><circle cx="100" cy="100" r="44" fill="#F2B84B"/></svg>Le QG de Manue</div>
+  <nav aria-label="Sections">
+    <a href="#semaine">Ma semaine</a><a href="#atelier">Atelier</a><a href="#veille">Veille</a><a href="#communaute">Communauté</a><a href="#boussole">Boussole</a><a href="#progres">Progrès</a>
+  </nav>
+</div>
+
+<!-- ========== MA SEMAINE ========== -->
+<section class="view" id="v-semaine">
+  <div class="band sunband"><div class="wrap">
+    <div class="head">
+      <div><h1 id="wkTitle">Ta semaine</h1><p class="sub" id="wkSub">Ton plan arrive chaque dimanche soir avec la veille.</p>
+        <div class="row"><button class="ghost small" id="modeBtn" aria-pressed="false">Mode semaine chargée : non</button><button class="ghost small" id="calWeekBtn">Mettre mes publications dans mon agenda</button></div></div>
+      <div class="gauge" aria-live="polite"><div class="small muted">Objectif 6 juin 2027</div><b id="gNow">600</b> <span class="muted">/ 5 000 abonnées</span><div class="meter"><i id="gBar" style="width:12%"></i></div><div class="small" id="gHint">Note ton chiffre dans Progrès</div></div>
+    </div>
+    <div class="week" id="week"></div>
+    <p class="small muted" id="weekSrc" style="margin-top:10px"></p>
+  </div></div>
+  <div class="band"><div class="wrap grid2">
+    <div class="card">
+      <h2>Tes 15 minutes de connexion</h2>
+      <p class="muted small">Chaque jour. C'est ici que naît ta communauté, pas dans l'algorithme.</p>
+      <ul class="check" id="daily"></ul>
+    </div>
+    <div class="card sage">
+      <h2>Le rituel de la semaine</h2>
+      <p class="small muted">La question à poser en story lundi, à reprendre dans ton post de dimanche.</p>
+      <p class="qbig" id="ritQ">Quelle version de toi as-tu mise de côté cette année ?</p>
+      <p id="ritD" class="small"></p>
+      <button class="small" data-copy="#ritQ">Copier la question</button>
+    </div>
+  </div></div>
+</section>
+
+<!-- ========== ATELIER ========== -->
+<section class="view" id="v-atelier"><div class="band"><div class="wrap">
+  <h1>L'atelier</h1>
+  <p class="sub">Parle, même en vrac. L'IA garde tes mots et ta voix, elle structure.</p>
+  <div class="grid2">
+    <div class="card">
+      <label class="l" for="idea">Ce que tu as en tête</label>
+      <div class="mic"><textarea id="idea" placeholder="Ex. : ce matin on m'a demandé pourquoi je travaillais sur mon ordi le samedi…"></textarea><button class="small mic-btn" data-target="idea" hidden>Dicter</button></div>
+      <div class="grid3" style="gap:10px">
+        <div><label class="l" for="fmt">Format</label><select id="fmt"><option value="reel">Reel</option><option value="carrousel">Carrousel</option><option value="post">Post conversation</option><option value="stories">Stories</option></select></div>
+        <div><label class="l" for="pil">Pilier</label><select id="pil"></select></div>
+      </div>
+      <div class="row" style="margin-top:14px"><button id="genBtn">Transformer en contenu</button><span class="small muted" id="genState"></span></div>
+    </div>
+    <div class="card sun">
+      <h2>Répondre avec ta voix</h2>
+      <p class="small">Colle un commentaire ou un message reçu. Tu reçois 3 réponses qui prolongent la conversation.</p>
+      <label class="l" for="cmt">Le message</label>
+      <div class="mic"><textarea id="cmt" style="min-height:80px" placeholder="Ex. : « Je me reconnais tellement, moi aussi on me dit que j'ai de la chance d'avoir un CDI… »"></textarea><button class="small mic-btn" data-target="cmt" hidden>Dicter</button></div>
+      <div class="row" style="margin-top:10px"><button id="replyBtn">Proposer 3 réponses</button></div>
+      <div id="replies" class="sec"></div>
+    </div>
+  </div>
+  <div id="genOut" class="sec"></div>
+  <div class="sec card">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">Ta banque d'accroches</h2>
+      <div class="row"><input id="hookTopic" placeholder="Un sujet (ex. : la culpabilité de bosser le soir)" style="width:min(380px,100%)"><button class="small" id="hookBtn">10 accroches sur ce sujet</button></div></div>
+    <p class="small muted">Les 2 premières secondes décident de tout. Choisis-en une, dis-la face caméra avant même de dire bonjour.</p>
+    <div id="hookGen"></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Mécanique</th><th>Pour toi</th><th></th></tr></thead><tbody id="hookBank"></tbody></table></div>
+  </div>
+</div></div></section>
+
+<!-- ========== VEILLE ========== -->
+<section class="view" id="v-veille"><div class="band"><div class="wrap">
+  <div class="head"><div><h1>Ta veille</h1><p class="sub">Chaque dimanche à 18 h 47, l'IA analyse Instagram et ta niche, puis prépare ta semaine.</p></div>
+    <div class="row"><select id="vSel" aria-label="Choisir une semaine"></select><button class="ghost small" id="fireBtn" hidden>Relancer une veille maintenant</button></div></div>
+  <div id="vBody"><p class="notice">Ta première veille arrive très bientôt.</p></div>
+</div></div></section>
+
+<!-- ========== COMMUNAUTÉ ========== -->
+<section class="view" id="v-communaute"><div class="band"><div class="wrap">
+  <h1>Ta communauté</h1>
+  <p class="sub">Note leurs mots exacts. Ce sont tes prochains posts, et la preuve que tu les écoutes.</p>
+  <div class="grid2">
+    <div class="card">
+      <label class="l" for="nTxt">Ce qu'elle a dit (ou ce que tu as remarqué)</label>
+      <div class="mic"><textarea id="nTxt" style="min-height:90px" placeholder="Ex. : « Je ne sais plus si j'ai envie d'entreprendre ou juste envie de respirer. »"></textarea><button class="small mic-btn" data-target="nTxt" hidden>Dicter</button></div>
+      <div class="grid3" style="gap:10px"><div><label class="l" for="nWho">Qui (pseudo)</label><input id="nWho" placeholder="@…"></div>
+        <div><label class="l" for="nType">Type</label><select id="nType"><option value="douleur">Une douleur</option><option value="envie">Une envie</option><option value="question">Une question</option><option value="victoire">Une victoire</option><option value="fidele">Une fidèle à chouchouter</option></select></div></div>
+      <div class="row" style="margin-top:12px"><button id="nAdd">Garder</button></div>
+    </div>
+    <div class="card sage">
+      <h2>Ce qu'elles te disent</h2>
+      <p class="small">L'IA relit tout ton carnet et en tire les besoins qui reviennent et 3 idées de posts.</p>
+      <button id="synthBtn">Faire le point</button>
+      <div id="synth" class="sec"></div>
+    </div>
+  </div>
+  <div class="sec"><div class="row"><h2 style="margin:0">Le carnet</h2><select id="nFilter" aria-label="Filtrer" style="width:auto"><option value="">Tout</option><option value="douleur">Douleurs</option><option value="envie">Envies</option><option value="question">Questions</option><option value="victoire">Victoires</option><option value="fidele">Fidèles</option></select></div>
+    <div id="notes" class="sec"></div></div>
+  <div class="sec grid3" id="rituals"></div>
+</div></div></section>
+
+<!-- ========== BOUSSOLE ========== -->
+<section class="view" id="v-boussole"><div class="band"><div class="wrap">
+  <h1>Ta boussole</h1>
+  <p class="sub">Relis-la chaque dimanche avant ta veille. Si un post ne lui ressemble pas, il ne sort pas.</p>
+  <div class="grid2">
+    <div class="card sun"><h2>Qui tu es ici</h2><p id="story"></p></div>
+    <div class="card"><h2>Ta phrase-signature</h2><p class="small">Choisis celle qui te fait vibrer. Elle finira tes vidéos et ta bio.</p><div class="sig" id="sig"></div><input id="sigOwn" placeholder="Ou écris la tienne"></div>
+  </div>
+  <div class="sec grid2">
+    <div class="card"><h2>Pour qui tu parles : Elle</h2><ul id="persona"></ul></div>
+    <div class="card"><h2>Ta voix</h2><div id="voice"></div></div>
+  </div>
+  <h2 class="sec">Tes 5 piliers</h2>
+  <div class="grid3" id="pillars"></div>
+  <div class="sec grid2">
+    <div class="card rose"><h2>Ton rythme anti-épuisement</h2><div id="rhythm"></div></div>
+    <div class="card"><h2>Ce que l'IA doit savoir en plus</h2>
+      <label class="l" for="pExtra">Tes anecdotes, tes expressions, ce qui a changé</label><div class="mic"><textarea id="pExtra"></textarea><button class="small mic-btn" data-target="pExtra" hidden>Dicter</button></div>
+      <label class="l" for="pNo">Ce que tu refuses de faire ou de montrer</label><textarea id="pNo" style="min-height:70px"></textarea>
+      <label class="l" for="pSlot">Ton créneau de création</label><div class="row"><select id="pDay" style="width:auto"><option value="SA">Samedi</option><option value="SU">Dimanche</option><option value="WE">Mercredi</option></select><input id="pHour" type="time" value="09:30" style="width:auto"></div>
+      <div class="row" style="margin-top:12px"><button id="pSave">Enregistrer</button><button class="ghost" id="ritCal">Ajouter mes rituels à mon agenda</button></div>
+    </div>
+  </div>
+</div></div></section>
+
+<!-- ========== PROGRÈS ========== -->
+<section class="view" id="v-progres"><div class="band"><div class="wrap">
+  <h1 id="prTitle">Tes progrès</h1>
+  <p class="sub" id="prSub">Chaque dimanche, 1 minute : ton nombre d'abonnées, ton énergie, ta victoire.</p>
+  <div class="grid2">
+    <div class="card"><div class="fig" id="fig"><svg id="chart" role="img" aria-label="Abonnées réelles et trajectoire vers 5000"></svg></div>
+      <p class="small muted">Trait plein : tes chiffres. Pointillés : la trajectoire pour atteindre 5 000 le 6 juin 2027, environ +8,6 % par semaine.</p></div>
+    <div class="card sun">
+      <label class="l" for="sDate">Date</label><input id="sDate" type="date">
+      <label class="l" for="sNb">Abonnées</label><input id="sNb" type="number" min="0" inputmode="numeric" placeholder="ex. 612">
+      <label class="l" for="sEn">Ton énergie cette semaine (1 à 5)</label><input id="sEn" type="range" min="1" max="5" value="3">
+      <label class="l" for="sWin">Ta victoire de la semaine</label><input id="sWin" placeholder="ex. 3 messages de femmes qui se reconnaissent">
+      <div class="row" style="margin-top:12px"><button id="sSave">Enregistrer</button></div>
+      <p id="sAdvice" class="sec small"></p>
+    </div>
+  </div>
+  <div class="sec scroll"><table class="stack"><thead><tr><th>Date</th><th>Abonnées</th><th>Énergie</th><th>Victoire</th></tr></thead><tbody id="sRows"></tbody></table></div>
+</div></div></section>
+
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+// ---------------- Données fixes : ta stratégie ----------------
+const PILIERS = [
+  {id:'role', nom:'Un rôle de plus', part:'35 %', c:'rose', txt:"Maternité et identité. Tu te pensais carriériste, tu es devenue maman, et un rôle s'est ajouté sans en effacer un autre. Les scènes vraies, les déclics, ce qui a changé dans ta façon de voir.", ex:"« Je me pensais carriériste. Puis j'ai tenu mon bébé. »"},
+  {id:'chemin', nom:'Le chemin tout tracé', part:'20 %', c:'sky', txt:"Sécurité contre envie. Le CDI, le 13e mois, les 9 semaines de congés, le « attends, ça va rentrer dans l'ordre ». Avec ton œil d'ex-gestionnaire de patrimoine : parler d'argent sans tabou, en pédagogie générale, jamais en conseil personnalisé.", ex:"« J'avais 9 semaines de congés payés. J'ai quand même voulu autre chose. »"},
+  {id:'mindset', nom:'Perchée, les pieds sur terre', part:'20 %', c:'sun', txt:"Ton mindset positif mais concret. Un outil, une question, un mini-pas, testés par toi. Jamais d'injonction : tu partages ce qui marche pour toi.", ex:"« La phrase qui m'a sortie de la culpabilité de bosser le soir. »"},
+  {id:'coulisses', nom:'Les coulisses', part:'15 %', c:'lilac', txt:"Ta vie de maman qui crée : ton organisation (et tes ratés), ton métier dans la formation en ligne, ce que tu construis avec l'IA. Tu montres le chemin, pas la destination.", ex:"« Samedi 9 h 30, la maison dort encore. Voilà comment je crée. »"},
+  {id:'parle', nom:'On en parle', part:'10 %', c:'sage', txt:"Les posts conversation. Une question vraie, tes abonnées au centre, et tu réponds à chaque commentaire. C'est le pilier qui crée la communauté.", ex:"« Quelle version de toi as-tu mise de côté cette année ? »"}
+];
+const STORY = "Ex-gestionnaire de patrimoine en banque, tu étais sûre d'être carriériste. Puis tu es devenue maman, sans te sentir prête, et un nouveau rôle s'est incarné en toi. Un rôle de plus. Ton entourage te disait : « T'as 9 semaines de congés, un 13e mois, un bon salaire, attends, ça va rentrer dans l'ordre. » Toi, tu cherchais un autre équilibre. Tu as exploré l'entrepreneuriat, traversé plusieurs phases, tu accompagnes aujourd'hui des clients dans la formation en ligne avec une vraie dimension mindset, et tu crées avec l'IA. Tu es « perchée » et positive attitude, créative, imaginative, et tu aimes transmettre. Ici, tu partages le chemin, pas la destination.";
+const SIGS = ["Toutes mes versions ont le droit d'exister.","Un rôle de plus, pas une version de moins.","Je ne cherche pas l'équilibre parfait. Je cherche le mien."];
+const PERSONA = ["Maman de jeunes enfants, 28 à 42 ans, souvent salariée dans un métier « sécurisé ».","Elle aime son enfant ET elle a de l'ambition, et elle culpabilise des deux côtés.","On lui dit « t'as de la chance », « attends un peu », « c'est pas le moment ».","Elle sent un appel : entreprendre, changer, ou juste se retrouver. Elle a peur de perdre la sécurité.","Elle scrolle le soir, enfin seule, entre 20 h 30 et 22 h."];
+const VOICE = [["Oui","Tutoiement, phrases courtes, une scène précise (où, quand, la phrase entendue)."],["Oui","Ton côté perché : images, métaphores, légèreté, soleil."],["Oui","La vulnérabilité sans plainte, et une ouverture à la fin."],["Non","« Il faut », « boss lady », promesses de revenus, comparer les mamans."],["Non","Conseil financier personnalisé : tu restes en pédagogie générale."],["Non","Nommer ton employeur ou tes clients."]];
+const RHYTHM = [["Samedi, 1 h 30","Ta session création : tourner les 2 reels de la semaine et finir le carrousel. Tout est préparé dans « Ma semaine »."],["Chaque jour, 15 min","Stories (3 à 5, avec un sticker interactif) + ta routine connexion."],["4 publications","Mardi reel, jeudi carrousel, vendredi reel, dimanche post conversation."],["Semaine chargée","Le minimum vital : 1 reel + le post du dimanche + stories 3 jours. Zéro culpabilité, la régularité compte plus que le volume."],["Dimanche soir","Tu lis ta veille (10 min), tu notes tes chiffres (1 min). C'est tout."]];
+const DAILY = ["Répondre à chaque commentaire, en finissant par une question","Envoyer un message vocal à 2 nouvelles abonnées qui ont interagi","Laisser 5 commentaires sincères chez des comptes de ta niche","Publier tes stories du jour (une avec sondage ou boîte à questions)","Noter dans le carnet une phrase marquante entendue aujourd'hui"];
+const RITUALS = [["La question du lundi","Une boîte à questions en story. Les réponses nourrissent ton post de dimanche."],["Le vocal de bienvenue","Les nouvelles qui commentent reçoivent un vocal de 20 secondes. Personne ne le fait, tout le monde s'en souvient."],["Le post du dimanche","Une question vraie, et tu réponds à tous les commentaires dans l'heure."],["Le café des versions","Un live de 20 minutes par mois, sur le thème qui est le plus revenu dans ton carnet."],["Ton canal de diffusion","Quand tu sentiras un noyau de fidèles, ouvre un canal Instagram : c'est ta communauté, dans l'app où elles sont déjà."]];
+const HOOKS = [["Le contre-pied","J'avais 9 semaines de congés payés et un 13e mois. J'ai quand même voulu partir."],["La confession","Je me pensais carriériste. Puis je suis devenue maman."],["La phrase entendue","« Attends, ça va rentrer dans l'ordre. » On me l'a répété. J'ai arrêté d'attendre."],["Personne ne te dit","Personne ne te dit qu'après un bébé, tu peux ne plus te reconnaître… et que c'est une bonne nouvelle."],["La liste","3 phrases que j'aurais aimé entendre quand j'hésitais à tout changer."],["Le POV","POV : tu as un job confortable et une petite voix qui dit « pas ça »."],["L'œil d'experte","Ex-gestionnaire de patrimoine : la question que je me pose avant de quitter la sécurité."],["La question qui pique","Et si ton ambition n'avait pas disparu, mais changé de forme ?"],["L'erreur","L'erreur que j'ai faite en voulant tout concilier."],["Le avant/après","Il y a 5 ans, je comptais mes RTT. Aujourd'hui, je compte autre chose."]];
+const FMT = {reel:'Reel',carrousel:'Carrousel',post:'Post conversation',stories:'Stories',live:'Live'};
+const ST = [['afaire','À faire'],['ecrit','Écrit'],['tourne','Tourné'],['publie','Publié']];
+const DAYS = ['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'];
+const START = {d:'2026-12-06', n:600}, GOAL = {d:'2027-06-06', n:5000};
+
+// ---------------- Utilitaires ----------------
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const iso = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse = s => { const [y,m,d] = String(s).split('-').map(Number); return new Date(y, m-1, d); };
+const today = iso(new Date());
+const frDate = s => parse(s).toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
+const safeUrl = u => /^https:\/\//.test(String(u||'')) ? u : null;
+const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('show'); clearTimeout(e._t); e._t = setTimeout(()=>e.classList.remove('show'), 2600); };
+const ls = { get(k,d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d }catch{ return d } }, set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch{} } };
+async function copy(t){ try{ await navigator.clipboard.writeText(t); toast('Copié ✓') }catch{ toast('Copie impossible ici : sélectionne le texte à la main') } }
+const mondayOf = d => { const x = new Date(d); const k = (x.getDay()+6)%7; x.setDate(x.getDate()-k); return x; };
+
+// ---------------- État ----------------
+const S = { veilles:[], posts:{}, notes:[], stats:[], profil:{}, vSel:null, db:null, sample:null, mcp:null, dict:null };
+let busyMode = ls.get('qg-busy', false);
+
+// ---------------- Rendu : boussole (fixe) ----------------
+$('#story').textContent = STORY;
+$('#persona').innerHTML = PERSONA.map(p => `<li>${esc(p)}</li>`).join('');
+$('#voice').innerHTML = VOICE.map(([k,v]) => `<p><span class="pill">${k}</span>${esc(v)}</p>`).join('');
+$('#pillars').innerHTML = PILIERS.map(p => `<div class="card" style="background:var(--${p.c});border:0"><h3>${esc(p.nom)} <span class="muted small">${p.part}</span></h3><p class="small">${esc(p.txt)}</p><p class="small"><b>Exemple :</b> ${esc(p.ex)}</p></div>`).join('');
+$('#rhythm').innerHTML = RHYTHM.map(([k,v]) => `<p><b>${esc(k)}</b><br>${esc(v)}</p>`).join('');
+$('#rituals').innerHTML = RITUALS.map(([k,v]) => `<div class="card"><h3>${esc(k)}</h3><p class="small">${esc(v)}</p></div>`).join('');
+$('#pil').innerHTML = '<option value="">Laisse l\'IA choisir</option>' + PILIERS.map(p => `<option value="${p.id}">${esc(p.nom)}</option>`).join('');
+$('#hookBank').innerHTML = HOOKS.map(([k,v],i) => `<tr><td><b>${esc(k)}</b></td><td>${esc(v)}</td><td><button class="small ghost" data-hook="${i}">Copier</button></td></tr>`).join('');
+function renderSig(){
+  const cur = S.profil.signature || SIGS[0];
+  $('#sig').innerHTML = SIGS.map((s,i) => `<label><input type="radio" name="sig" value="${i}" ${s===cur?'checked':''}>${esc(s)}</label>`).join('');
+  $('#sigOwn').value = SIGS.includes(cur) ? '' : cur;
+}
+function renderProfil(){
+  renderSig();
+  $('#pExtra').value = S.profil.extra || ''; $('#pNo').value = S.profil.refus || '';
+  if (S.profil.jour) $('#pDay').value = S.profil.jour; if (S.profil.heure) $('#pHour').value = S.profil.heure;
+}
+
+// ---------------- Ma semaine ----------------
+const latest = () => S.veilles[0] || null;
+function weekItems(){
+  const v = latest(); const items = [];
+  (v?.plan || []).forEach((p,i) => { const key = 'p-'+v.id+'-'+i; items.push({...p, key, ...(S.posts[key]||{})}); });
+  const start = v?.debut || iso(mondayOf(new Date())); const end = v?.fin || iso(new Date(mondayOf(new Date()).getTime()+6*864e5));
+  Object.entries(S.posts).forEach(([k,p]) => { if (k.startsWith('a-') && p.date >= start && p.date <= end) items.push({...p, key:k}); });
+  return {items, start, end};
+}
+function renderWeek(){
+  const v = latest(); const {items, start} = weekItems();
+  const s0 = parse(start);
+  $('#wkTitle').textContent = `Ta semaine du ${frDate(start)} au ${frDate(iso(new Date(s0.getTime()+6*864e5)))}`;
+  const pub = items.filter(i => i.statut==='publie').length;
+  $('#wkSub').textContent = v ? `${pub} publication${pub>1?'s':''} sur ${items.length} · ${v.resume_court || ''}` : "Ton plan arrive dimanche soir avec la veille.";
+  const stories = v?.stories || [];
+  $('#week').innerHTML = DAYS.map((dn,i) => {
+    const d = iso(new Date(s0.getTime()+i*864e5));
+    let its = items.filter(x => x.date === d);
+    if (busyMode) its = its.filter(x => x.essentiel);
+    const st = stories.find(s => s.date === d);
+    return `<div class="day ${d===today?'today':''}"><div class="dname">${dn[0].toUpperCase()+dn.slice(1)} <span>${parse(d).getDate()}</span></div>
+      ${its.map(x => `<button class="post f-${esc(x.format)} ${x.statut==='publie'?'done':''}" data-open="${esc(x.key)}"><span class="chip"><i class="dot ${esc(x.statut||'')}"></i>${esc(FMT[x.format]||x.format)}${x.heure?' · '+esc(x.heure):''}</span><span class="h">${esc(x.hook_choisi || (x.hooks||[])[0] || x.titre)}</span></button>`).join('')}
+      ${st && (!busyMode || [1,3,6].includes(i)) ? `<div class="story"><b>Stories :</b> ${esc(st.idee)}</div>` : ''}</div>`;
+  }).join('');
+  $('#weekSrc').textContent = v ? `Plan issu de la veille du ${frDate(v.id)}. Clique sur une carte pour tout voir et publier.` : '';
+  $('#modeBtn').textContent = 'Mode semaine chargée : ' + (busyMode ? 'oui' : 'non'); $('#modeBtn').setAttribute('aria-pressed', busyMode);
+  if (v?.rituel){ $('#ritQ').textContent = v.rituel.question || $('#ritQ').textContent; $('#ritD').textContent = v.rituel.defi || ''; }
+  const k = 'qg-daily-'+today, done = ls.get(k, []);
+  $('#daily').innerHTML = DAILY.map((t,i) => `<li><input type="checkbox" id="dl${i}" ${done.includes(i)?'checked':''}><label for="dl${i}">${esc(t)}</label></li>`).join('');
+}
+function findItem(key){ return weekItems().items.find(i => i.key===key) || (S.posts[key] ? {...S.posts[key], key} : null); }
+function contentBlock(x){
+  const c = x.contenu;
+  if (Array.isArray(c)) return `<ol class="slides">${c.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`;
+  return c ? `<p style="white-space:pre-line">${esc(c)}</p>` : '';
+}
+function openItem(key){
+  const x = findItem(key); if (!x) return;
+  const hooks = x.hooks || [];
+  const chosen = x.hook_choisi || hooks[0] || '';
+  $('#dlgBody').innerHTML = `<header><div><span class="pill">${esc(FMT[x.format]||x.format)}</span><span class="pill">${esc((PILIERS.find(p=>p.id===x.pilier)||{}).nom||x.pilier||'')}</span><span class="pill">${esc(x.date?frDate(x.date):'')} ${esc(x.heure||'')}</span><h2 style="margin-top:8px">${esc(x.titre||'')}</h2></div><button class="ghost small" id="dClose" aria-label="Fermer">Fermer</button></header>
+    ${x.pourquoi?`<p class="small muted">${esc(x.pourquoi)}</p>`:''}
+    <div class="sec hooks"><h3>Choisis ton accroche</h3>${hooks.map((h,i) => `<label><input type="radio" name="hk" value="${i}" ${h===chosen?'checked':''}>${esc(h)}</label>`).join('')}</div>
+    <div class="sec"><h3>${x.format==='carrousel'?'Les slides':x.format==='reel'?'Le script':'Le contenu'}</h3>${contentBlock(x)}</div>
+    ${x.visuel?`<div class="sec"><h3>Le visuel</h3><p>${esc(x.visuel)}</p></div>`:''}
+    <div class="sec"><h3>La légende</h3><textarea id="dLeg" style="min-height:180px">${esc(x.legende||'')}</textarea>${x.hashtags?`<p class="small muted">${esc((x.hashtags||[]).join(' '))}</p>`:''}</div>
+    <div class="sec row"><button id="dCopy">Copier accroche + légende</button><a class="btn ghost" href="https://www.instagram.com/" target="_blank" rel="noopener">Ouvrir Instagram</a>
+      <label class="small" for="dSt" style="font-weight:800">Statut</label><select id="dSt" style="width:auto">${ST.map(([k,l]) => `<option value="${k}" ${ (x.statut||'afaire')===k?'selected':''}>${l}</option>`).join('')}</select></div>
+    <div class="sec row"><button class="ghost" id="dCal">Ajouter à mon agenda</button></div>
+    <div class="sec card sun"><h3>Retravailler avec l'IA</h3><div class="mic"><textarea id="dAsk" style="min-height:70px" placeholder="Ex. : rends-le plus drôle, ajoute la scène du dîner chez mes parents…"></textarea><button class="small mic-btn" data-target="dAsk" hidden>Dicter</button></div><div class="row" style="margin-top:8px"><button id="dRe">Retravailler</button><span class="small muted" id="dReS"></span></div></div>`;
+  $('#dlg').showModal(); wireMics();
+  const cur = () => ({...x, hook_choisi: hooks[+(document.querySelector('input[name=hk]:checked')?.value ?? 0)] || chosen, legende: $('#dLeg').value, statut: $('#dSt').value});
+  $('#dClose').onclick = () => $('#dlg').close();
+  $('#dCopy').onclick = () => { const c = cur(); copy(c.hook_choisi + '\n\n' + c.legende + (x.hashtags?'\n\n'+x.hashtags.join(' '):'')); };
+  $('#dSt').onchange = () => savePost(key, cur());
+  $('#dLeg').onchange = () => savePost(key, cur());
+  document.querySelectorAll('input[name=hk]').forEach(r => r.onchange = () => savePost(key, cur()));
+  $('#dCal').onclick = () => addPostToCal(cur());
+  $('#dRe').onclick = async () => {
+    const ask = $('#dAsk').value.trim(); if (!ask) return toast("Dis-moi ce que tu veux changer");
+    $('#dRe').disabled = true; $('#dReS').textContent = "J'écris…";
+    const r = await ai(`Voici un contenu Instagram à retravailler.\nCONTENU ACTUEL (JSON) : ${JSON.stringify({titre:x.titre,format:x.format,hooks,contenu:x.contenu,legende:$('#dLeg').value,visuel:x.visuel})}\nDEMANDE DE MANUE : ${ask}\n${FORMAT_JSON}`);
+    $('#dRe').disabled = false; $('#dReS').textContent = '';
+    if (r){ await savePost(key, {...cur(), ...pickPost(r), hook_choisi: (r.hooks||[])[0]}); openItem(key); }
+  };
+}
+async function savePost(key, data){
+  const clean = JSON.parse(JSON.stringify(data)); delete clean.key;
+  S.posts[key] = clean; renderWeek();
+  if (!S.db) return toast('Enregistré sur cet écran seulement');
+  try{ await S.db.doc('posts/'+key).set(clean); }catch(e){ toast("Pas pu enregistrer, réessaie"); }
+}
+
+// ---------------- IA ----------------
+const PROFIL_IA = () => `Tu es la community manager personnelle de Manue (compte Instagram @version_manue, environ ${lastNb()} abonnées, objectif 5000 et une communauté très active).
+QUI EST MANUE : ${STORY}
+SA PHRASE-SIGNATURE : ${S.profil.signature || SIGS[0]}
+POUR QUI ELLE PARLE : ${PERSONA.join(' ')}
+SES PILIERS : ${PILIERS.map(p => p.id+' = '+p.nom+' ('+p.txt+')').join(' | ')}
+SA VOIX : ${VOICE.map(v => v[0]+' : '+v[1]).join(' ')}
+${S.profil.extra ? 'CE QU\'ELLE A AJOUTÉ : '+S.profil.extra : ''}
+${S.profil.refus ? 'CE QU\'ELLE REFUSE : '+S.profil.refus : ''}
+RÈGLES : français, tutoiement de l'audience, phrases courtes, une scène concrète, aucune invention de chiffres, de témoignages ou de faits sur sa vie (si un détail manque, écris-le entre crochets pour qu'elle le complète, ex. [le prénom de ta fille ?]). Accroches de 12 mots maximum, compréhensibles sans le son, qui créent une tension ou une identification dans les 2 premières secondes. Chaque contenu finit par une ouverture qui donne envie de commenter ou d'envoyer à une amie. 3 à 5 hashtags maximum. Jamais de conseil financier personnalisé. Ne nomme jamais son employeur.`;
+const FORMAT_JSON = `Réponds UNIQUEMENT en JSON valide : {"titre":"…","format":"reel|carrousel|post|stories","pilier":"role|chemin|mindset|coulisses|parle","hooks":["5 accroches, la meilleure en premier"],"contenu":"script du reel avec indications de plans, OU tableau de textes de slides pour un carrousel, OU texte","legende":"légende complète prête à publier, avec mots-clés naturels pour la recherche Instagram","hashtags":["#…"],"visuel":"ce qu'on voit à l'image, simple à faire avec un téléphone","pourquoi":"en une phrase, pourquoi ce contenu va créer de la connexion"}`;
+const pickPost = r => ({titre:r.titre, format:r.format, pilier:r.pilier, hooks:r.hooks, contenu:r.contenu, legende:r.legende, hashtags:r.hashtags, visuel:r.visuel, pourquoi:r.pourquoi});
+async function ai(task, tier){
+  if (!S.sample){ toast("L'IA n'est pas disponible dans cette vue"); return null; }
+  try{ return await S.sample.json(PROFIL_IA() + '\n\nTÂCHE : ' + task, {modelTier: tier || 'default'}); }
+  catch(e){
+    if (e?.code === 'not_granted') toast("Autorise l'IA pour utiliser l'atelier");
+    else if (e?.code === 'rate_limited') toast("Petite pause : réessaie dans une minute");
+    else toast("L'IA n'a pas pu répondre, réessaie");
+    return null;
+  }
+}
+
+// ---------------- Atelier ----------------
+$('#genBtn').onclick = async () => {
+  const idea = $('#idea').value.trim(); if (!idea) return toast("Écris ou dicte ton idée d'abord");
+  $('#genBtn').disabled = true; $('#genState').textContent = "J'écris ton contenu…";
+  const r = await ai(`Transforme cette pensée brute de Manue en ${FMT[$('#fmt').value]}${$('#pil').value ? ' pour le pilier '+$('#pil').value : ''}. Garde ses mots et ses images quand ils sont forts.\nSA PENSÉE : ${idea}\n${FORMAT_JSON}`);
+  $('#genBtn').disabled = false; $('#genState').textContent = '';
+  if (!r) return;
+  S.draft = pickPost(r);
+  const opts = DAYS.map((d,i) => { const {start} = weekItems(); const x = iso(new Date(parse(start).getTime()+i*864e5)); return `<option value="${x}">${d} ${parse(x).getDate()}</option>`; }).join('');
+  $('#genOut').innerHTML = `<div class="card"><span class="pill">${esc(FMT[r.format]||r.format)}</span><h2>${esc(r.titre)}</h2><p class="small muted">${esc(r.pourquoi||'')}</p>
+    <h3>Accroches</h3><ol class="slides">${(r.hooks||[]).map(h => `<li>${esc(h)}</li>`).join('')}</ol>
+    <div class="sec"><h3>${r.format==='carrousel'?'Slides':'Contenu'}</h3>${contentBlock(r)}</div>
+    <div class="sec"><h3>Légende</h3><p style="white-space:pre-line">${esc(r.legende)}</p><p class="small muted">${esc((r.hashtags||[]).join(' '))}</p></div>
+    <div class="sec row"><select id="gDay" style="width:auto" aria-label="Jour">${opts}</select><input id="gHour" type="time" value="20:45" style="width:auto" aria-label="Heure"><button id="gSave">Ajouter à ma semaine</button><button class="ghost" id="gCopy">Copier la légende</button></div></div>`;
+  $('#gCopy').onclick = () => copy((r.hooks||[])[0] + '\n\n' + r.legende);
+  $('#gSave').onclick = async () => { const key = 'a-'+Date.now(); await savePost(key, {...S.draft, date: $('#gDay').value, heure: $('#gHour').value, statut:'ecrit', essentiel:true, origine:'atelier'}); toast('Ajouté à ta semaine ✓'); };
+};
+$('#replyBtn').onclick = async () => {
+  const m = $('#cmt').value.trim(); if (!m) return toast('Colle le message reçu');
+  $('#replyBtn').disabled = true;
+  const r = await ai(`Une abonnée a écrit : « ${m} ». Propose 3 réponses de Manue (chaleureuses, personnelles, 1 à 3 phrases, chacune finit par une vraie question pour prolonger l'échange ; une des trois propose de continuer en message privé). JSON : {"reponses":["…","…","…"]}`, 'quick');
+  $('#replyBtn').disabled = false; if (!r) return;
+  $('#replies').innerHTML = (r.reponses||[]).map((t,i) => `<div class="note"><p id="rp${i}">${esc(t)}</p><button class="small ghost" data-copy="#rp${i}">Copier</button></div>`).join('');
+};
+$('#hookBtn').onclick = async () => {
+  const t = $('#hookTopic').value.trim(); if (!t) return toast('Donne un sujet');
+  $('#hookBtn').disabled = true;
+  const r = await ai(`Écris 10 accroches de reel ou de carrousel sur : « ${t} », chacune avec une mécanique différente (contre-pied, confession, phrase entendue, liste, POV, question, erreur, avant/après, chiffre vrai, « personne ne te dit »). JSON : {"hooks":[{"mecanique":"…","texte":"…"}]}`, 'quick');
+  $('#hookBtn').disabled = false; if (!r) return;
+  $('#hookGen').innerHTML = `<div class="card sun sec">${(r.hooks||[]).map((h,i) => `<p class="row" style="justify-content:space-between"><span><b>${esc(h.mecanique)}</b> · <span id="hg${i}">${esc(h.texte)}</span></span><button class="small ghost" data-copy="#hg${i}">Copier</button></p>`).join('')}</div>`;
+};
+
+// ---------------- Veille ----------------
+function renderVeille(){
+  $('#vSel').innerHTML = S.veilles.map(v => `<option value="${esc(v.id)}">Veille du ${esc(frDate(v.id))}</option>`).join('');
+  const v = S.veilles.find(x => x.id === S.vSel) || latest();
+  if (!v) return;
+  $('#vSel').value = v.id;
+  const sec = (t, arr, f) => arr?.length ? `<div class="card sec"><h2>${t}</h2>${arr.map(f).join('')}</div>` : '';
+  $('#vBody').innerHTML = `<div class="card sun"><p class="qbig">${esc(v.resume||'')}</p></div>
+    <div class="grid2">${sec("Ce qui compte pour l'algorithme", v.algo, a => `<p><b>${esc(a.titre)}</b><br>${esc(a.texte)}</p>`)}
+    ${sec('Tendances et sujets', v.tendances, a => `<p><b>${esc(a.titre)}</b><br>${esc(a.texte)}${a.angle?`<br><span class="muted">Ton angle : ${esc(a.angle)}</span>`:''}</p>`)}</div>
+    ${sec('Les accroches de la semaine', v.hooks, (h,i) => `<p class="row" style="justify-content:space-between"><span id="vh${i}">${esc(h)}</span><button class="small ghost" data-copy="#vh${i}">Copier</button></p>`)}
+    ${sec('Ce que la veille a lu', v.sources, s => safeUrl(s.url) ? `<p class="small"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.titre)}</a></p>` : `<p class="small">${esc(s.titre)}</p>`)}
+    ${v.prudence?`<p class="small muted sec">${esc(v.prudence)}</p>`:''}`;
+}
+$('#vSel').onchange = e => { S.vSel = e.target.value; renderVeille(); };
+
+// ---------------- Communauté ----------------
+function renderNotes(){
+  const f = $('#nFilter').value; const list = S.notes.filter(n => !f || n.type===f);
+  $('#notes').innerHTML = list.length ? list.map(n => `<div class="note ${esc(n.type)}"><p>${esc(n.texte)}</p><p class="small muted">${esc(n.qui||'')} · ${esc(n.type)} · ${esc(n.date?frDate(n.date):'')}</p></div>`).join('') : '<p class="muted">Ton carnet est vide. Note la première phrase qui t\'a touchée cette semaine.</p>';
+}
+$('#nFilter').onchange = renderNotes;
+$('#nAdd').onclick = async () => {
+  const t = $('#nTxt').value.trim(); if (!t) return toast('Écris ou dicte ce qu\'elle a dit');
+  const n = {texte:t, qui:$('#nWho').value.trim(), type:$('#nType').value, date:today, cree:Date.now()};
+  if (!S.db) return toast('Carnet indisponible pour le moment');
+  try{ await S.db.collection('notes').add(n); $('#nTxt').value=''; $('#nWho').value=''; toast('Gardé ✓'); }catch{ toast("Pas pu enregistrer, réessaie"); }
+};
+$('#synthBtn').onclick = async () => {
+  if (!S.notes.length) return toast("Ajoute d'abord quelques notes au carnet");
+  $('#synthBtn').disabled = true;
+  const r = await ai(`Voici le carnet de ce que la communauté de Manue lui a dit : ${JSON.stringify(S.notes.slice(0,120).map(n => ({t:n.texte,type:n.type})))}. Dégage les besoins qui reviennent (avec leurs mots exacts) et propose 3 idées de posts. JSON : {"besoins":[{"besoin":"…","mots":"…"}],"idees":[{"format":"reel|carrousel|post","titre":"…","hook":"…"}],"fidele":"une action concrète pour chouchouter les fidèles cette semaine"}`);
+  $('#synthBtn').disabled = false; if (!r) return;
+  $('#synth').innerHTML = `${(r.besoins||[]).map(b => `<p><b>${esc(b.besoin)}</b><br><span class="small">« ${esc(b.mots)} »</span></p>`).join('')}<h3>3 idées</h3>${(r.idees||[]).map(i => `<p><span class="pill">${esc(FMT[i.format]||i.format)}</span><b>${esc(i.titre)}</b><br><span class="small">${esc(i.hook)}</span></p>`).join('')}<p class="small"><b>Pour tes fidèles :</b> ${esc(r.fidele||'')}</p>`;
+};
+
+// ---------------- Boussole : enregistrer ----------------
+$('#pSave').onclick = async () => {
+  const sel = document.querySelector('input[name=sig]:checked');
+  const p = {signature: $('#sigOwn').value.trim() || (sel ? SIGS[+sel.value] : SIGS[0]), extra: $('#pExtra').value.trim(), refus: $('#pNo').value.trim(), jour: $('#pDay').value, heure: $('#pHour').value};
+  S.profil = {...S.profil, ...p};
+  if (!S.db) return toast('Enregistré sur cet écran seulement');
+  try{ await S.db.doc('profil/moi').set(S.profil); toast('Ta boussole est à jour ✓'); }catch{ toast("Pas pu enregistrer, réessaie"); }
+};
+
+// ---------------- Agenda Google ----------------
+const dt = (d, h, addMin) => { const [H,M] = (h||'09:00').split(':').map(Number); const x = parse(d); x.setHours(H, M + (addMin||0)); return iso(x)+'T'+pad(x.getHours())+':'+pad(x.getMinutes())+':00'; };
+async function cal(ev){
+  if (!S.mcp){ toast("Ton agenda n'est pas accessible depuis cette vue"); return false; }
+  try{ await S.mcp.callTool('Google Calendar', 'create_event', ev); return true; }
+  catch(e){ toast(e?.code==='server_not_connected' ? 'Connecte Google Agenda dans Claude' : "L'agenda n'a pas répondu"); return false; }
+}
+async function addPostToCal(x){
+  if (!x.date) return toast('Ce contenu n\'a pas de date');
+  const ok = await cal({summary:`Publier : ${FMT[x.format]||x.format} · ${x.titre||''}`, startTime: dt(x.date, x.heure||'20:45'), endTime: dt(x.date, x.heure||'20:45', 20), description: `${x.hook_choisi||(x.hooks||[])[0]||''}\n\n${x.legende||''}\n\nTout est prêt dans ton QG.`, overrideReminders:[{method:'popup', minutes:30}]});
+  if (ok) toast('Ajouté à ton agenda ✓');
+}
+$('#calWeekBtn').onclick = async () => {
+  const {items} = weekItems(); const todo = items.filter(i => i.statut !== 'publie' && i.date >= today && (!busyMode || i.essentiel));
+  if (!todo.length) return toast('Rien à ajouter cette semaine');
+  $('#calWeekBtn').disabled = true; let n = 0;
+  for (const x of todo){ if (await cal({summary:`Publier : ${FMT[x.format]||x.format} · ${x.titre||''}`, startTime: dt(x.date, x.heure||'20:45'), endTime: dt(x.date, x.heure||'20:45', 20), description:`${(x.hooks||[])[0]||''}\n\nTout est prêt dans ton QG.`, overrideReminders:[{method:'popup', minutes:30}]})) n++; else break; }
+  $('#calWeekBtn').disabled = false; if (n) toast(`${n} publication${n>1?'s':''} ajoutée${n>1?'s':''} à ton agenda ✓`);
+};
+$('#ritCal').onclick = async () => {
+  const dayIdx = {SU:0, WE:3, SA:6}[$('#pDay').value]; const next = d => { const x = new Date(); x.setDate(x.getDate() + ((d - x.getDay() + 7) % 7 || 7)); return iso(x); };
+  $('#ritCal').disabled = true;
+  const evs = [
+    {summary:'Session création ☀ (QG)', startTime: dt(next(dayIdx), $('#pHour').value), endTime: dt(next(dayIdx), $('#pHour').value, 90), recurrenceData:[`RRULE:FREQ=WEEKLY;BYDAY=${$('#pDay').value}`], description:'Tourner les reels et finir le carrousel de la semaine. Tout est dans « Ma semaine ».'},
+    {summary:'Lire ma veille + noter mes chiffres (QG)', startTime: dt(next(0), '20:00'), endTime: dt(next(0), '20:00', 15), recurrenceData:['RRULE:FREQ=WEEKLY;BYDAY=SU'], description:'Ta veille est arrivée à 18 h 47. 10 minutes de lecture, 1 minute pour tes chiffres.'},
+    {summary:'15 min de connexion (QG)', startTime: dt(next(1), '21:00'), endTime: dt(next(1), '21:00', 15), recurrenceData:['RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR'], description:'Répondre, vocaux de bienvenue, 5 commentaires, stories.'}
+  ];
+  let n = 0; for (const e of evs){ if (await cal({...e, overrideReminders:[{method:'popup', minutes:10}]})) n++; else break; }
+  $('#ritCal').disabled = false; if (n === evs.length) toast('Tes 3 rituels sont dans ton agenda ✓');
+};
+
+// ---------------- Progrès ----------------
+const lastNb = () => (S.stats.find(s => s.abonnes) || {}).abonnes || START.n;
+const target = d => { const w = (parse(d) - parse(START.d)) / (7*864e5); const W = (parse(GOAL.d) - parse(START.d)) / (7*864e5); return START.n * Math.pow(GOAL.n/START.n, Math.max(0, w)/W); };
+function renderStats(){
+  const nb = lastNb(); const pct = Math.min(100, nb/GOAL.n*100);
+  $('#gNow').textContent = nb.toLocaleString('fr-FR'); $('#gBar').style.width = pct+'%';
+  const tgt = Math.round(target(today)); const diff = nb - tgt;
+  $('#gHint').textContent = S.stats.length ? (diff >= 0 ? `En avance de ${diff} sur la trajectoire` : `Trajectoire du jour : ${tgt.toLocaleString('fr-FR')}`) : 'Note ton chiffre dans Progrès';
+  $('#prTitle').textContent = S.stats.length ? `${nb.toLocaleString('fr-FR')} abonnées, encore ${Math.max(0, GOAL.n-nb).toLocaleString('fr-FR')}` : 'Tes progrès';
+  $('#sRows').innerHTML = S.stats.map(s => `<tr><td data-l="Date">${esc(frDate(s.id))}</td><td data-l="Abonnées">${esc(s.abonnes??'')}</td><td data-l="Énergie">${esc(s.energie??'')}/5</td><td data-l="Victoire">${esc(s.victoire||'')}</td></tr>`).join('');
+  const en = S.stats.slice(0,3).map(s => +s.energie||3);
+  $('#sAdvice').textContent = en.length >= 2 && en[0] <= 2 && en[1] <= 2 ? "Ton énergie est basse depuis 2 semaines. Passe en mode semaine chargée : ta communauté préfère une Manue présente à une Manue épuisée." : en[0] >= 4 ? "Belle énergie ! C'est la semaine idéale pour tenter un live ou un reel face caméra plus personnel." : '';
+  drawChart();
+}
+const chartEl = $('#chart');
+function drawChart(){
+  const W = chartEl.clientWidth, H = chartEl.clientHeight; if (!W || !H) return;
+  const m = {l:44, r:16, t:16, b:28}; const t0 = parse(START.d).getTime(), t1 = parse(GOAL.d).getTime();
+  const x = t => m.l + (t - t0)/(t1 - t0)*(W - m.l - m.r), y = n => H - m.b - n/GOAL.n*(H - m.t - m.b);
+  let tp = ''; for (let i = 0; i <= 26; i++){ const t = t0 + i*7*864e5; tp += (i?'L':'M') + x(t).toFixed(1) + ' ' + y(target(iso(new Date(t)))).toFixed(1); }
+  const pts = S.stats.filter(s => s.abonnes).map(s => [parse(s.id).getTime(), +s.abonnes]).sort((a,b) => a[0]-b[0]);
+  const rp = pts.map((p,i) => (i?'L':'M') + x(p[0]).toFixed(1) + ' ' + y(p[1]).toFixed(1)).join('');
+  const ticks = [0,1000,2000,3000,4000,5000].filter((v,i) => W > 520 || i%2===0);
+  const months = W > 520 ? ['déc.','janv.','févr.','mars','avr.','mai','juin'] : ['déc.','févr.','avr.','juin'];
+  chartEl.innerHTML = ticks.map(v => `<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v/1000}k</text>`).join('')
+    + months.map((mo,i) => `<text x="${m.l + i/(months.length-1)*(W-m.l-m.r)}" y="${H-8}" text-anchor="middle">${mo}</text>`).join('')
+    + `<path d="${tp}" fill="none" stroke="var(--sun)" stroke-width="3" stroke-dasharray="6 6"/>`
+    + (rp ? `<path d="${rp}" fill="none" stroke="var(--terra)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>` + pts.map(p => `<circle cx="${x(p[0])}" cy="${y(p[1])}" r="5" fill="var(--terra)"/>`).join('') : `<text x="${W/2}" y="${H/2}" text-anchor="middle">Ton premier point apparaîtra ici</text>`);
+}
+const chartRO = new ResizeObserver(drawChart); chartRO.observe(chartEl);
+$('#sDate').value = today;
+$('#sSave').onclick = async () => {
+  const nb = +$('#sNb').value; if (!nb) return toast('Indique ton nombre d\'abonnées');
+  const d = $('#sDate').value || today; const s = {abonnes: nb, energie: +$('#sEn').value, victoire: $('#sWin').value.trim()};
+  if (!S.db) return toast('Indisponible pour le moment');
+  try{ await S.db.doc('stats/'+d).set(s); toast('Noté ✓ Bravo pour ta semaine'); $('#sNb').value=''; $('#sWin').value=''; }catch{ toast("Pas pu enregistrer, réessaie"); }
+};
+
+// ---------------- Dictée ----------------
+let micTarget = null;
+function wireMics(){
+  document.querySelectorAll('.mic-btn').forEach(b => {
+    b.hidden = !S.dict; if (b._w) return; b._w = 1;
+    b.onclick = () => {
+      if (!S.dict) return;
+      if (micTarget === b.dataset.target){ S.dict.stop().catch(()=>{}); return; }
+      micTarget = b.dataset.target;
+      S.dict.start().catch(e => { micTarget = null; toast(e?.code==='not_granted' ? 'Micro refusé : tu peux écrire' : 'Dictée indisponible'); syncMics(); });
+      syncMics();
+    };
+  });
+}
+function syncMics(){ document.querySelectorAll('.mic-btn').forEach(b => { const on = b.dataset.target === micTarget; b.classList.toggle('on', on); b.textContent = on ? 'Stop' : 'Dicter'; }); }
+
+// ---------------- Navigation & événements globaux ----------------
+const VIEWS = ['semaine','atelier','veille','communaute','boussole','progres'];
+function route(){ const h = location.hash.slice(1); const v = VIEWS.includes(h) ? h : 'semaine';
+  VIEWS.forEach(n => $('#v-'+n).classList.toggle('on', n===v));
+  document.querySelectorAll('nav a').forEach(a => { if (a.getAttribute('href')==='#'+v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  if (v==='progres') requestAnimationFrame(drawChart);
+}
+addEventListener('hashchange', route);
+document.addEventListener('click', e => {
+  const o = e.target.closest('[data-open]'); if (o) return openItem(o.dataset.open);
+  const c = e.target.closest('[data-copy]'); if (c) return copy($(c.dataset.copy).textContent);
+  const h = e.target.closest('[data-hook]'); if (h) return copy(HOOKS[+h.dataset.hook][1]);
+});
+document.addEventListener('change', e => {
+  if (e.target.matches('#daily input')){ const k = 'qg-daily-'+today; const d = [...document.querySelectorAll('#daily input')].map((x,i) => x.checked ? i : -1).filter(i => i >= 0); ls.set(k, d); if (d.length === DAILY.length) toast('Tes 15 minutes sont faites ☀'); }
+});
+$('#modeBtn').onclick = () => { busyMode = !busyMode; ls.set('qg-busy', busyMode); renderWeek(); };
+
+// ---------------- Démarrage ----------------
+route(); renderProfil(); renderWeek(); renderNotes(); renderStats(); wireMics();
+(async () => {
+  if (!window.claude?.use) return;
+  claude.use('sample').then(s => { S.sample = s; if (!s) ['#genBtn','#replyBtn','#hookBtn','#synthBtn'].forEach(q => { $(q).disabled = true; $(q).title = "L'IA n'est pas disponible ici"; }); });
+  claude.use('dictation').then(d => { S.dict = d; if (d){ d.onFinal(({text}) => { const t = micTarget && document.getElementById(micTarget); if (t) t.value = (t.value ? t.value.trimEnd()+' ' : '') + text; }); d.onState(({state}) => { if (state !== 'listening'){ micTarget = null; syncMics(); } }); } wireMics(); });
+  claude.use('mcp').then(async m => { S.mcp = m; if (!m) return; try{ const tools = await m.listTools?.(); const has = JSON.stringify(tools||'').includes('fire_trigger'); if (has && S.profil.trigger) $('#fireBtn').hidden = false; }catch{} });
+  const db = await claude.use('db'); if (!db){ $('#vBody').innerHTML = '<p class="notice">Ouvre ton QG connectée à Claude pour voir ta veille.</p>'; return; }
+  S.db = db;
+  const slow = setTimeout(() => toast('Tes données mettent du temps à arriver…'), 10000);
+  const done = () => clearTimeout(slow);
+  db.collection('veille').orderBy('id','desc').limit(20).onSnapshot(s => { done(); S.veilles = s.docs.map(d => ({...d.data(), id: d.data().id || d.id})); renderWeek(); renderVeille(); if (!S.veilles.length) $('#vBody').innerHTML = '<p class="notice">Ta première veille arrive dimanche à 18 h 47.</p>'; }, done);
+  db.collection('posts').onSnapshot(s => { S.posts = Object.fromEntries(s.docs.map(d => [d.id, d.data()])); renderWeek(); }, () => {});
+  db.collection('notes').orderBy('cree','desc').limit(300).onSnapshot(s => { S.notes = s.docs.map(d => ({...d.data(), id: d.id})); renderNotes(); }, () => {});
+  db.collection('stats').onSnapshot(s => { S.stats = s.docs.map(d => ({...d.data(), id: d.id})).sort((a,b) => b.id.localeCompare(a.id)); renderStats(); }, () => {});
+  db.doc('profil/moi').onSnapshot(s => { if (s.exists){ S.profil = {...s.data()}; renderProfil(); } }, () => {});
+})();
+$('#fireBtn').onclick = async () => {
+  if (!S.mcp || !S.profil.trigger) return;
+  $('#fireBtn').disabled = true;
+  try{ await S.mcp.callTool('Claude Code Remote', 'fire_trigger', {trigger_id: S.profil.trigger}); toast('Veille lancée : elle arrive dans 15 à 30 minutes'); }
+  catch{ toast("Pas pu lancer la veille d'ici. Elle tournera dimanche comme prévu."); }
+  $('#fireBtn').disabled = false;
+};
+}
+</script>
+</body>
+</html>

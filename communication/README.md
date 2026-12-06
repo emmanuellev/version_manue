@@ -1,5 +1,7 @@
 # Kit de visibilité — version_manue
 
+> **À jour : ta stratégie vit désormais dans ton QG** (`qg/index.html`, publié dans ton espace Claude). Elle est centrée sur ton histoire et ta communauté Instagram, pas sur l'app. Les fichiers ci-dessous datent du premier kit, centré sur l'app : garde-les comme réserve d'idées.
+
 Tout ce qu'il faut pour faire connaître l'app, prêt à l'emploi.
 
 | Fichier | Contenu | Quand l'utiliser |
