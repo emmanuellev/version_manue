@@ -44,6 +44,7 @@ nav a[aria-current=page]{background:var(--terra);color:#fff}
 .dname{display:flex;justify-content:space-between;font-weight:800}.dname span{color:var(--soft);font-weight:700}
 .post{border:0;text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--rose);border-radius:14px;padding:10px 11px;display:flex;flex-direction:column;gap:5px}
 .post:hover{filter:brightness(1.03);transform:translateY(-1px)}
+.post{align-items:stretch;justify-content:flex-start}
 .post.f-carrousel{background:var(--sage)}.post.f-post{background:var(--sky)}.post.f-live{background:var(--lilac)}
 .post.done{opacity:.6}.post .h{font-weight:700;font-size:14.5px;line-height:1.3}
 .chip{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:800;color:var(--deep)}
@@ -307,7 +308,7 @@ function weekItems(){
   const v = latest(); const items = [];
   (v?.plan || []).forEach((p,i) => { const key = 'p-'+v.id+'-'+i; items.push({...p, key, ...(S.posts[key]||{})}); });
   const start = v?.debut || iso(mondayOf(new Date())); const end = v?.fin || iso(new Date(mondayOf(new Date()).getTime()+6*864e5));
-  Object.entries(S.posts).forEach(([k,p]) => { if (k.startsWith('a-') && p.date >= start && p.date <= end) items.push({...p, key:k}); });
+  Object.entries(S.posts).forEach(([k,p]) => { if ((k.startsWith('a-') || k.startsWith('b-')) && p.date >= start && p.date <= end) items.push({...p, key:k}); });
   return {items, start, end};
 }
 function renderWeek(){
@@ -326,13 +327,15 @@ function renderWeek(){
       ${its.map(x => `<button class="post f-${esc(x.format)} ${x.statut==='publie'?'done':''}" data-open="${esc(x.key)}"><span class="chip"><i class="dot ${esc(x.statut||'')}"></i>${esc(FMT[x.format]||x.format)}${x.heure?' · '+esc(x.heure):''}</span><span class="h">${esc(x.hook_choisi || (x.hooks||[])[0] || x.titre)}</span></button>`).join('')}
       ${st && (!busyMode || [1,3,6].includes(i)) ? `<div class="story"><b>Stories :</b> ${esc(st.idee)}</div>` : ''}</div>`;
   }).join('');
-  $('#weekSrc').textContent = v ? `Plan issu de la veille du ${frDate(v.id)}. Clique sur une carte pour tout voir et publier.` : '';
+  const nb = (v?.bonus||[]).filter((b,i) => !S.posts['b-'+v.id+'-'+i]?.date).length;
+  $('#weekSrc').innerHTML = v ? `Plan issu de la veille du ${esc(frDate(v.id))}. Clique sur une carte pour tout voir et publier.${nb ? ` <a href="#veille">+ ${nb} post${nb>1?'s':''} bonus prêt${nb>1?'s':''} dans ta veille</a>` : ''}` : '';
   $('#modeBtn').textContent = 'Mode semaine chargée : ' + (busyMode ? 'oui' : 'non'); $('#modeBtn').setAttribute('aria-pressed', busyMode);
   if (v?.rituel){ $('#ritQ').textContent = v.rituel.question || $('#ritQ').textContent; $('#ritD').textContent = v.rituel.defi || ''; }
   const k = 'qg-daily-'+today, done = ls.get(k, []);
   $('#daily').innerHTML = DAILY.map((t,i) => `<li><input type="checkbox" id="dl${i}" ${done.includes(i)?'checked':''}><label for="dl${i}">${esc(t)}</label></li>`).join('');
 }
-function findItem(key){ return weekItems().items.find(i => i.key===key) || (S.posts[key] ? {...S.posts[key], key} : null); }
+function veilleItem(key){ const m = /^([pb])-(.+)-(\d+)$/.exec(key); if (!m) return null; const v = S.veilles.find(x => x.id === m[2]); const it = v && (m[1]==='p' ? v.plan : v.bonus)?.[+m[3]]; return it ? {...it, ...(S.posts[key]||{}), key} : null; }
+function findItem(key){ return weekItems().items.find(i => i.key===key) || veilleItem(key) || (S.posts[key] ? {...S.posts[key], key} : null); }
 function contentBlock(x){
   const c = x.contenu;
   if (Array.isArray(c)) return `<ol class="slides">${c.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`;
@@ -342,15 +345,15 @@ function openItem(key){
   const x = findItem(key); if (!x) return;
   const hooks = x.hooks || [];
   const chosen = x.hook_choisi || hooks[0] || '';
-  $('#dlgBody').innerHTML = `<header><div><span class="pill">${esc(FMT[x.format]||x.format)}</span><span class="pill">${esc((PILIERS.find(p=>p.id===x.pilier)||{}).nom||x.pilier||'')}</span><span class="pill">${esc(x.date?frDate(x.date):'')} ${esc(x.heure||'')}</span><h2 style="margin-top:8px">${esc(x.titre||'')}</h2></div><button class="ghost small" id="dClose" aria-label="Fermer">Fermer</button></header>
-    ${x.pourquoi?`<p class="small muted">${esc(x.pourquoi)}</p>`:''}
+  $('#dlgBody').innerHTML = `<header><div><span class="pill">${esc(FMT[x.format]||x.format)}</span><span class="pill">${esc((PILIERS.find(p=>p.id===x.pilier)||{}).nom||x.pilier||'')}</span>${x.date?`<span class="pill">${esc(frDate(x.date))} ${esc(x.heure||'')}</span>`:'<span class="pill">Bonus, à programmer</span>'}<h2 style="margin-top:8px">${esc(x.titre||'')}</h2></div><button class="ghost small" id="dClose" aria-label="Fermer">Fermer</button></header>
+    ${x.source_veille?`<p class="notice small">Issu de la veille : ${esc(x.source_veille)}</p>`:''}${x.pourquoi?`<p class="small muted">${esc(x.pourquoi)}</p>`:''}
     <div class="sec hooks"><h3>Choisis ton accroche</h3>${hooks.map((h,i) => `<label><input type="radio" name="hk" value="${i}" ${h===chosen?'checked':''}>${esc(h)}</label>`).join('')}</div>
     <div class="sec"><h3>${x.format==='carrousel'?'Les slides':x.format==='reel'?'Le script':'Le contenu'}</h3>${contentBlock(x)}</div>
     ${x.visuel?`<div class="sec"><h3>Le visuel</h3><p>${esc(x.visuel)}</p></div>`:''}
     <div class="sec"><h3>La légende</h3><textarea id="dLeg" style="min-height:180px">${esc(x.legende||'')}</textarea>${x.hashtags?`<p class="small muted">${esc((x.hashtags||[]).join(' '))}</p>`:''}</div>
     <div class="sec row"><button id="dCopy">Copier accroche + légende</button><a class="btn ghost" href="https://www.instagram.com/" target="_blank" rel="noopener">Ouvrir Instagram</a>
       <label class="small" for="dSt" style="font-weight:800">Statut</label><select id="dSt" style="width:auto">${ST.map(([k,l]) => `<option value="${k}" ${ (x.statut||'afaire')===k?'selected':''}>${l}</option>`).join('')}</select></div>
-    <div class="sec row"><button class="ghost" id="dCal">Ajouter à mon agenda</button></div>
+    <div class="sec row"><label class="small" for="dDate" style="font-weight:800">Programmer</label><input id="dDate" type="date" value="${esc(x.date||today)}" style="width:auto"><input id="dHour" type="time" value="${esc(x.heure||'20:45')}" style="width:auto" aria-label="Heure"><button class="ghost" id="dPlan">${x.date?'Déplacer':'Ajouter à ma semaine'}</button><button class="ghost" id="dCal">Ajouter à mon agenda</button></div>
     <div class="sec card sun"><h3>Retravailler avec l'IA</h3><div class="mic"><textarea id="dAsk" style="min-height:70px" placeholder="Ex. : rends-le plus drôle, ajoute la scène du dîner chez mes parents…"></textarea><button class="small mic-btn" data-target="dAsk" hidden>Dicter</button></div><div class="row" style="margin-top:8px"><button id="dRe">Retravailler</button><span class="small muted" id="dReS"></span></div></div>`;
   $('#dlg').showModal(); wireMics();
   const cur = () => ({...x, hook_choisi: hooks[+(document.querySelector('input[name=hk]:checked')?.value ?? 0)] || chosen, legende: $('#dLeg').value, statut: $('#dSt').value});
@@ -359,7 +362,8 @@ function openItem(key){
   $('#dSt').onchange = () => savePost(key, cur());
   $('#dLeg').onchange = () => savePost(key, cur());
   document.querySelectorAll('input[name=hk]').forEach(r => r.onchange = () => savePost(key, cur()));
-  $('#dCal').onclick = () => addPostToCal(cur());
+  $('#dCal').onclick = () => addPostToCal({...cur(), date: $('#dDate').value, heure: $('#dHour').value});
+  $('#dPlan').onclick = async () => { await savePost(key, {...cur(), date: $('#dDate').value, heure: $('#dHour').value}); toast('Programmé dans ta semaine ✓'); $('#dlg').close(); };
   $('#dRe').onclick = async () => {
     const ask = $('#dAsk').value.trim(); if (!ask) return toast("Dis-moi ce que tu veux changer");
     $('#dRe').disabled = true; $('#dReS').textContent = "J'écris…";
@@ -437,7 +441,9 @@ function renderVeille(){
   if (!v) return;
   $('#vSel').value = v.id;
   const sec = (t, arr, f) => arr?.length ? `<div class="card sec"><h2>${t}</h2>${arr.map(f).join('')}</div>` : '';
-  $('#vBody').innerHTML = `<div class="card sun"><p class="qbig">${esc(v.resume||'')}</p></div>
+  const ready = [...(v.plan||[]).map((p,i) => ({...p, key:'p-'+v.id+'-'+i})), ...(v.bonus||[]).map((p,i) => ({...p, key:'b-'+v.id+'-'+i, bonus:true}))].map(p => ({...p, ...(S.posts[p.key]||{})}));
+  const readyHtml = ready.length ? `<div class="sec"><h2>Tes posts prêts, issus de cette veille</h2><p class="small muted">Chaque post vient d'une tendance ou d'un signal repéré cette semaine. Ouvre-le, choisis ton accroche, publie.</p><div class="grid3">${ready.map(p => `<button class="post f-${esc(p.format)} ${p.statut==='publie'?'done':''}" data-open="${esc(p.key)}" style="min-height:170px"><span class="chip"><i class="dot ${esc(p.statut||'')}"></i>${esc(FMT[p.format]||p.format)} · ${p.date ? esc(frDate(p.date)+(p.heure?' '+p.heure:'')) : (p.bonus ? 'Bonus, quand tu veux' : '')}</span><span class="h">${esc(p.hook_choisi || (p.hooks||[])[0] || p.titre)}</span><span class="small">${esc(p.source_veille || p.pourquoi || '')}</span></button>`).join('')}</div></div>` : '';
+  $('#vBody').innerHTML = `<div class="card sun"><p class="qbig">${esc(v.resume||'')}</p></div>${readyHtml}
     <div class="grid2">${sec("Ce qui compte pour l'algorithme", v.algo, a => `<p><b>${esc(a.titre)}</b><br>${esc(a.texte)}</p>`)}
     ${sec('Tendances et sujets', v.tendances, a => `<p><b>${esc(a.titre)}</b><br>${esc(a.texte)}${a.angle?`<br><span class="muted">Ton angle : ${esc(a.angle)}</span>`:''}</p>`)}</div>
     ${sec('Les accroches de la semaine', v.hooks, (h,i) => `<p class="row" style="justify-content:space-between"><span id="vh${i}">${esc(h)}</span><button class="small ghost" data-copy="#vh${i}">Copier</button></p>`)}
@@ -590,7 +596,7 @@ route(); renderProfil(); renderWeek(); renderNotes(); renderStats(); wireMics();
   const slow = setTimeout(() => toast('Tes données mettent du temps à arriver…'), 10000);
   const done = () => clearTimeout(slow);
   db.collection('veille').orderBy('id','desc').limit(20).onSnapshot(s => { done(); S.veilles = s.docs.map(d => ({...d.data(), id: d.data().id || d.id})); renderWeek(); renderVeille(); if (!S.veilles.length) $('#vBody').innerHTML = '<p class="notice">Ta première veille arrive dimanche à 18 h 47.</p>'; }, done);
-  db.collection('posts').onSnapshot(s => { S.posts = Object.fromEntries(s.docs.map(d => [d.id, d.data()])); renderWeek(); }, () => {});
+  db.collection('posts').onSnapshot(s => { S.posts = Object.fromEntries(s.docs.map(d => [d.id, d.data()])); renderWeek(); renderVeille(); }, () => {});
   db.collection('notes').orderBy('cree','desc').limit(300).onSnapshot(s => { S.notes = s.docs.map(d => ({...d.data(), id: d.id})); renderNotes(); }, () => {});
   db.collection('stats').onSnapshot(s => { S.stats = s.docs.map(d => ({...d.data(), id: d.id})).sort((a,b) => b.id.localeCompare(a.id)); renderStats(); }, () => {});
   db.doc('profil/moi').onSnapshot(s => { if (s.exists){ S.profil = {...s.data()}; renderProfil(); } }, () => {});
