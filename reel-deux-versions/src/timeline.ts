@@ -19,7 +19,7 @@ export type Scene = {
   temps: number[];
 };
 
-// Minutage calé sur l'enregistrement de Manue (public/voix.m4a, 39,2 s).
+// Minutage calé sur l'enregistrement de Manue (public/voix.m4a, 39,2 s), sauf la scène 10.
 export const SCENES: Scene[] = [
   {id: 1, start: 0, end: 3.15, prevu: 3, titre: ['Même journée.', 'deux versions de toi'], voix: 'Même journée. Deux *versions* de toi.', temps: [0.62, 1.1, 1.76, 1.98, 2.26, 2.44]},
   {id: 2, start: 3.15, end: 5.5, prevu: 5, titre: ['Une journée', 'subie'], voix: 'Celle où tu coches tout… sauf *toi*.', temps: [3.38, 3.6, 3.74, 3.84, 4.06, 4.54, 4.78]},
@@ -30,7 +30,8 @@ export const SCENES: Scene[] = [
   {id: 7, start: 16.8, end: 20.2, prevu: 4, titre: ['Un petit pas', "rien qu'à toi"], voix: 'Trois\u00A0: un *petit pas*, même de dix minutes.', temps: [17.0, 18.18, 18.26, 18.46, 19.06, 19.16, 19.36, 19.56]},
   {id: 8, start: 20.2, end: 24.8, prevu: 5, titre: ["L'astuce que", 'personne ne fait'], voix: 'Et quatre\u00A0: demande-toi ce que ferait | la version de toi que tu *aimes*.', temps: [20.4, 21.24, 21.9, 22.28, 22.5, 22.64, 22.92, 23.02, 23.36, 23.56, 23.8, 23.96, 24.12]},
   {id: 9, start: 24.8, end: 28.3, prevu: 3, titre: ['Le vrai', 'secret'], voix: "Le secret, c'est de te la poser *tous les jours*.", temps: [25.55, 25.68, 26.0, 26.28, 26.38, 26.42, 26.56, 26.8, 27.12, 27.28]},
-  {id: 10, start: 28.3, end: 35.6, prevu: 3, titre: ['Ma version', 'à moi'], voix: 'Ces questions, tu sais, moi aussi je me les pose *chaque matin*, | au moment où je fais ma *routine* matinale, où je me promène le matin.', temps: [28.66, 28.98, 29.36, 29.42, 29.56, 29.7, 30.04, 30.08, 30.18, 30.28, 30.44, 30.74, 31.3, 31.4, 31.68, 32.2, 32.34, 32.5, 32.64, 32.92, 33.52, 33.62, 33.72, 33.84, 34.24, 34.38]},
+  // scène 10 : c'est le son du clip face caméra (public/clip.mp4) qu'on entend, calé sur le début de la scène
+  {id: 10, start: 28.3, end: 35.6, prevu: 3, titre: ['Ma version', 'à moi'], voix: 'Ces questions, je me les pose *chaque matin*, | dans ma *routine* matinale, ou quand je promène les chiens.', temps: [1.38, 1.82, 2.12, 2.3, 2.4, 2.5, 2.74, 3.0, 3.34, 3.88, 3.98, 4.22, 4.8, 4.98, 5.24, 5.32, 5.54, 5.7].map((t) => +(28.3 + t).toFixed(2))},
   {id: 11, start: 35.6, end: 40, prevu: 3, titre: ['Commente'], centre: true, voix: "Alors, commente *VERSION* et je t'envoie mes 4 questions.", temps: [35.88, 36.16, 36.56, 36.82, 37.34, 37.46, 37.74, 37.86, 38.02]},
 ];
 

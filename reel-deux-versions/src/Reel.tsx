@@ -328,7 +328,7 @@ const S10: React.FC = () => {
     <div style={{position: 'absolute', top: CONTENU - 20, left: X, right: X, height: 820, opacity: o}}>
       <div style={{position: 'absolute', right: 0, top: 0, width: 470, height: 800, borderRadius: 32, overflow: 'hidden', background: '#EFE6DD', boxShadow: '0 18px 50px rgba(70,48,36,0.12)', ...entre(f, 6, 18, 18)}}>
         {aClip ? (
-          <OffthreadVideo src={staticFile('clip.mp4')} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+          <OffthreadVideo src={staticFile('clip.mp4')} style={{width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.32)', transformOrigin: '42% 68%'}} />
         ) : (
           <div style={{height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: SANS, fontWeight: 700, fontSize: 28, color: C.doux, letterSpacing: '0.1em', textTransform: 'uppercase'}}>ton clip ici</div>
         )}
@@ -427,4 +427,19 @@ export const Reel: React.FC = () => {
   );
 };
 
-const AudioVoix: React.FC = () => <Audio src={staticFile('voix.m4a')} />;
+// La voix off s'efface pendant la scène 10, où l'on entend le clip face caméra.
+const AudioVoix: React.FC = () => {
+  const s10 = SCENES.find((s) => s.id === 10)!;
+  const a = Math.round(s10.start * FPS);
+  const b = Math.round(s10.end * FPS);
+  return (
+    <>
+      <Sequence durationInFrames={a} layout="none">
+        <Audio src={staticFile('voix.m4a')} />
+      </Sequence>
+      <Sequence from={b} layout="none">
+        <Audio src={staticFile('voix.m4a')} trimBefore={b} />
+      </Sequence>
+    </>
+  );
+};
