@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QG version_manue</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Playfair+Display:ital,wght@1,400;1,500&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, solaire : l'agenda d'une créatrice qui a enfin un système
    IDEA un planner papier de la semaine, posé sur une table au soleil
@@ -87,6 +87,12 @@ svg text{paint-order:stroke;stroke:var(--paper);stroke-width:4px;font:13px Nunit
 .note{border-left:4px solid var(--sun);padding:8px 12px;background:var(--bg);border-radius:0 12px 12px 0;margin-bottom:8px}
 .note.douleur{border-color:var(--terra)}.note.victoire{border-color:#5C9A4E}.note.question{border-color:#5B8FA8}.note.envie{border-color:#9B7BB0}
 .qbig{font-family:Fraunces,serif;font-size:clamp(22px,2.8vw,28px);color:var(--deep);line-height:1.2}
+.cprev{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,300px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.cprev figure{margin:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
+.cprev img{width:100%;aspect-ratio:4/5;border-radius:12px;box-shadow:0 4px 18px rgba(60,30,10,.16);display:block}
+.cprev figcaption{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:700;color:var(--soft)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:4px 12px}
+.ck{display:flex;gap:8px;align-items:center;font-weight:700;margin-top:10px}.ck input{width:20px;height:20px;accent-color:var(--terra)}
 .view{display:none}.view.on{display:block}
 .sig label{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--bg);margin-bottom:6px;font-family:Fraunces,serif;font-size:19px;color:var(--deep);cursor:pointer}
 .sig input{width:20px;height:20px;accent-color:var(--terra)}
@@ -99,7 +105,7 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 6px;
 <div class="top">
   <div class="brand"><svg width="30" height="30" viewBox="0 0 200 200" aria-hidden="true"><g stroke="#C8643B" stroke-width="12" stroke-linecap="round"><line x1="100" y1="12" x2="100" y2="38"/><line x1="100" y1="162" x2="100" y2="188"/><line x1="12" y1="100" x2="38" y2="100"/><line x1="162" y1="100" x2="188" y2="100"/><line x1="38" y1="38" x2="56" y2="56"/><line x1="144" y1="144" x2="162" y2="162"/><line x1="38" y1="162" x2="56" y2="144"/><line x1="144" y1="56" x2="162" y2="38"/></g><circle cx="100" cy="100" r="44" fill="#F2B84B"/></svg>Le QG de Manue</div>
   <nav aria-label="Sections">
-    <a href="#semaine">Ma semaine</a><a href="#atelier">Atelier</a><a href="#veille">Veille</a><a href="#communaute">Communauté</a><a href="#boussole">Boussole</a><a href="#progres">Progrès</a><a href="#prompts">Prompts</a>
+    <a href="#semaine">Ma semaine</a><a href="#atelier">Atelier</a><a href="#studio">Carrousels</a><a href="#veille">Veille</a><a href="#communaute">Communauté</a><a href="#boussole">Boussole</a><a href="#progres">Progrès</a><a href="#prompts">Prompts</a>
   </nav>
 </div>
 
@@ -215,6 +221,35 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 6px;
       <label class="l" for="pNo">Ce que tu refuses de faire ou de montrer</label><textarea id="pNo" style="min-height:70px"></textarea>
       <label class="l" for="pSlot">Ton créneau de création</label><div class="row"><select id="pDay" style="width:auto"><option value="SA">Samedi</option><option value="SU">Dimanche</option><option value="WE">Mercredi</option></select><input id="pHour" type="time" value="09:30" style="width:auto"></div>
       <div class="row" style="margin-top:12px"><button id="pSave">Enregistrer</button><button class="ghost" id="ritCal">Ajouter mes rituels à mon agenda</button></div>
+    </div>
+  </div>
+</div></div></section>
+
+<!-- ========== STUDIO CARROUSELS ========== -->
+<section class="view" id="v-studio"><div class="band"><div class="wrap">
+  <h1>Studio carrousels</h1>
+  <p class="sub">Tes carrousels « papier », toujours dans le même style, prêts à publier en 1080 × 1350.</p>
+  <div class="grid2" style="align-items:start">
+    <div class="card">
+      <label class="l" for="cSujet">Pas encore les mots ? Donne un sujet, l'IA écrit les slides</label>
+      <div class="row"><input id="cSujet" placeholder="ex. la phrase qu'on m'a répétée quand j'ai voulu changer" style="flex:1 1 220px"><button id="cAi">Écrire</button></div>
+      <label class="l" for="cText">Tes slides</label>
+      <p class="small muted" style="margin:0 0 6px">Une ligne = une slide. Tu veux plusieurs lignes dans une même slide ? Sépare alors tes slides par une ligne vide. Entoure un mot d'*étoiles* pour le mettre en terracotta.</p>
+      <div class="mic"><textarea id="cText" style="min-height:250px"></textarea><button class="small mic-btn" data-target="cText" hidden>Dicter</button></div>
+      <div class="opts">
+        <div><label class="l" for="cFond">Fond</label><select id="cFond"><option value="papier">Papier blanc cassé</option><option value="creme">Papier crème</option><option value="sable">Papier sable</option><option value="terra">Terracotta</option></select></div>
+        <div><label class="l" for="cPol">Écriture</label><select id="cPol"><option value="Cormorant Garamond">Élégante (Cormorant)</option><option value="Playfair Display">Magazine (Playfair)</option></select></div>
+      </div>
+      <label class="ck"><input type="checkbox" id="cSun" checked>Petit soleil sur la première et la dernière</label>
+      <label class="ck"><input type="checkbox" id="cNum" checked>Numéroter les slides</label>
+      <label class="ck"><input type="checkbox" id="cSwipe" checked>« glisse → » sur la première</label>
+      <div class="row" style="margin-top:14px"><button id="cGo">Voir mes slides</button><span class="small muted" id="cState"></span></div>
+      <div id="cLeg"></div>
+    </div>
+    <div>
+      <div class="cprev" id="cPrev"><p class="notice">Tes slides apparaîtront ici.</p></div>
+      <div class="row" style="margin-top:10px"><button id="cAll" hidden>Tout télécharger (zip)</button><span class="small muted" id="cHint"></span></div>
+      <p class="small muted" style="margin-top:8px">Sur téléphone : appuie longtemps sur une image pour l'enregistrer dans tes photos, ou utilise le bouton sous chaque slide.</p>
     </div>
   </div>
 </div></div></section>
@@ -455,7 +490,7 @@ async function copy(t){ try{ await navigator.clipboard.writeText(t); toast('Copi
 const mondayOf = d => { const x = new Date(d); const k = (x.getDay()+6)%7; x.setDate(x.getDate()-k); return x; };
 
 // ---------------- État ----------------
-const S = { veilles:[], posts:{}, notes:[], stats:[], profil:{}, vSel:null, db:null, sample:null, mcp:null, dict:null };
+const S = { veilles:[], posts:{}, notes:[], stats:[], profil:{}, vSel:null, db:null, sample:null, mcp:null, dict:null, dl:null };
 let busyMode = ls.get('qg-busy', false);
 
 // ---------------- Rendu : boussole (fixe) ----------------
@@ -534,13 +569,14 @@ function openItem(key){
     <div class="sec"><h3>${x.format==='carrousel'?'Les slides':x.format==='reel'?'Le script':'Le contenu'}</h3>${contentBlock(x)}</div>
     ${x.visuel?`<div class="sec"><h3>Le visuel</h3><p>${esc(x.visuel)}</p></div>`:''}
     <div class="sec"><h3>La légende</h3><textarea id="dLeg" style="min-height:180px">${esc(x.legende||'')}</textarea>${x.hashtags?`<p class="small muted">${esc((x.hashtags||[]).join(' '))}</p>`:''}</div>
-    <div class="sec row"><button id="dCopy">Copier accroche + légende</button><a class="btn ghost" href="https://www.instagram.com/" target="_blank" rel="noopener">Ouvrir Instagram</a>
+    <div class="sec row"><button id="dCopy">Copier accroche + légende</button>${x.format==='carrousel'?'<button class="ghost" id="dStudio">Créer les visuels</button>':''}<a class="btn ghost" href="https://www.instagram.com/" target="_blank" rel="noopener">Ouvrir Instagram</a>
       <label class="small" for="dSt" style="font-weight:800">Statut</label><select id="dSt" style="width:auto">${ST.map(([k,l]) => `<option value="${k}" ${ (x.statut||'afaire')===k?'selected':''}>${l}</option>`).join('')}</select></div>
     <div class="sec row"><label class="small" for="dDate" style="font-weight:800">Programmer</label><input id="dDate" type="date" value="${esc(x.date||today)}" style="width:auto"><input id="dHour" type="time" value="${esc(x.heure||'20:45')}" style="width:auto" aria-label="Heure"><button class="ghost" id="dPlan">${x.date?'Déplacer':'Ajouter à ma semaine'}</button><button class="ghost" id="dCal">Ajouter à mon agenda</button></div>
     <div class="sec card sun"><h3>Retravailler avec l'IA</h3><div class="mic"><textarea id="dAsk" style="min-height:70px" placeholder="Ex. : rends-le plus drôle, ajoute la scène du dîner chez mes parents…"></textarea><button class="small mic-btn" data-target="dAsk" hidden>Dicter</button></div><div class="row" style="margin-top:8px"><button id="dRe">Retravailler</button><span class="small muted" id="dReS"></span></div></div>`;
   $('#dlg').showModal(); wireMics();
   const cur = () => ({...x, hook_choisi: hooks[+(document.querySelector('input[name=hk]:checked')?.value ?? 0)] || chosen, legende: $('#dLeg').value, statut: $('#dSt').value});
   $('#dClose').onclick = () => $('#dlg').close();
+  if ($('#dStudio')) $('#dStudio').onclick = () => toStudio(cur());
   $('#dCopy').onclick = () => { const c = cur(); copy(c.hook_choisi + '\n\n' + c.legende + (x.hashtags?'\n\n'+x.hashtags.join(' '):'')); };
   $('#dSt').onchange = () => savePost(key, cur());
   $('#dLeg').onchange = () => savePost(key, cur());
@@ -749,12 +785,187 @@ function wireMics(){
 }
 function syncMics(){ document.querySelectorAll('.mic-btn').forEach(b => { const on = b.dataset.target === micTarget; b.classList.toggle('on', on); b.textContent = on ? 'Stop' : 'Dicter'; }); }
 
+// ---------------- Studio carrousels ----------------
+const CFONDS = {
+  papier:{bg:'#F4EFE6', ink:'#2A211C', acc:'#C8643B', soft:'#9A8576', grain:.07},
+  creme:{bg:'#FFF3E3', ink:'#3A2418', acc:'#C8643B', soft:'#A0806A', grain:.06},
+  sable:{bg:'#EADBC6', ink:'#2E2018', acc:'#9C4524', soft:'#8A6F5C', grain:.08},
+  terra:{bg:'#B95A34', ink:'#FFF6EC', acc:'#F6C45F', soft:'#F3D2BE', grain:.09}
+};
+const CW = 1080, CH = 1350;
+const texCache = {};
+function rng(seed){ return () => { seed = (seed*1664525 + 1013904223) >>> 0; return seed/4294967296; }; }
+function paper(fond){
+  if (texCache[fond]) return texCache[fond];
+  const f = CFONDS[fond], c = document.createElement('canvas'); c.width = CW; c.height = CH;
+  const g = c.getContext('2d'), r = rng(fond.length*7919+11);
+  g.fillStyle = f.bg; g.fillRect(0,0,CW,CH);
+  // nuages doux (fibres de la pâte)
+  for (let i=0;i<120;i++){ const x=r()*CW, y=r()*CH, rad=60+r()*200, light=r()>.45;
+    const gr = g.createRadialGradient(x,y,0,x,y,rad); gr.addColorStop(0, light?'rgba(255,255,255,.035)':'rgba(90,60,30,.018)'); gr.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.fillRect(x-rad,y-rad,rad*2,rad*2); }
+  // grain
+  const n = document.createElement('canvas'); n.width = n.height = 270; const ng = n.getContext('2d'), id = ng.createImageData(270,270);
+  for (let i=0;i<id.data.length;i+=4){ const v = r()*255; id.data[i]=id.data[i+1]=id.data[i+2]=v; id.data[i+3]=255*f.grain*(.4+r()*.6); }
+  ng.putImageData(id,0,0); g.fillStyle = g.createPattern(n,'repeat'); g.globalCompositeOperation = 'overlay'; g.fillRect(0,0,CW,CH); g.globalCompositeOperation = 'source-over';
+  // fibres
+  g.lineWidth = 1;
+  for (let i=0;i<420;i++){ const x=r()*CW, y=r()*CH, a=r()*Math.PI*2, l=6+r()*22;
+    g.strokeStyle = r()>.5 ? 'rgba(255,255,255,.12)' : 'rgba(80,50,25,.07)';
+    g.beginPath(); g.moveTo(x,y); g.quadraticCurveTo(x+Math.cos(a+.6)*l/2, y+Math.sin(a+.6)*l/2, x+Math.cos(a)*l, y+Math.sin(a)*l); g.stroke(); }
+  // vignette
+  const v = g.createRadialGradient(CW/2,CH/2,CH*.35,CW/2,CH/2,CH*.78); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(60,35,15,.13)');
+  g.fillStyle = v; g.fillRect(0,0,CW,CH);
+  return texCache[fond] = c;
+}
+function parseSlides(t){
+  t = (t||'').replace(/\r/g,'').trim(); if (!t) return [];
+  const parts = /\n\s*\n/.test(t) ? t.split(/\n\s*\n/) : t.split('\n');
+  return parts.map(p => p.trim()).filter(Boolean).slice(0, 20);
+}
+// découpe "un *mot* fort" en mots marqués accent / pas accent, en gardant les retours à la ligne
+function words(txt){
+  // typographie française : apostrophe courbe, espaces insécables avant ? ! : ; » et après «
+  txt = txt.replace(/'/g,'’').replace(/«\s*/g,'«\u00A0').replace(/\s*([»?!:;])/g,'\u00A0$1');
+  const out = []; let acc = false;
+  txt.split('\n').forEach((line, li) => {
+    if (li) out.push({br:true});
+    line.split(/[ \t]+/).filter(Boolean).forEach(w => {
+      const segs = []; w.split(/(\*)/).forEach(t => { if (t === '*') acc = !acc; else if (t) segs.push({t, acc}); });
+      if (segs.length) out.push({segs});
+    });
+  });
+  return out;
+}
+function layout(g, ws, size, font, maxW){
+  g.font = `italic 500 ${size}px "${font}"`; const sp = g.measureText(' ').width;
+  const lines = [[]]; let lw = 0;
+  for (const t of ws){
+    if (t.br){ lines.push([]); lw = 0; continue; }
+    t.segs.forEach(z => z.w = g.measureText(z.t).width); const w = t.segs.reduce((a,z) => a + z.w, 0), cur = lines[lines.length-1];
+    if (cur.length && lw + sp + w > maxW){ lines.push([{...t, width:w}]); lw = w; }
+    else { cur.push({...t, width:w}); lw += (cur.length>1 ? sp : 0) + w; }
+  }
+  return {lines, sp, widest: Math.max(...lines.map(l => l.reduce((a,t,i) => a + t.width + (i?sp:0), 0)))};
+}
+function drawSun(g, x, y, s, col){
+  g.save(); g.translate(x,y); g.strokeStyle = col; g.lineWidth = s*.12; g.lineCap = 'round';
+  for (let i=0;i<8;i++){ const a = i*Math.PI/4; g.beginPath(); g.moveTo(Math.cos(a)*s*.62, Math.sin(a)*s*.62); g.lineTo(Math.cos(a)*s*.92, Math.sin(a)*s*.92); g.stroke(); }
+  g.fillStyle = col; g.beginPath(); g.arc(0,0,s*.4,0,Math.PI*2); g.fill(); g.restore();
+}
+function drawSlide(txt, i, n, o){
+  const f = CFONDS[o.fond], c = document.createElement('canvas'); c.width = CW; c.height = CH;
+  const g = c.getContext('2d'); g.drawImage(paper(o.fond),0,0);
+  const ws = words(txt), maxW = 820, maxH = 760;
+  let size = 112, L;
+  for (; size >= 44; size -= 4){ L = layout(g, ws, size, o.font, maxW); if (L.lines.length * size*1.3 <= maxH && L.widest <= maxW) break; }
+  const lh = size*1.3, total = L.lines.length*lh, top = CH/2 - total/2 - 20;
+  g.textBaseline = 'alphabetic';
+  L.lines.forEach((line, k) => {
+    const w = line.reduce((a,t,j) => a + t.width + (j?L.sp:0), 0); let x = CW/2 - w/2; const y = top + k*lh + size*.95;
+    line.forEach(t => { t.segs.forEach(z => { g.fillStyle = z.acc ? f.acc : f.ink; g.fillText(z.t, x, y); x += z.w; }); x += L.sp; });
+  });
+  g.font = '800 30px Nunito, sans-serif'; g.fillStyle = f.acc; g.textAlign = 'center';
+  if ('letterSpacing' in g) g.letterSpacing = '2px';
+  g.fillText('@version_manue', CW/2, CH-82);
+  if ('letterSpacing' in g) g.letterSpacing = '0px';
+  if (o.num && n > 1){ g.font = '700 26px Nunito, sans-serif'; g.fillStyle = f.soft; g.textAlign = 'right'; g.fillText(`${i+1} / ${n}`, CW-70, 92); }
+  if (o.sun && (i === 0 || i === n-1)) drawSun(g, CW/2, 150, 46, o.fond==='terra' ? f.acc : '#E9A93A');
+  if (o.swipe && i === 0 && n > 1){ g.font = 'italic 500 34px "'+o.font+'", serif'; g.fillStyle = f.soft; g.textAlign = 'right'; g.fillText('glisse →', CW-70, CH-82); }
+  g.textAlign = 'left';
+  return c;
+}
+let cSlides = [];
+async function renderStudio(){
+  const list = parseSlides($('#cText').value); ls.set('qg-studio', $('#cText').value);
+  if (!list.length){ $('#cPrev').innerHTML = '<p class="notice">Écris au moins une slide.</p>'; $('#cAll').hidden = true; return; }
+  const o = {fond:$('#cFond').value, font:$('#cPol').value, sun:$('#cSun').checked, num:$('#cNum').checked, swipe:$('#cSwipe').checked};
+  ls.set('qg-studio-o', o);
+  $('#cState').textContent = 'Je dessine…';
+  try{ await Promise.all([document.fonts.load(`italic 500 80px "${o.font}"`), document.fonts.load('800 30px Nunito')]); }catch{}
+  cSlides = list.map((t,i) => drawSlide(t, i, list.length, o));
+  $('#cPrev').innerHTML = '';
+  cSlides.forEach((c,i) => {
+    const fig = document.createElement('figure'), img = document.createElement('img');
+    img.src = c.toDataURL('image/png'); img.alt = `Slide ${i+1} : ${list[i].replace(/\*/g,'')}`;
+    const cap = document.createElement('figcaption'); cap.innerHTML = `<span>Slide ${i+1}</span>`;
+    const b = document.createElement('button'); b.className = 'ghost small'; b.textContent = 'Enregistrer'; b.onclick = () => saveSlide(i);
+    b.hidden = !S.dl; cap.append(b); fig.append(img, cap); $('#cPrev').append(fig);
+  });
+  $('#cAll').hidden = !S.dl || cSlides.length < 2;
+  $('#cState').textContent = '';
+  $('#cHint').textContent = S.dl ? '' : "Le téléchargement n'est pas disponible dans cette vue : appuie longtemps sur les images.";
+}
+const slideName = i => `carrousel-${today}-${String(i+1).padStart(2,'0')}.png`;
+const toBlob = c => new Promise(r => c.toBlob(r, 'image/png'));
+function dlErr(e){
+  const c = e?.code;
+  if (c === 'declined') return;
+  if (c === 'rate_limited') return toast('Une fenêtre est déjà ouverte : valide-la d\'abord');
+  if (c === 'host_unavailable') return toast("Cette appli ne peut pas enregistrer : appuie longtemps sur l'image");
+  toast("Téléchargement impossible ici : appuie longtemps sur l'image");
+}
+async function saveSlide(i){
+  try{ await S.dl.save({filename: slideName(i), data: await toBlob(cSlides[i])}); toast('Slide enregistrée ✓'); }catch(e){ dlErr(e); }
+}
+// zip sans compression (les PNG sont déjà compressés)
+const CRC = (() => { const t = new Uint32Array(256); for (let n=0;n<256;n++){ let c=n; for (let k=0;k<8;k++) c = c&1 ? 0xEDB88320^(c>>>1) : c>>>1; t[n]=c>>>0; } return t; })();
+const crc32 = b => { let c = 0xFFFFFFFF; for (let i=0;i<b.length;i++) c = CRC[(c^b[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; };
+function zip(files){
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  for (const f of files){
+    const name = enc.encode(f.name), crc = crc32(f.data), h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint32(14,crc,true); h.setUint32(18,f.data.length,true); h.setUint32(22,f.data.length,true); h.setUint16(26,name.length,true);
+    parts.push(h, name, f.data);
+    const cd = new DataView(new ArrayBuffer(46));
+    cd.setUint32(0,0x02014b50,true); cd.setUint16(4,20,true); cd.setUint16(6,20,true); cd.setUint32(16,crc,true); cd.setUint32(20,f.data.length,true); cd.setUint32(24,f.data.length,true); cd.setUint16(28,name.length,true); cd.setUint32(42,off,true);
+    central.push(cd, name); off += 30 + name.length + f.data.length;
+  }
+  const size = central.reduce((a,x) => a + x.byteLength, 0), end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true); end.setUint16(8,files.length,true); end.setUint16(10,files.length,true); end.setUint32(12,size,true); end.setUint32(16,off,true);
+  return new Blob([...parts, ...central, end], {type:'application/zip'});
+}
+$('#cAll').onclick = async () => {
+  $('#cAll').disabled = true;
+  try{
+    const files = await Promise.all(cSlides.map(async (c,i) => ({name: slideName(i), data: new Uint8Array(await (await toBlob(c)).arrayBuffer())})));
+    await S.dl.save({filename: `carrousel-${today}.zip`, data: zip(files)}); toast('Carrousel enregistré ✓');
+  }catch(e){ dlErr(e); }
+  $('#cAll').disabled = false;
+};
+$('#cGo').onclick = renderStudio;
+['#cFond','#cPol','#cSun','#cNum','#cSwipe'].forEach(q => $(q).onchange = () => { if (cSlides.length) renderStudio(); });
+$('#cAi').onclick = async () => {
+  const sujet = $('#cSujet').value.trim(); if (!sujet) return toast('Donne-moi un sujet');
+  $('#cAi').disabled = true; $('#cState').textContent = "J'écris tes slides…";
+  const r = await ai(`Écris un carrousel « papier » sur : « ${sujet} ». Style : une seule phrase courte par slide (20 mots maximum, idéalement moins de 12), élégante, qui se lit en 3 secondes. 6 à 8 slides. Slide 1 : une phrase qui arrête le pouce (objection entendue puis réalité, contre-pied ou confession). Slides du milieu : une idée par slide, qui raconte une vraie progression. Dernière slide : une question à la communauté ou « Envoie-le à celle qui a besoin de l'entendre. ». Dans chaque slide, entoure UN mot-clé avec des *étoiles* (il sera mis en couleur). Rien d'inventé sur sa vie : si un détail manque, écris-le entre [crochets]. JSON : {"slides":["…"],"legende":"légende complète prête à publier","hashtags":["#…"]}`);
+  $('#cAi').disabled = false; $('#cState').textContent = '';
+  if (!r?.slides?.length) return;
+  $('#cText').value = r.slides.join('\n');
+  showLeg(r.legende, r.hashtags);
+  renderStudio();
+};
+function showLeg(leg, tags){
+  if (!leg){ $('#cLeg').innerHTML = ''; return; }
+  $('#cLeg').innerHTML = `<div class="sec"><h3>Ta légende</h3><p id="cLegT" style="white-space:pre-line" class="small">${esc(leg)}${tags?.length ? '\n\n'+esc(tags.join(' ')) : ''}</p><button class="ghost small" data-copy="#cLegT">Copier la légende</button></div>`;
+}
+function toStudio(x){
+  const c = Array.isArray(x.contenu) ? x.contenu : String(x.contenu||'').split('\n');
+  const slides = c.map(s => String(s).replace(/^\s*(slide\s*)?\d+\s*[:.)\-–]\s*/i,'').trim()).filter(Boolean);
+  $('#cText').value = slides.join('\n'); showLeg(x.legende, x.hashtags);
+  $('#dlg').close(); location.hash = '#studio'; renderStudio();
+}
+{ const t = ls.get('qg-studio', ''); const o = ls.get('qg-studio-o', null);
+  $('#cText').value = t || "« Attends, ça va rentrer dans l'ordre. »\nJe n'ai pas *attendu*.\nJ'étais sûre d'être carriériste.\nPuis je suis devenue *maman*.\nUn rôle de plus. Pas une version de moins.\nEt toi, quelle *version* de toi attend son tour ?\nEnvoie-le à celle qui a besoin de l'entendre.";
+  if (o){ $('#cFond').value = o.fond; $('#cPol').value = o.font; $('#cSun').checked = o.sun; $('#cNum').checked = o.num; $('#cSwipe').checked = o.swipe; } }
+
 // ---------------- Navigation & événements globaux ----------------
-const VIEWS = ['semaine','atelier','veille','communaute','boussole','progres','prompts'];
+const VIEWS = ['semaine','atelier','studio','veille','communaute','boussole','progres','prompts'];
 function route(){ const h = location.hash.slice(1); const v = VIEWS.includes(h) ? h : 'semaine';
   VIEWS.forEach(n => $('#v-'+n).classList.toggle('on', n===v));
   document.querySelectorAll('nav a').forEach(a => { if (a.getAttribute('href')==='#'+v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   if (v==='progres') requestAnimationFrame(drawChart);
+  if (v==='studio' && !cSlides.length) renderStudio();
 }
 addEventListener('hashchange', route);
 document.addEventListener('click', e => {
@@ -773,7 +984,8 @@ $('#modeBtn').onclick = () => { busyMode = !busyMode; ls.set('qg-busy', busyMode
 route(); renderProfil(); renderWeek(); renderNotes(); renderStats(); wireMics();
 (async () => {
   if (!window.claude?.use) return;
-  claude.use('sample').then(s => { S.sample = s; if (!s) ['#genBtn','#replyBtn','#hookBtn','#synthBtn'].forEach(q => { $(q).disabled = true; $(q).title = "L'IA n'est pas disponible ici"; }); });
+  claude.use('sample').then(s => { S.sample = s; if (!s) ['#genBtn','#replyBtn','#hookBtn','#synthBtn','#cAi'].forEach(q => { $(q).disabled = true; $(q).title = "L'IA n'est pas disponible ici"; }); });
+  claude.use('downloads').then(d => { S.dl = d; if (cSlides.length) renderStudio(); });
   claude.use('dictation').then(d => { S.dict = d; if (d){ d.onFinal(({text}) => { const t = micTarget && document.getElementById(micTarget); if (t) t.value = (t.value ? t.value.trimEnd()+' ' : '') + text; }); d.onState(({state}) => { if (state !== 'listening'){ micTarget = null; syncMics(); } }); } wireMics(); });
   claude.use('mcp').then(async m => { S.mcp = m; if (!m) return; try{ const tools = await m.listTools?.(); const has = JSON.stringify(tools||'').includes('fire_trigger'); if (has && S.profil.trigger) $('#fireBtn').hidden = false; }catch{} });
   const db = await claude.use('db'); if (!db){ $('#vBody').innerHTML = '<p class="notice">Ouvre ton QG connectée à Claude pour voir ta veille.</p>'; return; }
