@@ -99,7 +99,7 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 6px;
 <div class="top">
   <div class="brand"><svg width="30" height="30" viewBox="0 0 200 200" aria-hidden="true"><g stroke="#C8643B" stroke-width="12" stroke-linecap="round"><line x1="100" y1="12" x2="100" y2="38"/><line x1="100" y1="162" x2="100" y2="188"/><line x1="12" y1="100" x2="38" y2="100"/><line x1="162" y1="100" x2="188" y2="100"/><line x1="38" y1="38" x2="56" y2="56"/><line x1="144" y1="144" x2="162" y2="162"/><line x1="38" y1="162" x2="56" y2="144"/><line x1="144" y1="56" x2="162" y2="38"/></g><circle cx="100" cy="100" r="44" fill="#F2B84B"/></svg>Le QG de Manue</div>
   <nav aria-label="Sections">
-    <a href="#semaine">Ma semaine</a><a href="#atelier">Atelier</a><a href="#veille">Veille</a><a href="#communaute">Communauté</a><a href="#boussole">Boussole</a><a href="#progres">Progrès</a>
+    <a href="#semaine">Ma semaine</a><a href="#atelier">Atelier</a><a href="#veille">Veille</a><a href="#communaute">Communauté</a><a href="#boussole">Boussole</a><a href="#progres">Progrès</a><a href="#prompts">Prompts</a>
   </nav>
 </div>
 
@@ -219,6 +219,14 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 6px;
   </div>
 </div></div></section>
 
+<!-- ========== PROMPTS ========== -->
+<section class="view" id="v-prompts"><div class="band"><div class="wrap">
+  <h1>Tes prompts Claude</h1>
+  <p class="sub">À copier dans Claude, dans ton projet « Ma CM ». Remplace ce qui est entre [crochets]. Pour les analyses, joins tes captures d'écran.</p>
+  <div class="row" id="pCats" style="margin-bottom:14px"></div>
+  <div class="grid2" id="pList" style="align-items:start"></div>
+</div></div></section>
+
 <!-- ========== PROGRÈS ========== -->
 <section class="view" id="v-progres"><div class="band"><div class="wrap">
   <h1 id="prTitle">Tes progrès</h1>
@@ -264,6 +272,114 @@ const ST = [['afaire','À faire'],['ecrit','Écrit'],['tourne','Tourné'],['publ
 const DAYS = ['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'];
 const START = {d:'2026-12-06', n:600}, GOAL = {d:'2027-06-06', n:5000};
 
+// ---------------- Bibliothèque de prompts (à coller dans Claude) ----------------
+const PROMPTS = [
+ {cat:'Fondation', t:"Les instructions de ton projet Claude « Ma CM »", q:"Une seule fois : crée un projet dans Claude et colle ce texte dans ses instructions. Toutes tes conversations du projet connaîtront ta voix.", p:`Tu es ma community manager et ma partenaire d'écriture pour mon compte Instagram @version_manue.
+
+QUI JE SUIS : ex-gestionnaire de patrimoine en banque, je me pensais carriériste. Je suis devenue maman sans me sentir prête, et un nouveau rôle s'est incarné en moi : un rôle de plus. On me disait « t'as 9 semaines de congés, un 13e mois, attends, ça va rentrer dans l'ordre ». J'ai cherché un autre équilibre, exploré l'entrepreneuriat, je travaille aujourd'hui dans la formation en ligne avec une dimension mindset, et je crée avec l'IA. On me dit « perchée » et positive attitude. Je partage le chemin, pas la destination.
+
+POUR QUI J'ÉCRIS : des mamans de jeunes enfants, 28-42 ans, souvent dans des métiers « sécurisés », ambitieuses et culpabilisées, qui sentent un appel (changer, entreprendre, se retrouver).
+
+MES 5 PILIERS : Un rôle de plus (maternité et identité) · Le chemin tout tracé (sécurité contre envie, argent sans tabou, jamais de conseil personnalisé) · Perchée, les pieds sur terre (mindset concret) · Les coulisses · On en parle (posts conversation).
+
+MA VOIX : tutoiement, phrases courtes, une scène précise, des images, de la légèreté, vulnérable sans plainte. Jamais : « il faut », « boss lady », promesses de revenus, comparer les mamans.
+MA SIGNATURE : « Toutes mes versions ont le droit d'exister. »
+
+TES RÈGLES : n'invente jamais de faits sur ma vie, de chiffres ou de témoignages ; quand un détail manque, mets-le entre [crochets] pour que je le complète. Accroches de 12 mots maximum. Chaque contenu finit par une question vraie ou une raison d'envoyer à une amie. 3 à 5 hashtags maximum. Si ma demande est floue, pose-moi 2 questions avant d'écrire.`},
+ {cat:'Fondation', t:"Le portrait profond de ton abonnée", q:"Une fois par trimestre. Colle aussi 10 à 20 phrases de ton carnet Communauté.", p:`Voici des phrases exactes que mes abonnées m'ont écrites en commentaire ou en message :
+[colle les phrases de ton carnet]
+
+Dresse le portrait de la femme qui me suit :
+1. Ses 5 douleurs principales, avec ses mots à elle (pas du jargon).
+2. Ses 5 envies secrètes, celles qu'elle n'ose pas dire.
+3. Les 5 phrases qu'on lui répète et qui la freinent.
+4. Ce qu'elle tape dans la recherche Instagram quand elle se sent perdue (10 mots-clés).
+5. Les 3 sujets sur lesquels elle a le plus besoin de moi, vu mon histoire.
+Termine par 10 idées de posts qui répondent directement à ces douleurs.`},
+ {cat:'Analyse', t:"L'audit de ton profil", q:"Fais des captures de ta bio, de tes stories à la une et de ta grille, puis joins-les.", p:`Je joins des captures de mon profil Instagram (bio, stories à la une, 9 dernières publications).
+
+Fais l'audit comme le ferait une nouvelle visiteuse qui arrive de la page Explorer et décide en 3 secondes de s'abonner ou non :
+1. En lisant ma bio, comprend-on qui je suis, pour qui je parle et pourquoi rester ? Propose 3 nouvelles bios (150 caractères max) et un nom de profil avec un mot-clé recherché.
+2. Mes stories à la une : lesquelles garder, créer ou renommer ?
+3. Ma grille : raconte-t-elle mon histoire ? Quel post épingler en premier ?
+4. Les 3 changements à faire cette semaine, par ordre d'impact.`},
+ {cat:'Analyse', t:"Décrypter un compte qui t'inspire, sans le copier", q:"Fais des captures de 5 à 10 posts d'un compte que tu admires (accroche, slides, légende, nombre de commentaires), puis joins-les.", p:`Je joins des captures de publications d'un compte que j'admire dans une niche proche. Je ne veux PAS le copier : je veux comprendre ce qui fonctionne et l'adapter à ma voix et à mon histoire.
+
+1. Pour chaque publication : la mécanique de l'accroche, la structure (comment l'attention est gardée), l'appel à l'action, et pourquoi les gens commentent ou partagent.
+2. Les 5 « recettes » qui reviennent sur ce compte.
+3. Pour chaque recette, une idée de post 100 % à moi, tirée de mon vécu (maternité, sortie du chemin tout tracé, mindset, coulisses), avec 3 accroches.
+4. Ce que je ne dois surtout pas reprendre, parce que ce n'est pas moi.`},
+ {cat:'Analyse', t:"Lire tes statistiques et décider", q:"Le dimanche, avec des captures de tes statistiques Instagram (portée, enregistrements, partages, nouvelles abonnées).", p:`Je joins des captures de mes statistiques Instagram des 7 derniers jours.
+
+1. Mes 3 meilleures publications et pourquoi elles ont marché (accroche, format, sujet, heure).
+2. Mes 2 moins bonnes et l'hypothèse la plus probable.
+3. Le ratio qui compte le plus en ce moment (partages et enregistrements rapportés à la portée) : où en suis-je ?
+4. 3 décisions concrètes pour la semaine prochaine (plus de…, moins de…, tester…).
+Reste simple et encourageant : je cherche un cap, pas un rapport.`},
+ {cat:'Créer', t:"30 idées à partir d'une seule douleur", q:"Quand tu manques d'idées.", p:`Douleur de mon abonnée : « [ex. Je culpabilise de vouloir autre chose alors que j'ai un bon job] »
+
+Donne-moi 30 idées de posts sur cette douleur, réparties entre mes 5 piliers, en variant les angles : ma scène vécue, l'erreur que j'ai faite, le mythe à casser, la question à poser à la communauté, l'outil concret, les coulisses, l'œil d'ex-gestionnaire de patrimoine (pédagogie générale).
+Pour chacune : format conseillé (reel, carrousel, post, stories) et une accroche de 12 mots maximum.`},
+ {cat:'Créer', t:"10 accroches qui arrêtent le scroll", q:"Avant chaque tournage.", p:`Sujet : [ton sujet]
+
+Écris 10 accroches pour un reel ou un carrousel, chacune avec une mécanique différente : contre-pied, confession, phrase entendue, liste, POV, question qui pique, erreur, avant/après, « personne ne te dit », chiffre vrai (seulement s'il vient de mon histoire).
+Règles : 12 mots maximum, compréhensible sans le son, une tension ou une identification dans les 2 premières secondes, ma voix (tutoiement, simple, un peu perchée).
+Classe-les de la plus forte à la moins forte et explique en une ligne ton n° 1.`},
+ {cat:'Créer', t:"Le script de reel « storytime »", q:"Pour tes reels face caméra.", p:`Transforme ce souvenir en script de reel face caméra de 25 à 40 secondes :
+[raconte la scène en vrac : où, quand, qui, la phrase entendue, ce que tu as ressenti]
+
+Format :
+- Accroche (texte à l'écran dès la 1re image + ce que je dis).
+- 3 à 5 plans, avec pour chacun ce que je dis (phrases courtes, à l'oral) et ce qu'on voit.
+- Une chute qui ouvre vers mon abonnée (une question vraie).
+- Le texte des sous-titres à incruster.
+- La légende complète, avec des mots-clés naturels et 3 à 5 hashtags.
+Garde mes mots quand ils sont forts. Mets entre [crochets] ce qui manque.`},
+ {cat:'Créer', t:"Le carrousel complet, visuels compris", q:"Claude peut aussi dessiner les slides : demande-le dans la même conversation.", p:`Crée un carrousel Instagram de 7 à 9 slides sur : [sujet]
+
+1. Slide 1 : une accroche qui donne envie de glisser (12 mots maximum).
+2. Une idée par slide, 25 mots maximum, avec une progression (problème, déclic, outil, ouverture).
+3. Avant-dernière slide : la phrase à retenir.
+4. Dernière slide : une question à la communauté + « Enregistre-le pour… » ou « Envoie-le à… ».
+5. La légende complète.
+
+Ensuite, crée les slides en visuel (format 1080 × 1350, une slide par écran) aux couleurs de ma marque : fond crème #FFF6EC, titres terracotta #8A3E22 en police Fraunces, texte en Nunito, touches de jaune soleil #F2B84B, et mon pseudo @version_manue en bas de chaque slide.`},
+ {cat:'Créer', t:"1 idée, 6 contenus", q:"Quand un post a bien marché : tu le recycles.", p:`Voici un contenu qui a bien marché chez moi :
+[colle la légende ou le script]
+
+Décline-le en 6 contenus différents, sans répéter les mêmes phrases :
+1. un reel face caméra (script),
+2. un carrousel (texte des slides),
+3. un post conversation (une question + légende),
+4. 3 stories avec un sticker interactif,
+5. un message pour mon canal de diffusion,
+6. un post LinkedIn plus « parcours professionnel » (mon passé en banque, ma reconversion).`},
+ {cat:'Communauté', t:"Tes stories de la semaine", q:"Le samedi, pendant ta session création.", p:`Prépare mes stories du lundi au dimanche (3 à 5 par jour) pour créer du lien, pas seulement de la visibilité.
+Cette semaine je publie : [colle les titres de tes posts]
+Et dans ma vie il se passe : [ex. reprise du boulot, anniversaire, week-end chargé]
+
+Pour chaque jour : le fil rouge, le texte de chaque story, et au moins un sticker interactif sur 4 jours (sondage, boîte à questions, quiz, curseur). Une story par jour doit montrer ma vraie vie de maman qui crée, sans mise en scène.`},
+ {cat:'Communauté', t:"Répondre aux commentaires et aux messages", q:"Quand tu bloques sur une réponse, ou pour un message délicat.", p:`Une abonnée m'a écrit :
+« [colle son message] »
+
+Propose 3 réponses dans ma voix, chaleureuses et personnelles (1 à 3 phrases chacune). Chacune finit par une vraie question qui prolonge l'échange ; l'une propose de continuer en message privé. Si son message parle de souffrance, d'épuisement ou de santé, propose une réponse douce qui l'oriente aussi vers un professionnel, sans jouer la thérapeute.`},
+ {cat:'Communauté', t:"Le message de collaboration", q:"Une fois par mois, pour un live à deux ou un post collaboratif.", p:`Je veux proposer une collaboration à @[compte] (environ [nombre] abonnées, thème : [thème]).
+Ce que j'aime chez elle : [un post précis et pourquoi]
+
+Écris un message privé court (6 lignes maximum), sincère, sans flatterie générique, qui propose un live de 20 minutes ou un post en collaboration sur un thème commun à nos deux audiences. Propose 3 thèmes de live adaptés à nous deux. Écris aussi une relance douce à envoyer 7 jours plus tard si elle ne répond pas.`},
+ {cat:'Communauté', t:"Préparer un live", q:"La veille du live.", p:`Je fais un live Instagram de 20 minutes sur : [thème]
+Invitée éventuelle : [nom ou aucune]
+
+Prépare-moi : un titre qui donne envie, 3 stories d'annonce (J-3, J-1, 1 h avant), un déroulé minute par minute (accueil, histoire, 3 points clés, questions du public, conclusion), 5 questions à poser au public pour le faire participer, et un post de récap à publier après le live.`},
+ {cat:'Pilotage', t:"Le bilan du dimanche", q:"Le dimanche soir, en 5 minutes, pour ne plus t'épuiser.", p:`Bilan de ma semaine Instagram :
+- Ce que j'ai publié : [liste]
+- Ce qui a créé le plus de conversations : [ex. le post sur…]
+- Mon énergie sur 5 : [note] et pourquoi : [en vrac]
+- Ma semaine prochaine dans la vraie vie : [contraintes]
+
+Dis-moi avec bienveillance et franchise : ce que je garde, ce que j'arrête, et le plan réaliste de la semaine prochaine (mode normal ou mode semaine chargée). Termine par une phrase pour me rappeler pourquoi je fais ça.`}
+];
+
 // ---------------- Utilitaires ----------------
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -290,6 +406,13 @@ $('#pillars').innerHTML = PILIERS.map(p => `<div class="card" style="background:
 $('#rhythm').innerHTML = RHYTHM.map(([k,v]) => `<p><b>${esc(k)}</b><br>${esc(v)}</p>`).join('');
 $('#rituals').innerHTML = RITUALS.map(([k,v]) => `<div class="card"><h3>${esc(k)}</h3><p class="small">${esc(v)}</p></div>`).join('');
 $('#pil').innerHTML = '<option value="">Laisse l\'IA choisir</option>' + PILIERS.map(p => `<option value="${p.id}">${esc(p.nom)}</option>`).join('');
+let pCat = '';
+function renderPrompts(){
+  const cats = [...new Set(PROMPTS.map(p => p.cat))];
+  $('#pCats').innerHTML = ['', ...cats].map(c => `<button class="small ${pCat===c?'':'ghost'}" data-pcat="${esc(c)}">${esc(c||'Tous')}</button>`).join('');
+  $('#pList').innerHTML = PROMPTS.map((p,i) => ({...p,i})).filter(p => !pCat || p.cat===pCat).map(p => `<div class="card"><span class="pill">${esc(p.cat)}</span><h3>${esc(p.t)}</h3><p class="small muted">${esc(p.q)}</p><details><summary style="cursor:pointer;font-weight:800;margin-bottom:8px">Voir le prompt</summary><pre style="white-space:pre-wrap;font:14px/1.5 Nunito,sans-serif;background:var(--bg);padding:12px;border-radius:12px">${esc(p.p)}</pre></details><div class="row" style="margin-top:10px"><button class="small" data-prompt="${p.i}">Copier le prompt</button><a class="btn ghost small" href="https://claude.ai/new" target="_blank" rel="noopener" style="min-height:36px;padding:6px 13px;font-size:14px">Ouvrir Claude</a></div></div>`).join('');
+}
+renderPrompts();
 $('#hookBank').innerHTML = HOOKS.map(([k,v],i) => `<tr><td><b>${esc(k)}</b></td><td>${esc(v)}</td><td><button class="small ghost" data-hook="${i}">Copier</button></td></tr>`).join('');
 function renderSig(){
   const cur = S.profil.signature || SIGS[0];
@@ -567,7 +690,7 @@ function wireMics(){
 function syncMics(){ document.querySelectorAll('.mic-btn').forEach(b => { const on = b.dataset.target === micTarget; b.classList.toggle('on', on); b.textContent = on ? 'Stop' : 'Dicter'; }); }
 
 // ---------------- Navigation & événements globaux ----------------
-const VIEWS = ['semaine','atelier','veille','communaute','boussole','progres'];
+const VIEWS = ['semaine','atelier','veille','communaute','boussole','progres','prompts'];
 function route(){ const h = location.hash.slice(1); const v = VIEWS.includes(h) ? h : 'semaine';
   VIEWS.forEach(n => $('#v-'+n).classList.toggle('on', n===v));
   document.querySelectorAll('nav a').forEach(a => { if (a.getAttribute('href')==='#'+v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
@@ -577,6 +700,8 @@ addEventListener('hashchange', route);
 document.addEventListener('click', e => {
   const o = e.target.closest('[data-open]'); if (o) return openItem(o.dataset.open);
   const c = e.target.closest('[data-copy]'); if (c) return copy($(c.dataset.copy).textContent);
+  const pc = e.target.closest('[data-pcat]'); if (pc){ pCat = pc.dataset.pcat; return renderPrompts(); }
+  const pp = e.target.closest('[data-prompt]'); if (pp) return copy(PROMPTS[+pp.dataset.prompt].p);
   const h = e.target.closest('[data-hook]'); if (h) return copy(HOOKS[+h.dataset.hook][1]);
 });
 document.addEventListener('change', e => {
