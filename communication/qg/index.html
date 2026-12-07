@@ -274,6 +274,66 @@ const START = {d:'2026-12-06', n:600}, GOAL = {d:'2027-06-06', n:5000};
 
 // ---------------- Bibliothèque de prompts (à coller dans Claude) ----------------
 const PROMPTS = [
+ {cat:'Formats signature', t:"Tes séries signature : devenir LA référence", q:"À faire en premier. Une référence se reconnaît à ses rendez-vous : des séries qui reviennent, avec un nom, un look et un personnage.", p:`Aide-moi à créer les séries récurrentes qui feront de mon compte la référence pour les mamans qui se cherchent après la maternité.
+
+Mon concept : « les versions » (mon compte s'appelle version_manue, ma signature est « Toutes mes versions ont le droit d'exister »).
+
+Propose-moi 6 séries récurrentes, chacune avec :
+- un nom court et mémorable (ex. « Moi avant / Moi maintenant », « La météo d'une maman qui veut changer »…),
+- son format (reel, carrousel texte, cartoon, face caméra),
+- son jour de publication,
+- 5 premiers épisodes (titre + accroche),
+- pourquoi ma cible va l'attendre chaque semaine.
+Ensuite, dis-moi lesquelles garder si je n'ai que 2 h 30 par semaine, et quels 3 posts épingler en haut de mon profil (mon histoire, ma promesse, ma preuve).`},
+ {cat:'Formats signature', t:"Ton personnage cartoon : la « Manue » animée", q:"Ta mascotte : elle vit les scènes de ta cible. Claude écrit la fiche et les scènes ; les images se génèrent dans ton outil d'images (ex. ChatGPT, Gemini), à partir d'une photo de toi.", p:`Je veux créer un personnage cartoon récurrent qui me représente, pour une série Instagram. Il doit rester identique d'une image à l'autre.
+
+1. Écris la FICHE PERSONNAGE à réutiliser dans chaque demande d'image : style (animation 3D type film familial, expressive, lumière douce), visage, cheveux, tenue signature, accessoire récurrent [ex. une tasse avec un soleil], palette de ma marque (crème, terracotta, jaune soleil).
+2. Écris 10 SCÈNES de vie de ma cible, chacune avec : le décor, l'émotion, l'action, et le texte à l'écran (5 mots maximum, façon « C'est trop moi… »). Exemples d'univers : 6 h 45 le doudou d'une main et les mails de l'autre ; le dîner de famille où on me dit « attends, ça va rentrer dans l'ordre » ; le samedi matin où je crée pendant que la maison dort ; la réunion où je pense à la crèche.
+3. Pour chaque scène, le prompt d'image prêt à coller (fiche personnage + scène), au format vertical 9:16.
+4. Pour 3 scènes, un mini-script de reel de 15 secondes (3 plans, une phrase à l'écran par plan, un son d'ambiance suggéré).`},
+ {cat:'Formats signature', t:"Le carrousel « papier » : une phrase qui arrête tout", q:"Le format sobre et premium : fond papier, une phrase forte, élégante, centrée. Il se fait enregistrer.", p:`Écris-moi 12 phrases de couverture pour des carrousels « papier » (fond texturé, une seule phrase centrée en serif italique, mon pseudo en bas).
+Utilise ces mécaniques, 2 phrases chacune :
+- l'objection entendue, puis la réalité (« « Tu ne pourras jamais tout concilier. » Spoiler : je ne concilie pas, je choisis. »),
+- la phrase qui décortique (« J'ai décortiqué ma pire semaine de maman qui bosse. Il y a 5 choses que je ne referais plus. »),
+- le « ce que je fais en 10 minutes et qui me prenait des heures »,
+- le « avant / maintenant »,
+- le « ce n'est pas X, c'est Y »,
+- la vérité que personne ne dit aux mamans ambitieuses.
+Règle : aucun chiffre inventé ; si une phrase a besoin d'un chiffre, mets [crochets] pour que je mette le mien.
+Puis, pour les 3 meilleures, écris tout le carrousel (6 à 8 slides, une idée par slide) et la légende.`},
+ {cat:'Formats signature', t:"« Moi, X ans / Moi, aujourd'hui »", q:"Le avant / après en photos. Uniquement avec tes vraies étapes : c'est ce qui le rend fort.", p:`Je veux faire un carrousel photo « Moi, [âge] / Moi, aujourd'hui », avec une étiquette blanche sur chaque photo.
+Voici mes vraies étapes (en vrac) : [ex. mes études en gestion de patrimoine, la banque, l'annonce de la grossesse, le retour de congé maternité, le moment où j'ai voulu autre chose, aujourd'hui]
+
+1. Choisis 4 à 6 étapes qui racontent le mieux mon passage « carriériste → maman → un rôle de plus ».
+2. Pour chaque photo, l'étiquette (2 lignes maximum : « Moi, [âge] » + une phrase concrète, sans exagérer).
+3. La dernière slide : une phrase qui relie toutes mes versions.
+4. La légende complète, qui finit par « Et toi, quelle version de toi te manque ? ».
+Interdit : chiffres de revenus, promesses, transformation miracle. On montre un chemin, pas un trophée.`},
+ {cat:'Formats signature', t:"Le versus : « Même situation, deux versions »", q:"Deux colonnes, un contraste qui se comprend en une seconde. Très partagé en message privé.", p:`Crée 8 idées de visuels « versus » pour ma cible, sur le modèle « Même situation, deux versions » (deux cartes côte à côte, la différence saute aux yeux).
+Exemples d'angles : « Ma to-do de maman qui s'épuise vs ma to-do de maman qui choisit », « Ce qu'on attend d'une maman vs ce que je décide », « Mon dimanche soir d'avant vs maintenant », « Demander de l'aide à l'IA comme tout le monde vs comme une maman organisée ».
+Pour chacun : le titre, le contenu des deux cartes (court), la chute en une ligne, et la légende.
+Ensuite, crée le visuel du meilleur en 1080 × 1350 aux couleurs de ma marque (crème #FFF6EC, terracotta #C8643B, soleil #F2B84B, titres en Fraunces).`},
+ {cat:'Formats signature', t:"Détourner une tendance avec ton mot à toi", q:"Reprendre un format viral connu (bulletin météo, carte, interview, POV) et y mettre ton univers.", p:`Voici une tendance ou un mème qui tourne en ce moment : [décris-la ou colle le lien/la capture]
+
+Adapte-la à mon univers sans copier la vidéo d'origine :
+1. 3 versions possibles pour ma cible (ex. une carte météo où « CULPABILITÉ » s'affiche dans toutes les régions ; « avis de grand soleil sur ta semaine si… »).
+2. Pour la meilleure : le texte à l'écran, les plans, et la phrase-promesse en bas (ex. « Je t'aide à trouver TON équilibre de maman, pas celui des autres. »).
+3. La légende, avec une question qui fait commenter.
+Vérifie que le son ou le format est encore tendance cette semaine et dis-moi ce qu'il faudra vérifier dans l'app.`},
+ {cat:'Formats signature', t:"Face caméra + titre magazine", q:"Ta tête en gros plan, un grand titre façon couverture de magazine, une promesse en sous-titre. Pour tes reels « je t'apprends ».", p:`Je tourne un reel face caméra avec un grand titre façon couverture de magazine en haut de l'écran.
+Sujet : [ex. comment je m'organise en 2 h 30 par semaine pour exister sur Instagram]
+
+Donne-moi :
+1. 5 titres de couverture (1 à 2 mots en très grand + 1 petit mot au-dessus, ex. « DÉSORMAIS / SEREINE », « MAMAN / ORGANISÉE »).
+2. Le sous-titre-promesse (6 mots maximum) qui s'affiche pendant que je parle.
+3. Le script : accroche, 3 points concrets, chute qui invite à m'écrire un mot-clé en message privé (ex. « Écris-moi SOLEIL et je t'envoie… [ce que je peux vraiment envoyer] »).
+4. La légende.`},
+ {cat:'Formats signature', t:"Décortiquer ton post qui a le mieux marché", q:"Dès qu'un post décolle : tu le décortiques en public. Tu apprends, et ton audience aussi.", p:`Voici mon post qui a le mieux marché : [capture ou script + mes statistiques : vues, partages, enregistrements, commentaires]
+
+1. Décortique-le seconde par seconde (ou slide par slide) : pourquoi ça a accroché, gardé l'attention, fait réagir.
+2. Tire-en 5 à 7 leçons simples, applicables par ma cible (mamans qui veulent se faire entendre, se lancer ou juste oser).
+3. Écris le carrousel « papier » qui raconte ce décorticage (« J'ai décortiqué mon post à [mes vrais chiffres]. Il y a [X] choses que tu ne fais pas. »), et sa légende.
+4. Propose 3 nouveaux posts qui réutilisent la même recette sur d'autres sujets.`},
  {cat:'Fondation', t:"Les instructions de ton projet Claude « Ma CM »", q:"Une seule fois : crée un projet dans Claude et colle ce texte dans ses instructions. Toutes tes conversations du projet connaîtront ta voix.", p:`Tu es ma community manager et ma partenaire d'écriture pour mon compte Instagram @version_manue.
 
 QUI JE SUIS : ex-gestionnaire de patrimoine en banque, je me pensais carriériste. Je suis devenue maman sans me sentir prête, et un nouveau rôle s'est incarné en moi : un rôle de plus. On me disait « t'as 9 semaines de congés, un 13e mois, attends, ça va rentrer dans l'ordre ». J'ai cherché un autre équilibre, exploré l'entrepreneuriat, je travaille aujourd'hui dans la formation en ligne avec une dimension mindset, et je crée avec l'IA. On me dit « perchée » et positive attitude. Je partage le chemin, pas la destination.
