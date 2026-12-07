@@ -3,7 +3,12 @@
 // et "voix" (début/fin de chaque phrase) sur sa vraie voix.
 
 export const FPS = 30;
-export const DUREE = 40; // secondes
+export const DUREE = 38.4; // secondes
+// Clip face caméra : on garde de 0,85 s (regard caméra) à 6,5 s (sourire), sans le geste de début ni la coupure de fin
+export const CLIP_DEBUT = 0.85;
+export const CLIP_FIN = 6.5;
+// Dans voix.m4a, la voix off reprend à 35,6 s (« Alors, commente… »)
+export const VOIX_REPRISE = 35.6;
 
 export type Scene = {
   id: number;
@@ -31,8 +36,8 @@ export const SCENES: Scene[] = [
   {id: 8, start: 20.2, end: 24.8, prevu: 5, titre: ["L'astuce que", 'personne ne fait'], voix: 'Et quatre\u00A0: demande-toi ce que ferait | la version de toi que tu *aimes*.', temps: [20.4, 21.24, 21.9, 22.28, 22.5, 22.64, 22.92, 23.02, 23.36, 23.56, 23.8, 23.96, 24.12]},
   {id: 9, start: 24.8, end: 28.3, prevu: 3, titre: ['Le vrai', 'secret'], voix: "Le secret, c'est de te la poser *tous les jours*.", temps: [25.55, 25.68, 26.0, 26.28, 26.38, 26.42, 26.56, 26.8, 27.12, 27.28]},
   // scène 10 : c'est le son du clip face caméra (public/clip.mp4) qu'on entend, calé sur le début de la scène
-  {id: 10, start: 28.3, end: 35.6, prevu: 3, titre: ['Ma version', 'à moi'], voix: 'Ces questions, je me les pose *chaque matin*, | dans ma *routine* matinale, ou quand je promène les chiens.', temps: [1.38, 1.82, 2.12, 2.3, 2.4, 2.5, 2.74, 3.0, 3.34, 3.88, 3.98, 4.22, 4.8, 4.98, 5.24, 5.32, 5.54, 5.7].map((t) => +(28.3 + t).toFixed(2))},
-  {id: 11, start: 35.6, end: 40, prevu: 3, titre: ['Commente'], centre: true, voix: "Alors, commente *VERSION* et je t'envoie mes 4 questions.", temps: [35.88, 36.16, 36.56, 36.82, 37.34, 37.46, 37.74, 37.86, 38.02]},
+  {id: 10, start: 28.3, end: 33.95, prevu: 3, titre: ['Ma version', 'à moi'], voix: 'Ces questions, je me les pose *chaque matin*, | dans ma *routine* matinale, ou quand je promène les chiens.', temps: [1.1, 1.82, 2.12, 2.3, 2.4, 2.5, 2.74, 3.0, 3.34, 3.88, 3.98, 4.22, 4.8, 4.98, 5.24, 5.32, 5.54, 5.7].map((t) => +(28.3 + t - 0.85).toFixed(2))},
+  {id: 11, start: 33.95, end: 38.4, prevu: 3, titre: ['Commente'], centre: true, voix: "Alors, commente *VERSION* et je t'envoie mes 4 questions.", temps: [35.88, 36.16, 36.56, 36.82, 37.34, 37.46, 37.74, 37.86, 38.02].map((t) => +(t - 35.6 + 33.95).toFixed(2))},
 ];
 
 export const sceneAt = (t: number) => SCENES.find((s) => t >= s.start && t < s.end) ?? SCENES[SCENES.length - 1];

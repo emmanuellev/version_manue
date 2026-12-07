@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Easing, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame, getStaticFiles} from 'remotion';
-import {FPS, SCENES, Scene, motsDe, sceneAt} from './timeline';
+import {CLIP_DEBUT, FPS, SCENES, Scene, VOIX_REPRISE, motsDe, sceneAt} from './timeline';
 import {SANS, SERIF} from './polices';
 
 // ---------- Palette ----------
@@ -285,8 +285,9 @@ const Methode: React.FC = () => {
   };
 
   return (
-    <div style={{position: 'absolute', top: CONTENU + 20, left: X, right: X, opacity: o}}>
+    <div style={{position: 'absolute', top: CONTENU + 20, left: X, right: X}}>
       <Carte style={{...entre(f, 6, 18), minHeight: 620, position: 'relative'}}>
+       <div style={{opacity: o}}>
         <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 30}}>
           <span style={{fontFamily: SERIF, fontWeight: 600, fontSize: 52, color: C.encre}}>Ma version</span>
           {final && (
@@ -315,6 +316,7 @@ const Methode: React.FC = () => {
               {corps(e.id)}
             </div>
           ))}
+       </div>
       </Carte>
     </div>
   );
@@ -326,14 +328,22 @@ const S10: React.FC = () => {
   const aClip = getStaticFiles().some((x) => x.name === 'clip.mp4');
   return (
     <div style={{position: 'absolute', top: CONTENU - 20, left: X, right: X, height: 820, opacity: o}}>
-      <div style={{position: 'absolute', right: 0, top: 0, width: 470, height: 800, borderRadius: 32, overflow: 'hidden', background: '#EFE6DD', boxShadow: '0 18px 50px rgba(70,48,36,0.12)', ...entre(f, 6, 18, 18)}}>
-        {aClip ? (
-          <OffthreadVideo src={staticFile('clip.mp4')} style={{width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.32)', transformOrigin: '42% 68%'}} />
-        ) : (
-          <div style={{height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: SANS, fontWeight: 700, fontSize: 28, color: C.doux, letterSpacing: '0.1em', textTransform: 'uppercase'}}>ton clip ici</div>
-        )}
-      </div>
-      <Carte style={{position: 'absolute', left: 0, top: 400, width: 400, padding: '32px 30px', ...entre(f, 18, 18, 16)}}>
+      {(() => {
+        const m = useCurrentFrame();
+        const p = prog(m, 0, 22);
+        const v = prog(m, 8, 16);
+        const lerp = (a: number, b: number) => a + (b - a) * p;
+        return (
+          <div style={{position: 'absolute', left: lerp(0, 430), top: lerp(40, 0), width: lerp(900, 470), height: lerp(620, 800), borderRadius: lerp(24, 32), overflow: 'hidden', background: C.carte, boxShadow: '0 14px 40px rgba(70,48,36,0.10), 0 2px 6px rgba(70,48,36,0.05)'}}>
+            {aClip ? (
+              <OffthreadVideo src={staticFile('clip.mp4')} trimBefore={Math.round(CLIP_DEBUT * FPS)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.32 + (1 - v) * 0.06})`, transformOrigin: '42% 68%', opacity: v}} />
+            ) : (
+              <div style={{height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: SANS, fontWeight: 700, fontSize: 28, color: C.doux, letterSpacing: '0.1em', textTransform: 'uppercase', opacity: v}}>ton clip ici</div>
+            )}
+          </div>
+        );
+      })()}
+      <Carte style={{position: 'absolute', left: 0, top: 400, width: 400, padding: '32px 30px', ...entre(f, 24, 18, 16)}}>
         <Pastille fond={C.rose} taille={17}>Moi</Pastille>
         <div style={{fontFamily: SERIF, fontWeight: 600, fontSize: 46, lineHeight: 1.1, color: C.encre, marginTop: 22}}>
           Maman de trois filles, <span style={{fontStyle: 'italic', fontWeight: 500, color: C.terra}}>ex-banquière qui a choisi sa voie</span>
@@ -438,7 +448,7 @@ const AudioVoix: React.FC = () => {
         <Audio src={staticFile('voix.m4a')} />
       </Sequence>
       <Sequence from={b} layout="none">
-        <Audio src={staticFile('voix.m4a')} trimBefore={b} />
+        <Audio src={staticFile('voix.m4a')} trimBefore={Math.round(VOIX_REPRISE * FPS)} />
       </Sequence>
     </>
   );
