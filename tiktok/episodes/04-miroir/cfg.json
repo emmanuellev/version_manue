@@ -1,0 +1,28 @@
+{
+ "base": "b_ferme.jpg",
+ "bouches": {
+  "ferme": "b_ferme.jpg",
+  "petit": "b_petit.jpg",
+  "grand": "b_grand.jpg",
+  "moyen": "b_moyen.jpg"
+ },
+ "zone_bouche": [
+  470,
+  735,
+  690,
+  865
+ ],
+ "cligne": "y_clos.jpg",
+ "zone_yeux": [
+  340,
+  540,
+  820,
+  770
+ ],
+ "zoom": [
+  1.45,
+  0.53,
+  0.4
+ ],
+ "whisper": "whisper.json"
+}

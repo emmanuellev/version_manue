@@ -1,0 +1,52 @@
+{
+ "id": "04-miroir",
+ "accroche": "Ce qu'elle se dit à 6 h 52.",
+ "chute": "Mercredi : le réveil parle.",
+ "sous_y": 1520,
+ "segments": [
+  {
+   "video": "A_parle.mp4",
+   "sous": [
+    [
+     0.05,
+     2.2,
+     "Je suis le miroir de la salle de bain."
+    ],
+    [
+     3.2,
+     5.0,
+     "Elle me regarde 4 secondes par jour."
+    ],
+    [
+     5.8,
+     7.3,
+     "Le temps de vérifier que ça tient."
+    ]
+   ]
+  },
+  {
+   "video": "milieu.mp4",
+   "sous": []
+  },
+  {
+   "video": "F_parle.mp4",
+   "sous": [
+    [
+     0.4,
+     1.9,
+     "Ça fait des années qu'elle se regarde."
+    ],
+    [
+     2.9,
+     4.9,
+     "Et des années qu'elle ne se voit plus."
+    ],
+    [
+     5.9,
+     7.2,
+     "Moi, si."
+    ]
+   ]
+  }
+ ]
+}
