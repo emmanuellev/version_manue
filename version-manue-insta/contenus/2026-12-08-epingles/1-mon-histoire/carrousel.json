@@ -5,45 +5,74 @@
   "slides": [
     {
       "rubrique": "Mon histoire",
-      "photo": "photos/profil-veste.jpg",
-      "photo_cadrage": "center 30%",
-      "texte": "Carriériste, puis maman.\nUn rôle de plus dans ma vie.",
-      "mot_cle": "Un rôle de plus"
+      "photo": "photos/detour-veste.png",
+      "photo_forme": "detouree",
+      "texte": "De la banque à aujourd'hui,\nen 6 étapes.",
+      "mot_cle": "6 étapes",
+      "sous_texte": "Carriériste → maman → un rôle de plus"
     },
     {
-      "texte": "Des études en gestion de patrimoine, puis la banque. J'étais carriériste.",
-      "mot_cle": "carriériste"
+      "titre": "Carriériste",
+      "mot_cle": "Carriériste",
+      "texte": "Des études en gestion de patrimoine, puis la banque. [Ce que tu aimais dans ce travail.]",
+      "encadre": {
+        "type": "Essaie",
+        "texte": "Écris 3 mots qui te décrivaient avant tes enfants."
+      }
     },
     {
-      "texte": "Puis la grossesse.\n[Ce que tu as ressenti, en une phrase.]",
-      "mot_cle": "grossesse"
+      "titre": "La grossesse",
+      "mot_cle": "grossesse",
+      "texte": "[Ce que tu as ressenti, en une ou deux phrases.]",
+      "encadre": {
+        "type": "À retenir",
+        "texte": "[Ce que tu en retiens aujourd'hui.]"
+      }
     },
     {
-      "texte": "Le retour de congé maternité.\n[Ce que tu as ressenti ce jour-là.]",
-      "mot_cle": "retour"
+      "titre": "Le retour",
+      "mot_cle": "retour",
+      "texte": "Le retour de congé maternité. [Ce que tu as ressenti ce jour-là.]",
+      "encadre": {
+        "type": "À retenir",
+        "texte": "[Ce que tu en retiens aujourd'hui.]"
+      }
     },
     {
-      "texte": "Autour de moi, on me disait :\n« Attends, ça va rentrer dans l'ordre. »",
-      "mot_cle": "rentrer dans l'ordre",
-      "sous_texte": "Je n'ai pas attendu."
-    },
-    {
-      "texte": "Un jour, j'ai eu envie d'autre chose.\n[Le déclic, en quelques mots.]",
-      "mot_cle": "autre chose",
+      "titre": "« Attends »",
+      "mot_cle": "Attends",
+      "texte": "On me disait : « Attends, ça va rentrer dans l'ordre. » Je n'ai pas attendu.",
+      "encadre": {
+        "type": "Essaie",
+        "texte": "Note la phrase qu'on te répète et qui te fait attendre."
+      },
       "fond": "sauge"
     },
     {
-      "photo": "photos/plage-filles.jpg",
-      "photo_forme": "ronde",
-      "texte": "Aujourd'hui : 38 ans, trois filles, l'Aude.\nÊtre maman m'a apporté un rôle de plus dans ma vie.",
-      "mot_cle": "un rôle de plus"
+      "titre": "Le déclic",
+      "mot_cle": "déclic",
+      "texte": "Un jour, j'ai eu envie d'autre chose. [Le déclic, en quelques mots.]",
+      "encadre": {
+        "type": "À retenir",
+        "texte": "Avoir envie d'autre chose, ce n'est pas ne plus aimer sa vie."
+      }
+    },
+    {
+      "titre": "Aujourd'hui",
+      "mot_cle": "Aujourd'hui",
+      "texte": "38 ans, trois filles, l'Aude. Être maman m'a apporté un rôle de plus dans ma vie.",
+      "encadre": {
+        "type": "À retenir",
+        "texte": "Maman, ce n'est pas à la place de celle que tu étais. C'est en plus."
+      }
     },
     {
       "fond": "soleil",
-      "soleil": true,
+      "photo": "photos/plage-filles.jpg",
+      "photo_forme": "ronde",
       "texte": "Et toi, quelle version de toi te manque ?",
       "mot_cle": "version",
-      "sous_texte": "Dis-le-moi en commentaire, ou envoie-le à celle qui a besoin de l'entendre."
+      "sous_texte": "Dis-le-moi en commentaire, en un mot."
     }
   ]
 }

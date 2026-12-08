@@ -5,44 +5,74 @@
   "slides": [
     {
       "rubrique": "Bienvenue",
-      "photo": "photos/bras-ouverts.jpg",
-      "photo_cadrage": "center 35%",
-      "texte": "Ici, on parle de toi.\nPas seulement de la maman.",
-      "mot_cle": "toi"
+      "photo": "photos/detour-bras.png",
+      "photo_forme": "detouree",
+      "texte": "Tu penses à tout le monde,\nsauf à toi ?",
+      "mot_cle": "sauf à toi",
+      "sous_texte": "Voilà ce que tu vas trouver ici."
     },
     {
-      "texte": "De la culpabilité qui s'invite partout, même quand tu prends une heure pour toi.",
-      "mot_cle": "culpabilité"
+      "titre": "Pour qui ?",
+      "mot_cle": "qui",
+      "texte": "Pour toi, si ta vie est « bien sur le papier » et que tu ne t'y reconnais plus tout à fait.",
+      "encadre": {
+        "type": "À retenir",
+        "texte": "Si tu te reconnais, tu es au bon endroit."
+      }
     },
     {
-      "texte": "De l'envie d'autre chose, même quand tout va « bien ».",
-      "mot_cle": "autre chose"
+      "titre": "La culpabilité",
+      "mot_cle": "culpabilité",
+      "texte": "Celle qui s'invite dès que tu prends une heure pour toi.",
+      "encadre": {
+        "type": "Essaie",
+        "texte": "Cette semaine, prends 15 minutes pour toi. Sans te justifier."
+      }
     },
     {
-      "texte": "De comment remettre du toi dans ta vie, sans tout quitter.",
-      "mot_cle": "sans tout quitter",
+      "titre": "L'envie d'autre chose",
+      "mot_cle": "autre chose",
+      "texte": "Même quand tout va « bien ». Même quand tu n'as « pas le temps ».",
+      "encadre": {
+        "type": "À retenir",
+        "texte": "Avoir envie d'autre chose, ce n'est pas être ingrate."
+      },
       "fond": "beurre"
     },
     {
-      "photo": "photos/lever-soleil.jpg",
-      "photo_forme": "ronde",
-      "texte": "Des coulisses : ma vie dans l'Aude et mes balades au lever du soleil.",
-      "mot_cle": "lever du soleil"
+      "titre": "Sans tout quitter",
+      "mot_cle": "tout quitter",
+      "texte": "Remettre du toi dans ta vie, à petits pas. Pas besoin de tout plaquer.",
+      "encadre": {
+        "type": "Essaie",
+        "texte": "Note une chose que tu repousses à « plus tard »."
+      }
     },
     {
-      "texte": "Des questions qui font creuser.\nPas de leçons.",
-      "mot_cle": "creuser"
+      "titre": "Mes coulisses",
+      "mot_cle": "coulisses",
+      "texte": "Ma vie dans l'Aude, mes filles, et mes balades au lever du soleil.",
+      "encadre": {
+        "type": "À retenir",
+        "texte": "Tu verras la vraie vie. Pas une vie parfaite."
+      }
     },
     {
-      "texte": "Chaque semaine : une réflexion, une vidéo, des coulisses. Et des stories presque tous les jours.",
-      "mot_cle": "Chaque semaine"
+      "titre": "Des questions",
+      "mot_cle": "questions",
+      "texte": "Pas de leçons. Des questions qui font creuser, à ton rythme.",
+      "encadre": {
+        "type": "Essaie",
+        "texte": "Commence par celle-ci : de quoi as-tu besoin, toi ?"
+      }
     },
     {
       "fond": "soleil",
-      "soleil": true,
-      "texte": "Si tu te reconnais, reste.\nEt dis-moi : de quoi as-tu besoin ici ?",
-      "mot_cle": "reste",
-      "sous_texte": "Et toi, quelle version de toi te manque ?"
+      "photo": "photos/lever-soleil.jpg",
+      "photo_forme": "ronde",
+      "texte": "Et toi, quelle version de toi te manque ?",
+      "mot_cle": "version",
+      "sous_texte": "Si tu te reconnais, abonne-toi. Et dis-moi en un mot ce dont tu as besoin ici."
     }
   ]
 }

@@ -25,6 +25,7 @@ COULEURS = {
     "jaune_soleil": "#E8B464",
     "vieux_rose": "#955A59",
     "creme": "#F6F3EF",
+    "lin": "#EBD9C9",
 }
 
 # Fonds possibles (clé "fond" du carrousel ou d'une slide) et couleur des formes douces posées dessus
@@ -49,7 +50,7 @@ SOLEIL = (
 
 GABARIT = """<!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Nunito+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Nunito+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   html, body {{ margin: 0; }}
   .slide {{ width: {w}px; height: {h}px; position: relative; overflow: hidden;
@@ -57,7 +58,7 @@ GABARIT = """<!doctype html>
            font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; }}
   .grain {{ position: absolute; inset: 0; }}
   .blob {{ position: absolute; }}
-  .rubrique {{ margin: 0; padding: 12px 30px; border-radius: 40px; background: {vieux_rose};
+  .rubrique {{ margin: 0; align-self: center; padding: 12px 30px; border-radius: 40px; background: {vieux_rose};
               color: {creme}; font: 800 24px 'Nunito Sans', sans-serif; letter-spacing: .18em;
               font-style: normal; text-transform: uppercase; }}
   .numero {{ position: absolute; top: 56px; right: 64px; margin: 0; font-size: 30px;
@@ -79,10 +80,34 @@ GABARIT = """<!doctype html>
   .photo.detouree {{ width: auto; height: 640px; object-fit: contain;
                     filter: drop-shadow(0 18px 30px rgba(108,57,45,.18)); }}
   .avec-photo {{ gap: 34px; }}
+  /* Couverture : photo détourée en plan large, posée en bas sur un blob */
+  .couv {{ position: absolute; left: 0; right: 0; top: 150px; display: flex; flex-direction: column;
+          align-items: center; gap: 30px; padding: 0 110px; box-sizing: border-box; z-index: 2; }}
+  .couv h1 {{ font-size: 78px; line-height: 1.12; }}
+  .couv .sous {{ font-size: 38px; }}
+  .detour-blob {{ position: absolute; left: 50%; bottom: -170px; width: 760px; height: 760px;
+                 transform: translateX(-50%); border-radius: 46% 54% 50% 50% / 55% 45% 55% 45%; }}
+  .detour {{ position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+            max-width: 920px; max-height: 840px; display: block; }}
+  .avec-couv .pseudo {{ bottom: 40px; z-index: 3; }}
+  .avec-couv .pseudo span {{ background: {creme}; padding: 6px 22px; border-radius: 30px; }}
+  /* Slide idée : titre court + 1 à 2 phrases + encadré */
+  .idee {{ position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center;
+          gap: 40px; padding: 0 120px; box-sizing: border-box; align-items: stretch; }}
+  .idee h1 {{ text-align: left; font-size: 88px; line-height: 1.1; }}
+  .idee .rubrique {{ align-self: flex-start; }}
+  .corps {{ margin: 0; font: 600 38px/1.45 'Nunito Sans', sans-serif; font-style: normal; color: {texte}; }}
+  .encadre {{ background: {lin}; border-radius: 36px; padding: 40px 44px 44px; display: flex;
+             flex-direction: column; align-items: flex-start; gap: 20px; }}
+  .encadre .etiquette {{ margin: 0; padding: 9px 24px; border-radius: 30px; background: {vieux_rose};
+                        color: {creme}; font: 800 22px 'Nunito Sans', sans-serif; font-style: normal;
+                        letter-spacing: .16em; text-transform: uppercase; }}
+  .encadre.essaie .etiquette {{ background: {jaune_soleil}; color: {texte}; }}
+  .encadre p.txt {{ margin: 0; font-size: 46px; font-weight: 500; line-height: 1.22; }}
   .pseudo {{ position: absolute; left: 0; right: 0; bottom: 72px; margin: 0;
             text-align: center; font-size: 32px; font-weight: 500; color: {vieux_rose}; }}
 </style></head>
-<body><div class="slide">
+<body><div class="slide{classe_slide}">
   <svg class="grain" width="{w}" height="{h}" aria-hidden="true">
     <filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
     <feColorMatrix type="saturate" values="0"/></filter>
@@ -93,8 +118,8 @@ GABARIT = """<!doctype html>
     <path fill="{blob2}" d="M1150 1010 C 1010 930 800 990 790 1130 C 780 1270 930 1400 1060 1390 C 1190 1380 1260 1080 1150 1010 Z"/>
   </svg>
   <p class="numero">{numero}</p>
-  <div class="centre{classe_centre}">{soleil}{rubrique_html}{photo_html}<h1>{texte_html}</h1>{sous_html}</div>
-  <p class="pseudo">{pseudo}</p>
+  {contenu}
+  <p class="pseudo"><span>{pseudo}</span></p>
 </div></body></html>"""
 
 
@@ -107,7 +132,17 @@ def taille_police(texte: str) -> int:
     return 56
 
 
+def espaces_insecables(texte: str) -> str:
+    """Typographie française : pas de « ? » ou de « » » seul en début de ligne."""
+    for a, b in ((" ?", "\u00a0?"), (" !", "\u00a0!"), (" :", "\u00a0:"), (" ;", "\u00a0;"),
+                 ("« ", "«\u00a0"), (" »", "\u00a0»")):
+        texte = texte.replace(a, b)
+    return texte
+
+
 def texte_en_html(texte: str, mot_cle: str | None) -> str:
+    texte = espaces_insecables(texte)
+    mot_cle = espaces_insecables(mot_cle) if mot_cle else mot_cle
     lignes = [html.escape(l) for l in texte.split("\n")]
     rendu = "<br>".join(lignes)
     if mot_cle:
@@ -156,22 +191,48 @@ def construire_html(slide: dict, numero: str, pseudo: str, fond_defaut: str = "c
         surligne, surligne_texte, couleur_soleil = COULEURS["vieux_rose"], COULEURS["creme"], COULEURS["vieux_rose"]
     else:
         surligne, surligne_texte, couleur_soleil = COULEURS["jaune_soleil"], COULEURS["texte"], COULEURS["jaune_soleil"]
+    rubrique_html = f'<p class="rubrique">{html.escape(rubrique)}</p>' if rubrique else ""
+    soleil_html = SOLEIL.format(couleur=couleur_soleil) if slide.get("soleil") else ""
+    sous_html = f'<p class="sous">{html.escape(espaces_insecables(sous))}</p>' if sous else ""
+    classe_slide, taille = "", taille_police(texte)
+
+    if slide.get("photo_forme") == "detouree" and photo_html:
+        # Couverture : texte en haut, photo détourée posée en bas sur un blob
+        classe_slide = " avec-couv"
+        photo_html = photo_html.replace('class="photo detouree"', 'class="detour"')
+        contenu = (f'<div class="detour-blob" style="background:{blob1 if nom_fond != "soleil" else COULEURS["creme"]}"></div>'
+                   f'{photo_html}<div class="couv">{soleil_html}{rubrique_html}'
+                   f'<h1>{texte_en_html(texte, slide.get("mot_cle"))}</h1>{sous_html}</div>')
+    elif slide.get("titre"):
+        # Slide idée : titre court + 1 à 2 phrases + encadré « À retenir » ou « Essaie »
+        enc = slide.get("encadre")
+        enc_html = ""
+        if enc:
+            type_enc = enc.get("type", "À retenir")
+            classe = " essaie" if type_enc.lower().startswith("essaie") else ""
+            enc_html = (f'<div class="encadre{classe}"><p class="etiquette">{html.escape(type_enc)}</p>'
+                        f'<p class="txt">{html.escape(espaces_insecables(enc["texte"]))}</p></div>')
+        contenu = (f'<div class="idee centre">{rubrique_html}<h1>{texte_en_html(slide["titre"], slide.get("mot_cle"))}</h1>'
+                   f'<p class="corps">{html.escape(espaces_insecables(texte))}</p>{enc_html}</div>')
+    else:
+        classe_centre = " avec-photo" if photo_html else ""
+        if photo_html:
+            taille = min(taille, 58)
+        contenu = (f'<div class="centre{classe_centre}">{soleil_html}{rubrique_html}{photo_html}'
+                   f'<h1>{texte_en_html(texte, slide.get("mot_cle"))}</h1>{sous_html}</div>')
+
     return GABARIT.format(
         fond=fond,
         blob1=blob1,
         blob2=blob2,
         surligne=surligne,
         surligne_texte=surligne_texte,
-        rubrique_html=f'<p class="rubrique">{html.escape(rubrique)}</p>' if rubrique else "",
         w=LARGEUR,
         h=HAUTEUR,
-        taille=min(taille_police(texte), 58) if photo_html else taille_police(texte),
-        photo_html=photo_html,
-        classe_centre=" avec-photo" if photo_html else "",
+        taille=taille,
         numero=numero,
-        soleil=SOLEIL.format(couleur=couleur_soleil) if slide.get("soleil") else "",
-        texte_html=texte_en_html(texte, slide.get("mot_cle")),
-        sous_html=f'<p class="sous">{html.escape(sous)}</p>' if sous else "",
+        contenu=contenu,
+        classe_slide=classe_slide,
         pseudo=html.escape(pseudo),
         **COULEURS,
     )
@@ -202,7 +263,7 @@ def main() -> None:
             page.screenshot(path=str(sortie), clip={"x": 0, "y": 0, "width": LARGEUR, "height": HAUTEUR})
             # Vérifie que le texte ne déborde pas de la zone centrale
             deborde = page.evaluate(
-                "(() => { const els = [...document.querySelector('.centre').children];"
+                "(() => { const els = [...document.querySelector('.centre, .couv').children];"
                 " const haut = Math.min(...els.map(e => e.getBoundingClientRect().top));"
                 " const bas = Math.max(...els.map(e => e.getBoundingClientRect().bottom));"
                 " return (bas - haut) > %d; })()"

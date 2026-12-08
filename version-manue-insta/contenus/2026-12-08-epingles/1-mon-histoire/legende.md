@@ -1,11 +1,13 @@
 # Légende : Mon histoire (épinglé 1)
 
 ## 3 accroches pour la slide 1
-1. « Carriériste, puis maman. Un rôle de plus dans ma vie. » ← **recommandée** : c'est ton fil rouge, et c'est la phrase qu'on doit associer à ton compte.
-2. « On m'a dit : attends, ça va rentrer dans l'ordre. » : plus intrigante, mais elle raconte la fin avant le début.
-3. « J'ai été banquière avant d'être maman. » : concrète, mais trop centrée sur le métier.
+1. « De la banque à aujourd'hui, en 6 étapes. » ← **recommandée** : le nombre donne une raison de swiper, et « la banque » intrigue.
+2. « Carriériste, puis maman. Un rôle de plus dans ma vie. » : ton fil rouge, mais sans raison de swiper.
+3. « On m'a dit : attends. Je n'ai pas attendu. » : forte, mais elle dévoile la fin.
 
 ## Légende
+
+De la banque à aujourd'hui : mon histoire en 6 étapes.
 
 J'étais carriériste. Puis je suis devenue maman.
 Et être maman m'a apporté un rôle de plus dans ma vie.

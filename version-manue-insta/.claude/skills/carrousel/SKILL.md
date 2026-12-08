@@ -7,6 +7,13 @@ description: Écrit et génère un carrousel Instagram @version_manue (texte sli
 
 > **Avant de commencer :** lis `references/strategie-instagram-version-manue.md` et `references/charte/charte-version-manue.md`.
 
+## 0. Le format (stratégie, section 8)
+8 slides, 1080 × 1350 :
+- **Slide 1** : photo détourée de moi en plan large sur fond pastel avec un blob (`"photo_forme": "detouree"`, un PNG détouré), rubrique en pastille, accroche de moins de 10 mots qui nomme un vécu de la cible et donne une raison de swiper (un nombre, une question qui pique, une promesse concrète), 1 ou 2 mots surlignés.
+- **Slides 2 à 7** : une idée par slide = `"titre"` court + `"texte"` (1 à 2 phrases) + `"encadre"` : `{"type": "À retenir" ou "Essaie", "texte": "…"}`.
+- **Slide 8** : photo (`"photo_forme": "ronde"` ou `"arche"`), fond soleil, signature « Et toi, quelle version de toi te manque ? » et appel à l'action en `"sous_texte"`.
+- Varie les photos et les fonds d'un carrousel à l'autre. Exemple complet : `contenus/2026-12-08-epingles/3-un-role-de-plus/carrousel.json`.
+
 ## 1. Choisir la structure
 Choisis la plus adaptée au sujet :
 - **Je pense** : une prise de position en 5 à 8 slides, une phrase par slide.
