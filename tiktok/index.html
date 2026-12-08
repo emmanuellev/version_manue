@@ -30,7 +30,7 @@ p{margin:0 0 10px}
 .hero{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:28px;align-items:start}
 .phone{background:#fff;color:#161616;border-radius:34px;padding:22px 16px 16px;box-shadow:0 0 0 10px #2a1d3a}
 .prof{text-align:center}
-.prof .av{width:92px;height:92px;border-radius:50%;display:block;margin:0 auto 8px}
+.prof .av{width:92px;height:92px;border-radius:50%;display:block;margin:0 auto 8px;object-fit:cover}
 .prof b{font-size:17px;display:block}
 .prof .at{color:#555;font-size:14px}
 .stats{display:flex;justify-content:center;gap:22px;margin:10px 0;font-size:13px;color:#555}
@@ -166,13 +166,7 @@ footer{color:var(--mute);font-size:14px}
     <div class="hero">
       <div class="phone" aria-label="Aperçu du profil TikTok">
         <div class="prof">
-          <svg class="av" viewBox="0 0 200 200" role="img" aria-label="Photo de profil : une tasse avec des yeux">
-            <circle cx="100" cy="100" r="100" fill="#ffc93c"/>
-            <path d="M132 92 q34 0 30 26 q-4 22 -30 20" fill="none" stroke="#ff5d73" stroke-width="12"/>
-            <rect x="52" y="62" width="86" height="96" rx="16" fill="#ff5d73"/>
-            <rect x="52" y="62" width="86" height="12" rx="6" fill="#ff8a9a"/>
-            <use href="#face" transform="translate(95 108) scale(.95)"/>
-          </svg>
+          <img class="av" src="photo-profil.jpg" alt="Photo de profil : le frigo qui sourit">
           <b>Si mes objets parlaient</b>
           <span class="at">@simesobjetsparlaient</span>
           <div class="stats"><span><strong>0</strong>Abonnements</span><span><strong>0</strong>Abonnés</span><span><strong>0</strong>J'aime</span></div>
@@ -287,6 +281,8 @@ footer{color:var(--mute);font-size:14px}
   <div class="copyline"><span>Si mes objets parlaient</span><button data-c="Si mes objets parlaient">Copier le nom</button></div>
   <div class="copyline"><span>simesobjetsparlaient</span><button data-c="simesobjetsparlaient">Copier l'identifiant</button></div>
   <div class="copyline"><span id="bio"></span><button id="bioBtn">Copier la bio</button></div>
+  <div class="copyline"><img src="photo-profil.jpg" alt="" style="width:72px;height:72px;border-radius:50%;object-fit:cover"><span>Photo de profil : le frigo qui sourit. On le reconnaît même en tout petit, et c'est un personnage de la série.</span><button class="ok" id="photoBtn">Télécharger la photo</button></div>
+  <p class="msg" id="photoMsg" role="status"></p>
 </div></section>
 
 <div class="toast" id="toast" role="status"></div>
@@ -382,6 +378,7 @@ async function dl(i,b){
     out.textContent=c==='declined'?"Téléchargement annulé.":c==='host_unavailable'?"Cette appli ne peut pas enregistrer de fichiers : ouvre le tableau de bord dans un navigateur.":c==='rate_limited'?"Une demande est déjà ouverte : réessaie dans un instant.":"Le téléchargement n'a pas marché : récupère la vidéo dans notre conversation.";
   }finally{b.disabled=false}
 }
+document.getElementById('photoBtn').onclick=async()=>{const o=document.getElementById('photoMsg'),d=await dP;if(!d){o.textContent="Le téléchargement n'est pas possible depuis cette vue : récupère la photo dans notre conversation.";return}try{const r=await fetch('photo-profil.jpg');await d.save({filename:'photo-profil.jpg',data:await r.blob()});o.textContent="Photo enregistrée. Dans TikTok : Modifier le profil, puis Changer la photo."}catch(x){o.textContent=x&&x.code==='declined'?"Téléchargement annulé.":"Le téléchargement n'a pas marché : récupère la photo dans notre conversation."}};
 document.getElementById('list').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const i=+b.closest('details').dataset.i,e=EP[i];if(b.dataset.a==='g'){gen(i,b);return}if(b.dataset.a==='dl'){dl(i,b);return}copy(b.dataset.a==='l'?cap(e):b.dataset.a==='p'?e.p:e.v)};
 
 const F=[['v','Vues à 48 h'],['r','Encore là à 3 s (%)'],['m','Visionnage moyen (s)'],['s','Partages'],['a','Abonnés gagnés']];
