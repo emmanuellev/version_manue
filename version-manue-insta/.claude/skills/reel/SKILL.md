@@ -5,6 +5,8 @@ description: Conçoit un reel Instagram @version_manue — script de voix off, p
 
 # Reel
 
+> **Avant de commencer :** lis `references/strategie-instagram-version-manue.md` et `references/charte/charte-version-manue.md`.
+
 ## 1. Choisir le type
 - **Méthode animée** (motion design, sans tournage) : comparaison → résultat fade → méthode en 3 ou 4 étapes qui se construit → « l'astuce que personne ne fait » → résultat → « Commente [MOT] ». Environ 40 s.
 - **Face caméra + carte titre** : Manue parle, une carte crème avec le titre reste à l'écran. 15 à 30 s.

@@ -5,6 +5,8 @@ description: Prépare un post Instagram simple @version_manue (photo coulisses a
 
 # Post simple
 
+> **Avant de commencer :** lis `references/strategie-instagram-version-manue.md` et `references/charte/charte-version-manue.md`.
+
 ## Types
 - **Coulisses** : une vraie photo de Manue (fournie par elle) avec une carte titre crème posée dessus. Le texte ne va jamais directement sur la photo.
 - **Phrase seule** : une phrase forte sur papier crème, en serif italique, centrée. C'est le même rendu qu'une slide de carrousel : utilise `outils/carrousel/render.py` avec une seule slide.

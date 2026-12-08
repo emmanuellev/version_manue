@@ -5,6 +5,8 @@ description: Prépare tout le contenu Instagram de la semaine à venir pour @ver
 
 # Préparer la semaine
 
+> **Avant de commencer :** lis `references/strategie-instagram-version-manue.md` et `references/charte/charte-version-manue.md`.
+
 ## 1. Rassembler la matière
 - Lis `CLAUDE.md`, `references/ce-qui-marche.md`, `references/attachement.md`, `references/accroches.md`.
 - Lis le dernier fichier de `journal/` (pas MODELE.md). S'il n'y en a pas, ou s'il date de plus de 7 jours, pose à Manue les 8 questions du modèle, une par une, en restant bref. N'avance pas sans matière vraie.
