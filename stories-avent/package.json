@@ -1,0 +1,14 @@
+{
+  "name": "stories-avent",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Story8Exercice out/story-8-exercice.mp4 && remotion render Story8SaisTu out/story-8-sais-tu.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.549"
+  }
+}
