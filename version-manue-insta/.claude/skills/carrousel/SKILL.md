@@ -1,0 +1,36 @@
+---
+name: carrousel
+description: Écrit et génère un carrousel Instagram @version_manue (texte slide par slide, légende, images PNG 1080×1350 au style papier crème). À utiliser pour tout carrousel, « je pense », histoire, liste ou « Moi, [âge] / Moi, aujourd'hui ».
+---
+
+# Carrousel
+
+## 1. Choisir la structure
+Choisis la plus adaptée au sujet :
+- **Je pense** : une prise de position en 5 à 8 slides, une phrase par slide.
+- **Histoire** : « Moi, [âge] / Moi, aujourd'hui », un moment par slide, tiré du journal uniquement.
+- **À garder** : une liste utile (questions à se poser, signes que…), pensée pour être enregistrée et envoyée.
+- **Vous m'avez dit** : des réponses de la communauté (anonymisées, avec accord), puis ce que j'en pense.
+
+## 2. Écrire
+- Propose 3 accroches pour la slide 1 (voir `references/accroches.md`) et dis laquelle tu recommandes et pourquoi.
+- Slides du milieu : une idée par slide, 20 mots maximum, un seul mot-clé en terracotta.
+- Dernière slide : une question à la communauté + un appel à l'action (« Envoie-le à celle qui a besoin de l'entendre », « Commente [MOT] » ou « Enregistre-le pour [moment] »).
+- Tout ce qui touche à ma vie et n'est pas dans le journal va entre [crochets].
+- Relis à voix haute dans ta tête : si une phrase sonne IA ou cliché mindset, réécris-la.
+
+## 3. Générer les images
+1. Crée `contenus/AAAA-MM-JJ-sujet/carrousel.json` sur le modèle de `outils/carrousel/exemple.json` :
+   - `"slides"` : une liste ; chaque slide a `"texte"` et éventuellement `"mot_cle"` (le mot ou groupe de mots exact à colorer en terracotta), `"soleil"` (true/false) et `"sous_texte"` (petite phrase sous la phrase principale).
+2. Lance :
+   `python outils/carrousel/render.py contenus/AAAA-MM-JJ-sujet/carrousel.json`
+3. Les PNG sont créés dans le même dossier (`slide-01.png`, etc.). Ouvre-en un ou deux pour vérifier que rien ne déborde. Si une phrase est trop longue, raccourcis-la plutôt que de réduire la taille.
+
+Première fois sur cet ordinateur : `pip install playwright` puis `python -m playwright install chromium`.
+
+## 4. Légende
+Structure : accroche qui prend position → contexte → ce que j'en pense → nuance → question ouverte → appel à l'action → « Et toi, quelle version de toi te manque ? » si ça colle. 3 à 5 hashtags ciblés maximum, en fin de légende.
+Écris-la dans `legende.md`, dans le même dossier.
+
+## 5. Livrer
+Dans `contenus/AAAA-MM-JJ-sujet/` : `carrousel.json`, les PNG, `legende.md`, et un `a-completer.md` qui liste les [crochets].

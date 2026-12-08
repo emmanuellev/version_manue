@@ -1,0 +1,37 @@
+{
+  "pseudo": "@version_manue",
+  "numeroter": true,
+  "slides": [
+    {
+      "texte": "« Attends, ça va rentrer dans l'ordre. »\nJe n'ai pas attendu.",
+      "mot_cle": "pas attendu",
+      "soleil": true
+    },
+    {
+      "texte": "Des études en gestion de patrimoine, puis la banque. J'étais carriériste.",
+      "mot_cle": "carriériste"
+    },
+    {
+      "texte": "Puis j'ai annoncé ma grossesse. La carriériste est devenue maman.",
+      "mot_cle": "maman"
+    },
+    {
+      "texte": "Au retour de congé maternité, [ce que tu as ressenti ce jour-là].",
+      "mot_cle": "retour"
+    },
+    {
+      "texte": "Puis un jour, j'ai voulu autre chose. [Le déclic, en quelques mots.]",
+      "mot_cle": "autre chose"
+    },
+    {
+      "texte": "Aujourd'hui, j'ai 38 ans, trois filles, et un rôle de plus : [ton rôle].",
+      "mot_cle": "rôle"
+    },
+    {
+      "texte": "Et toi, quelle version de toi te manque ?",
+      "mot_cle": "version",
+      "soleil": true,
+      "sous_texte": "Envoie-le à celle qui a besoin de l'entendre."
+    }
+  ]
+}
