@@ -1,0 +1,48 @@
+{
+  "pseudo": "@version_manue",
+  "numeroter": true,
+  "fond": "sauge",
+  "slides": [
+    {
+      "rubrique": "Bienvenue",
+      "photo": "photos/bras-ouverts.jpg",
+      "photo_cadrage": "center 35%",
+      "texte": "Ici, on parle de toi.\nPas seulement de la maman.",
+      "mot_cle": "toi"
+    },
+    {
+      "texte": "De la culpabilité qui s'invite partout, même quand tu prends une heure pour toi.",
+      "mot_cle": "culpabilité"
+    },
+    {
+      "texte": "De l'envie d'autre chose, même quand tout va « bien ».",
+      "mot_cle": "autre chose"
+    },
+    {
+      "texte": "De comment remettre du toi dans ta vie, sans tout quitter.",
+      "mot_cle": "sans tout quitter",
+      "fond": "beurre"
+    },
+    {
+      "photo": "photos/lever-soleil.jpg",
+      "photo_forme": "ronde",
+      "texte": "Des coulisses : ma vie dans l'Aude et mes balades au lever du soleil.",
+      "mot_cle": "lever du soleil"
+    },
+    {
+      "texte": "Des questions qui font creuser.\nPas de leçons.",
+      "mot_cle": "creuser"
+    },
+    {
+      "texte": "Chaque semaine : une réflexion, une vidéo, des coulisses. Et des stories presque tous les jours.",
+      "mot_cle": "Chaque semaine"
+    },
+    {
+      "fond": "soleil",
+      "soleil": true,
+      "texte": "Si tu te reconnais, reste.\nEt dis-moi : de quoi as-tu besoin ici ?",
+      "mot_cle": "reste",
+      "sous_texte": "Et toi, quelle version de toi te manque ?"
+    }
+  ]
+}

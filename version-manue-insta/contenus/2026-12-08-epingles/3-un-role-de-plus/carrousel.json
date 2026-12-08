@@ -1,0 +1,49 @@
+{
+  "pseudo": "@version_manue",
+  "numeroter": true,
+  "fond": "lilas",
+  "slides": [
+    {
+      "rubrique": "Je pense",
+      "photo": "photos/profil-coucher.jpg",
+      "photo_cadrage": "10% center",
+      "texte": "Devenir maman, c'est un rôle de plus.\nPas une version de moi en moins.",
+      "mot_cle": "un rôle de plus"
+    },
+    {
+      "texte": "On s'adapte. Aux horaires, au travail, aux besoins de chacun.",
+      "mot_cle": "s'adapte"
+    },
+    {
+      "texte": "Et à force de s'adapter, on finit par se perdre un peu.",
+      "mot_cle": "se perdre"
+    },
+    {
+      "texte": "Le problème, ce n'est pas d'être maman. C'est d'avoir rangé tout le reste dans un tiroir.",
+      "mot_cle": "rangé",
+      "fond": "rose"
+    },
+    {
+      "texte": "Remettre du toi dans ta vie, ça ne veut pas dire tout quitter.",
+      "mot_cle": "tout quitter"
+    },
+    {
+      "texte": "Ça commence par une question :\nde quoi j'ai besoin, moi ?",
+      "mot_cle": "besoin"
+    },
+    {
+      "photo": "photos/pins-aube.jpg",
+      "photo_forme": "ronde",
+      "texte": "Puis un petit pas. Un seul.\nCette semaine.",
+      "mot_cle": "petit pas",
+      "sous_texte": "[Ton petit pas à toi, en exemple.]"
+    },
+    {
+      "fond": "soleil",
+      "soleil": true,
+      "texte": "Et toi, quelle version de toi te manque ?",
+      "mot_cle": "version",
+      "sous_texte": "Enregistre-le pour le jour où tu l'oublies."
+    }
+  ]
+}

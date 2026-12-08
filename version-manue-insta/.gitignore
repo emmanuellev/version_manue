@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+
+# Mes photos et les images générées restent hors de git
+contenus/**/photos/
+contenus/**/*.png
