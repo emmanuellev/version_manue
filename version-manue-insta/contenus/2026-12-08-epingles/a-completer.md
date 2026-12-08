@@ -4,7 +4,6 @@
 - Slide 3 : [Ce que tu as ressenti à la grossesse, en une phrase.]
 - Slide 4 : [Ce que tu as ressenti le jour du retour de congé maternité.]
 - Slide 6 : [Le déclic, en quelques mots.]
-- Slide 7 : [ton rôle] (le nom de ce que tu fais en plus, sans nommer d'employeur ni de client).
 - Légende : [ce que tu aimais dans ton travail à la banque], [le déclic en 2 ou 3 phrases].
 - À vérifier : la phrase « Attends, ça va rentrer dans l'ordre » vient de ton exemple. Si c'était une autre formule, remplace-la.
 
