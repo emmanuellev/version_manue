@@ -196,6 +196,7 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 6px;
 <section class="view" id="v-veille"><div class="band"><div class="wrap">
   <div class="head"><div><h1>Ta veille</h1><p class="sub">Chaque dimanche à 18 h 47, l'IA analyse Instagram et ta niche, puis prépare ta semaine.</p></div>
     <div class="row"><select id="vSel" aria-label="Choisir une semaine"></select><button class="ghost small" id="fireBtn" hidden>Relancer une veille maintenant</button></div></div>
+  <div id="vConc"></div>
   <div id="vBody"><p class="notice">Ta première veille arrive très bientôt.</p></div>
 </div></div></section>
 
@@ -514,7 +515,7 @@ async function copy(t){ try{ await navigator.clipboard.writeText(t); toast('Copi
 const mondayOf = d => { const x = new Date(d); const k = (x.getDay()+6)%7; x.setDate(x.getDate()-k); return x; };
 
 // ---------------- État ----------------
-const S = { veilles:[], posts:{}, notes:[], stats:[], profil:{}, vSel:null, db:null, sample:null, mcp:null, dict:null, dl:null };
+const S = { conc:null, veilles:[], posts:{}, notes:[], stats:[], profil:{}, vSel:null, db:null, sample:null, mcp:null, dict:null, dl:null };
 let busyMode = ls.get('qg-busy', false);
 
 // ---------------- Rendu : boussole (fixe) ----------------
@@ -679,7 +680,18 @@ $('#hookBtn').onclick = async () => {
 };
 
 // ---------------- Veille ----------------
+function renderConc(){
+  const c = S.conc; if (!c) { $('#vConc').innerHTML = ''; return; }
+  const url = u => /^https:\/\//.test(u||'') ? esc(u) : '#';
+  $('#vConc').innerHTML = `<div class="card sun" style="margin-bottom:18px"><h2>Ta veille concurrentielle du ${esc(frDate(c.id))}</h2><p>${esc(c.resume||'')}</p>
+    ${c.alerte ? `<p class="notice small">${esc(c.alerte)}</p>` : ''}
+    <div class="grid3" style="margin-top:12px">${(c.comptes||[]).map(a => `<div class="card"><h3>${esc(a.nom)}</h3><p class="small muted">${esc(a.compte||'')}${a.taille ? ' · '+esc(a.taille) : ''}${a.verifie===false ? ' · <b>à vérifier</b>' : ''}</p>
+      <p class="small"><b>Ce qu'il fait :</b> ${esc(a.quoi)}</p><p class="small"><b>Ce qui marche :</b> ${esc(a.marche)}</p><p class="small"><b>Ce que tu en retiens :</b> ${esc(a.retiens)}</p><p class="small"><b>Ta différence :</b> ${esc(a.difference)}</p></div>`).join('')}</div>
+    <h3 style="margin-top:18px">Les places libres pour toi</h3>${(c.opportunites||[]).map(o => `<p class="small"><span class="pill">${esc(o.titre)}</span>${esc(o.texte)}</p>`).join('')}
+    <details class="small" style="margin-top:8px"><summary>Sources</summary>${(c.sources||[]).map(x => `<p style="margin:4px 0"><a href="${url(x.url)}" target="_blank" rel="noopener">${esc(x.titre)}</a></p>`).join('')}</details></div>`;
+}
 function renderVeille(){
+  renderConc();
   $('#vSel').innerHTML = S.veilles.map(v => `<option value="${esc(v.id)}">Veille du ${esc(frDate(v.id))}</option>`).join('');
   const v = S.veilles.find(x => x.id === S.vSel) || latest();
   if (!v) return;
@@ -1024,6 +1036,7 @@ route(); renderProfil(); renderWeek(); renderNotes(); renderStats(); wireMics();
   const slow = setTimeout(() => toast('Tes données mettent du temps à arriver…'), 10000);
   const done = () => clearTimeout(slow);
   db.collection('veille').orderBy('id','desc').limit(20).onSnapshot(s => { done(); S.veilles = s.docs.map(d => ({...d.data(), id: d.data().id || d.id})); renderWeek(); renderVeille(); if (!S.veilles.length) $('#vBody').innerHTML = '<p class="notice">Ta première veille arrive dimanche à 18 h 47.</p>'; }, done);
+  db.collection('concurrents').orderBy('id','desc').limit(1).onSnapshot(s => { S.conc = s.docs[0] ? {...s.docs[0].data(), id: s.docs[0].data().id || s.docs[0].id} : null; renderConc(); }, () => {});
   db.collection('posts').onSnapshot(s => { S.posts = Object.fromEntries(s.docs.map(d => [d.id, d.data()])); renderWeek(); renderVeille(); }, () => {});
   db.collection('notes').orderBy('cree','desc').limit(300).onSnapshot(s => { S.notes = s.docs.map(d => ({...d.data(), id: d.id})); renderNotes(); }, () => {});
   db.collection('stats').onSnapshot(s => { S.stats = s.docs.map(d => ({...d.data(), id: d.id})).sort((a,b) => b.id.localeCompare(a.id)); renderStats(); }, () => {});
