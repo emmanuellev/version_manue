@@ -5,6 +5,8 @@ description: Fait grandir l'attachement de la communauté @version_manue — sto
 
 # Communauté et attachement
 
+> **Avant de commencer :** lis `references/strategie-instagram-version-manue.md` et `references/charte/charte-version-manue.md`.
+
 Relis `references/attachement.md` avant tout.
 
 ## Stories de la semaine

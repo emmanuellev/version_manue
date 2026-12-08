@@ -59,7 +59,7 @@ Les jours, les heures et le mix évoluent selon `references/ce-qui-marche.md`.
   - `communaute` : stories interactives, réponses aux commentaires et aux DM, rituels.
   - `veille` : analyser des comptes qui marchent et mettre à jour les références.
   - `bilan` : analyser mes statistiques et en tirer les leçons.
-- Avant de rédiger, relis `references/ce-qui-marche.md`, `references/accroches.md` et le dernier fichier de `journal/`.
+- **Avant chaque création (post, carrousel, reel, story, légende), lis d'abord `references/strategie-instagram-version-manue.md` et `references/charte/charte-version-manue.md`.** Puis relis `references/ce-qui-marche.md`, `references/accroches.md` et le dernier fichier de `journal/`.
 - Range tout ce que tu produis dans `contenus/AAAA-MM-JJ-sujet/`.
 - Propose toujours 3 accroches au choix. Ne valide pas trop vite mes idées : si une accroche est faible, dis-le et propose mieux.
 - Quand je te corrige (ton, style, erreur), mets à jour ce fichier ou la compétence concernée pour que je n'aie pas à le répéter.

@@ -5,6 +5,8 @@ description: Écrit et génère un carrousel Instagram @version_manue (texte sli
 
 # Carrousel
 
+> **Avant de commencer :** lis `references/strategie-instagram-version-manue.md` et `references/charte/charte-version-manue.md`.
+
 ## 1. Choisir la structure
 Choisis la plus adaptée au sujet :
 - **Je pense** : une prise de position en 5 à 8 slides, une phrase par slide.
