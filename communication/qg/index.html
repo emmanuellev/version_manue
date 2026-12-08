@@ -11,14 +11,14 @@
 /* VOICE everyday, solaire : l'agenda d'une créatrice qui a enfin un système
    IDEA un planner papier de la semaine, posé sur une table au soleil
    PICTURE la semaine en 7 colonnes, chaque post comme une carte à cocher
-   COLOUR soleil #F2B84B dominant, terracotta #C8643B accent, sauge #CFE0C3 support (ta marque)
+   COLOUR charte version_manue : soleil #E8B464 signature, vieux rose #955A59, chocolat #6C392D, crème #F6F3EF, pastels
    TYPE Fraunces (titres) + Nunito (texte), celles de version_manue
    LAYOUT titre + jauge 5000 en haut, semaine pleine largeur ; sur téléphone la semaine défile de côté */
 :root{color-scheme:light dark;
---bg:light-dark(#FFF8EE,#1C130F);--paper:light-dark(#FFFDF9,#2A1D17);--ink:light-dark(#3E2418,#F7E9DC);--soft:light-dark(#8C6A58,#C9AE9C);
---sun:#F2B84B;--sunbg:light-dark(#FCE3A6,#4A3517);--terra:light-dark(#C8643B,#E98A5E);--deep:light-dark(#8A3E22,#F4B08C);
---sage:light-dark(#CFE0C3,#2F3D2A);--rose:light-dark(#F8D3C0,#4A2A20);--sky:light-dark(#CFE3EA,#22343B);--lilac:light-dark(#E3D5EA,#3A2E42);
---line:light-dark(#EBD9C6,#4A372C)}
+--bg:light-dark(#F6F3EF,#1F1513);--paper:light-dark(#FCFAF7,#2C1E1B);--ink:light-dark(#6C392D,#F6E7DD);--soft:light-dark(#7A5A4F,#D5AF98);
+--sun:#E8B464;--sunbg:light-dark(#F5EBB5,#4A3820);--terra:light-dark(#955A59,#E2A6A4);--deep:light-dark(#6C392D,#F6D2C4);
+--sage:light-dark(#D5E4CF,#2F3D2A);--rose:light-dark(#F6D2C4,#4A2A26);--sky:light-dark(#CFDFE8,#22343B);--lilac:light-dark(#E8CFE6,#3A2E42);
+--line:light-dark(#EBD9C9,#4A3630)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -30,7 +30,7 @@ p{margin:0 0 .7em}a{color:var(--terra)}
 .brand{display:flex;align-items:center;gap:8px;font-family:Fraunces,serif;font-weight:700;color:var(--deep);font-size:19px}
 nav{display:flex;gap:4px;overflow-x:auto;flex:1;justify-content:flex-end}
 nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 13px;border-radius:999px;font-size:15px}
-nav a[aria-current=page]{background:var(--terra);color:#fff}
+nav a[aria-current=page]{background:var(--terra);color:#F6F3EF}
 .band{padding:clamp(22px,3.4vw,48px) max(4vw,16px)}
 .sunband{background:var(--sunbg)}
 .wrap{max-width:1240px;margin:0 auto}
@@ -58,7 +58,7 @@ nav a[aria-current=page]{background:var(--terra);color:#fff}
 .check{list-style:none;padding:0;margin:0}.check li{display:flex;gap:10px;align-items:flex-start;padding:7px 0}
 input[type=range]{accent-color:var(--terra);padding:0;border:0;background:transparent}
 .check input{width:22px;height:22px;accent-color:var(--terra);flex:none;margin-top:1px}
-button,.btn{font:inherit;font-weight:800;border:0;border-radius:999px;padding:11px 18px;min-height:44px;cursor:pointer;background:var(--terra);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+button,.btn{font:inherit;font-weight:800;border:0;border-radius:999px;padding:11px 18px;min-height:44px;cursor:pointer;background:var(--terra);color:#F6F3EF;text-decoration:none;display:inline-flex;align-items:center;gap:8px;justify-content:center}
 button.ghost,.btn.ghost{background:transparent;color:var(--deep);border:2px solid var(--line)}
 button.small{min-height:36px;padding:6px 13px;font-size:14px}
 button:disabled{opacity:.5;cursor:wait}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
@@ -96,11 +96,11 @@ svg text{paint-order:stroke;stroke:var(--paper);stroke-width:4px;font:13px Nunit
 .ck{display:flex;gap:8px;align-items:center;font-weight:700;margin-top:10px}.ck input{width:20px;height:20px;accent-color:var(--terra)}
 .mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px;margin-top:18px}
 .mcard{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
-.mthumb{width:100%;aspect-ratio:9/16;object-fit:cover;object-position:top;display:block;max-height:300px;background:#F6F3EF}
+.mthumb{width:100%;aspect-ratio:9/16;object-fit:cover;object-position:top;display:block;max-height:300px;background:#EBD9C9}
 .mthumb.carrousel,.mthumb.photo{aspect-ratio:4/5}
 .mbody{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}.mbody h3{margin:4px 0 0}.mbody p{margin:0}.mbody button{margin-top:auto;align-self:flex-start}
 .mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
-.mcv{width:100%;max-width:360px;aspect-ratio:9/16;height:auto;border-radius:16px;box-shadow:0 6px 24px rgba(60,30,10,.15);display:block;margin:0 auto;background:#F6F3EF}
+.mcv{width:100%;max-width:360px;aspect-ratio:9/16;height:auto;border-radius:16px;box-shadow:0 6px 24px rgba(60,30,10,.15);display:block;margin:0 auto;background:#EBD9C9}
 .slot{padding:4px 0 10px;border-bottom:1px dashed var(--line)}
 @media(max-width:760px){.mgrid{grid-template-columns:1fr}.mgrid .card[style*=sticky]{position:static!important}}
 .view{display:none}.view.on{display:block}
@@ -113,7 +113,7 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 6px;
 </head>
 <body>
 <div class="top">
-  <div class="brand"><svg width="30" height="30" viewBox="0 0 200 200" aria-hidden="true"><g stroke="#C8643B" stroke-width="12" stroke-linecap="round"><line x1="100" y1="12" x2="100" y2="38"/><line x1="100" y1="162" x2="100" y2="188"/><line x1="12" y1="100" x2="38" y2="100"/><line x1="162" y1="100" x2="188" y2="100"/><line x1="38" y1="38" x2="56" y2="56"/><line x1="144" y1="144" x2="162" y2="162"/><line x1="38" y1="162" x2="56" y2="144"/><line x1="144" y1="56" x2="162" y2="38"/></g><circle cx="100" cy="100" r="44" fill="#F2B84B"/></svg>Le QG de Manue</div>
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 200 200" aria-hidden="true"><g stroke="#E8B464" stroke-width="12" stroke-linecap="round"><line x1="100" y1="12" x2="100" y2="38"/><line x1="100" y1="162" x2="100" y2="188"/><line x1="12" y1="100" x2="38" y2="100"/><line x1="162" y1="100" x2="188" y2="100"/><line x1="38" y1="38" x2="56" y2="56"/><line x1="144" y1="144" x2="162" y2="162"/><line x1="38" y1="162" x2="56" y2="144"/><line x1="144" y1="56" x2="162" y2="38"/></g><circle cx="100" cy="100" r="44" fill="#F2B84B"/></svg>Le QG de Manue</div>
   <nav aria-label="Sections">
     <a href="#bord">Tableau de bord</a><a href="#semaine">Ma semaine</a><a href="#atelier">Atelier</a><a href="#studio">Carrousels</a><a href="#veille">Veille</a><a href="#communaute">Communauté</a><a href="#boussole">Boussole</a><a href="#progres">Progrès</a><a href="#prompts">Prompts</a>
   </nav>
@@ -258,10 +258,10 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 6px;
       <label class="l" for="cSujet">Pas encore les mots ? Donne un sujet, l'IA écrit les slides</label>
       <div class="row"><input id="cSujet" placeholder="ex. la phrase qu'on m'a répétée quand j'ai voulu changer" style="flex:1 1 220px"><button id="cAi">Écrire</button></div>
       <label class="l" for="cText">Tes slides</label>
-      <p class="small muted" style="margin:0 0 6px">Une ligne = une slide. Tu veux plusieurs lignes dans une même slide ? Sépare alors tes slides par une ligne vide. Entoure un mot d'*étoiles* pour le mettre en terracotta.</p>
+      <p class="small muted" style="margin:0 0 6px">Une ligne = une slide. Tu veux plusieurs lignes dans une même slide ? Sépare alors tes slides par une ligne vide. Entoure un mot d'*étoiles* pour le surligner en jaune soleil.</p>
       <div class="mic"><textarea id="cText" style="min-height:250px"></textarea><button class="small mic-btn" data-target="cText" hidden>Dicter</button></div>
       <div class="opts">
-        <div><label class="l" for="cFond">Fond</label><select id="cFond"><option value="papier">Papier blanc cassé</option><option value="creme">Papier crème</option><option value="sable">Papier sable</option><option value="terra">Terracotta</option></select></div>
+        <div><label class="l" for="cFond">Fond</label><select id="cFond"><option value="creme">Crème</option><option value="peche">Pêche</option><option value="rose">Rose poudré</option><option value="sauge">Sauge</option><option value="lilas">Lilas</option><option value="beurre">Beurre</option><option value="ciel">Ciel</option><option value="soleil">Soleil</option></select></div>
         <div><label class="l" for="cPol">Écriture</label><select id="cPol"><option value="Cormorant Garamond">Élégante (Cormorant)</option><option value="Playfair Display">Magazine (Playfair)</option></select></div>
       </div>
       <label class="ck"><input type="checkbox" id="cSun" checked>Petit soleil sur la première et la dernière</label>
@@ -347,7 +347,7 @@ Propose-moi 6 séries récurrentes, chacune avec :
 Ensuite, dis-moi lesquelles garder si je n'ai que 2 h 30 par semaine, et quels 3 posts épingler en haut de mon profil (mon histoire, ma promesse, ma preuve).`},
  {cat:'Formats signature', t:"Ton personnage cartoon : la « Manue » animée", q:"Ta mascotte : elle vit les scènes de ta cible. Claude écrit la fiche et les scènes ; les images se génèrent dans ton outil d'images (ex. ChatGPT, Gemini), à partir d'une photo de toi.", p:`Je veux créer un personnage cartoon récurrent qui me représente, pour une série Instagram. Il doit rester identique d'une image à l'autre.
 
-1. Écris la FICHE PERSONNAGE à réutiliser dans chaque demande d'image : style (animation 3D type film familial, expressive, lumière douce), visage, cheveux, tenue signature, accessoire récurrent [ex. une tasse avec un soleil], palette de ma marque (crème, terracotta, jaune soleil).
+1. Écris la FICHE PERSONNAGE à réutiliser dans chaque demande d'image : style (animation 3D type film familial, expressive, lumière douce), visage, cheveux, tenue signature, accessoire récurrent [ex. une tasse avec un soleil], palette de ma charte (jaune soleil, vieux rose, rose poudré, pêche, sauge, crème, chocolat ; jamais de noir ni de blanc pur).
 2. Écris 10 SCÈNES de vie de ma cible, chacune avec : le décor, l'émotion, l'action, et le texte à l'écran (5 mots maximum, façon « C'est trop moi… »). Exemples d'univers : 6 h 45 le doudou d'une main et les mails de l'autre ; le dîner de famille où on me dit « attends, ça va rentrer dans l'ordre » ; le samedi matin où je crée pendant que la maison dort ; la réunion où je pense à la crèche.
 3. Pour chaque scène, le prompt d'image prêt à coller (fiche personnage + scène), au format vertical 9:16.
 4. Pour 3 scènes, un mini-script de reel de 15 secondes (3 plans, une phrase à l'écran par plan, un son d'ambiance suggéré).`},
@@ -372,7 +372,7 @@ Interdit : chiffres de revenus, promesses, transformation miracle. On montre un 
  {cat:'Formats signature', t:"Le versus : « Même situation, deux versions »", q:"Deux colonnes, un contraste qui se comprend en une seconde. Très partagé en message privé.", p:`Crée 8 idées de visuels « versus » pour ma cible, sur le modèle « Même situation, deux versions » (deux cartes côte à côte, la différence saute aux yeux).
 Exemples d'angles : « Ma to-do de maman qui s'épuise vs ma to-do de maman qui choisit », « Ce qu'on attend d'une maman vs ce que je décide », « Mon dimanche soir d'avant vs maintenant », « Demander de l'aide à l'IA comme tout le monde vs comme une maman organisée ».
 Pour chacun : le titre, le contenu des deux cartes (court), la chute en une ligne, et la légende.
-Ensuite, crée le visuel du meilleur en 1080 × 1350 aux couleurs de ma marque (crème #FFF6EC, terracotta #C8643B, soleil #F2B84B, titres en Fraunces).`},
+Ensuite, crée le visuel du meilleur en 1080 × 1350 aux couleurs de ma charte (fond crème #F6F3EF, texte chocolat #6C392D, mots clés surlignés en soleil #E8B464, rubriques en pastille vieux rose #955A59, fonds pastel, titres en Cormorant Garamond italique, textes en Nunito Sans).`},
  {cat:'Formats signature', t:"Détourner une tendance avec ton mot à toi", q:"Reprendre un format viral connu (bulletin météo, carte, interview, POV) et y mettre ton univers.", p:`Voici une tendance ou un mème qui tourne en ce moment : [décris-la ou colle le lien/la capture]
 
 Adapte-la à mon univers sans copier la vidéo d'origine :
@@ -463,7 +463,7 @@ Garde mes mots quand ils sont forts. Mets entre [crochets] ce qui manque.`},
 4. Dernière slide : une question à la communauté + « Enregistre-le pour… » ou « Envoie-le à… ».
 5. La légende complète.
 
-Ensuite, crée les slides en visuel (format 1080 × 1350, une slide par écran) aux couleurs de ma marque : fond crème #FFF6EC, titres terracotta #8A3E22 en police Fraunces, texte en Nunito, touches de jaune soleil #F2B84B, et mon pseudo @version_manue en bas de chaque slide.`},
+Ensuite, crée les slides en visuel (format 1080 × 1350, une slide par écran) aux couleurs de ma charte : fond crème #F6F3EF ou pastel (pêche #F6D2C4, sauge #D5E4CF, beurre #F5EBB5, lilas #E8CFE6), texte chocolat #6C392D en Cormorant Garamond italique, un ou deux mots clés surlignés en soleil #E8B464 (coins arrondis), rubriques en pastille vieux rose #955A59, formes douces rose poudré en arrière-plan, et mon pseudo @version_manue en vieux rose en bas de chaque slide.`},
  {cat:'Créer', t:"1 idée, 6 contenus", q:"Quand un post a bien marché : tu le recycles.", p:`Voici un contenu qui a bien marché chez moi :
 [colle la légende ou le script]
 
@@ -824,34 +824,42 @@ function syncMics(){ document.querySelectorAll('.mic-btn').forEach(b => { const 
 
 // ---------------- Studio carrousels ----------------
 const CFONDS = {
-  papier:{bg:'#F4EFE6', ink:'#2A211C', acc:'#C8643B', soft:'#9A8576', grain:.07},
-  creme:{bg:'#FFF3E3', ink:'#3A2418', acc:'#C8643B', soft:'#A0806A', grain:.06},
-  sable:{bg:'#EADBC6', ink:'#2E2018', acc:'#9C4524', soft:'#8A6F5C', grain:.08},
-  terra:{bg:'#B95A34', ink:'#FFF6EC', acc:'#F6C45F', soft:'#F3D2BE', grain:.09}
+  // couleurs de la charte : texte chocolat, mot clé surligné en soleil (vieux rose sur fond soleil), pseudo vieux rose
+  creme:{bg:'#F6F3EF', b1:'#EEC7C4', b2:'#F5EBB5'},
+  peche:{bg:'#F6D2C4', b1:'#EEC7C4', b2:'#F5EBB5'},
+  rose:{bg:'#EEC7C4', b1:'#F6D2C4', b2:'#E8B464'},
+  sauge:{bg:'#D5E4CF', b1:'#F5EBB5', b2:'#EBD9C9'},
+  lilas:{bg:'#E8CFE6', b1:'#EEC7C4', b2:'#F6F3EF'},
+  beurre:{bg:'#F5EBB5', b1:'#E8B464', b2:'#D5E4CF'},
+  ciel:{bg:'#CFDFE8', b1:'#F6F3EF', b2:'#F5EBB5'},
+  soleil:{bg:'#E8B464', b1:'#F5EBB5', b2:'#EEC7C4'}
 };
 const CW = 1080, CH = 1350;
 const texCache = {};
 function rng(seed){ return () => { seed = (seed*1664525 + 1013904223) >>> 0; return seed/4294967296; }; }
 function paper(fond){
   if (texCache[fond]) return texCache[fond];
-  const f = CFONDS[fond], c = document.createElement('canvas'); c.width = CW; c.height = CH;
+  const f = cfond(fond), c = document.createElement('canvas'); c.width = CW; c.height = CH;
   const g = c.getContext('2d'), r = rng(fond.length*7919+11);
   g.fillStyle = f.bg; g.fillRect(0,0,CW,CH);
+  // formes douces de la charte
+  g.fillStyle = f.b1; g.beginPath(); g.moveTo(-60,-40); g.bezierCurveTo(220,-90,470,40,430,260); g.bezierCurveTo(395,450,170,470,40,420); g.bezierCurveTo(-90,370,-160,10,-60,-40); g.fill();
+  g.fillStyle = f.b2; g.beginPath(); g.moveTo(1150,1010); g.bezierCurveTo(1010,930,800,990,790,1130); g.bezierCurveTo(780,1270,930,1400,1060,1390); g.bezierCurveTo(1190,1380,1260,1080,1150,1010); g.fill();
   // nuages doux (fibres de la pâte)
   for (let i=0;i<120;i++){ const x=r()*CW, y=r()*CH, rad=60+r()*200, light=r()>.45;
-    const gr = g.createRadialGradient(x,y,0,x,y,rad); gr.addColorStop(0, light?'rgba(255,255,255,.035)':'rgba(90,60,30,.018)'); gr.addColorStop(1,'rgba(0,0,0,0)');
+    const gr = g.createRadialGradient(x,y,0,x,y,rad); gr.addColorStop(0, light?'rgba(255,255,255,.03)':'rgba(108,57,45,.008)'); gr.addColorStop(1,'rgba(0,0,0,0)');
     g.fillStyle = gr; g.fillRect(x-rad,y-rad,rad*2,rad*2); }
   // grain
   const n = document.createElement('canvas'); n.width = n.height = 270; const ng = n.getContext('2d'), id = ng.createImageData(270,270);
-  for (let i=0;i<id.data.length;i+=4){ const v = r()*255; id.data[i]=id.data[i+1]=id.data[i+2]=v; id.data[i+3]=255*f.grain*(.4+r()*.6); }
+  for (let i=0;i<id.data.length;i+=4){ const v = r()*255; id.data[i]=id.data[i+1]=id.data[i+2]=v; id.data[i+3]=255*.05*(.4+r()*.6); }
   ng.putImageData(id,0,0); g.fillStyle = g.createPattern(n,'repeat'); g.globalCompositeOperation = 'overlay'; g.fillRect(0,0,CW,CH); g.globalCompositeOperation = 'source-over';
   // fibres
   g.lineWidth = 1;
-  for (let i=0;i<420;i++){ const x=r()*CW, y=r()*CH, a=r()*Math.PI*2, l=6+r()*22;
-    g.strokeStyle = r()>.5 ? 'rgba(255,255,255,.12)' : 'rgba(80,50,25,.07)';
+  for (let i=0;i<160;i++){ const x=r()*CW, y=r()*CH, a=r()*Math.PI*2, l=6+r()*22;
+    g.strokeStyle = r()>.5 ? 'rgba(255,255,255,.10)' : 'rgba(108,57,45,.04)';
     g.beginPath(); g.moveTo(x,y); g.quadraticCurveTo(x+Math.cos(a+.6)*l/2, y+Math.sin(a+.6)*l/2, x+Math.cos(a)*l, y+Math.sin(a)*l); g.stroke(); }
   // vignette
-  const v = g.createRadialGradient(CW/2,CH/2,CH*.35,CW/2,CH/2,CH*.78); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(60,35,15,.13)');
+  const v = g.createRadialGradient(CW/2,CH/2,CH*.35,CW/2,CH/2,CH*.78); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(108,57,45,.07)');
   g.fillStyle = v; g.fillRect(0,0,CW,CH);
   return texCache[fond] = c;
 }
@@ -890,8 +898,11 @@ function drawSun(g, x, y, s, col){
   for (let i=0;i<8;i++){ const a = i*Math.PI/4; g.beginPath(); g.moveTo(Math.cos(a)*s*.62, Math.sin(a)*s*.62); g.lineTo(Math.cos(a)*s*.92, Math.sin(a)*s*.92); g.stroke(); }
   g.fillStyle = col; g.beginPath(); g.arc(0,0,s*.4,0,Math.PI*2); g.fill(); g.restore();
 }
+const CINK = '#6C392D', CSOFT = '#7A5A4F', CSOLEIL = '#E8B464', CVROSE = '#955A59', CCREME = '#F6F3EF';
+function cfond(k){ return CFONDS[k] || CFONDS.creme; }
 function drawSlide(txt, i, n, o){
-  const f = CFONDS[o.fond], c = document.createElement('canvas'); c.width = CW; c.height = CH;
+  if (!CFONDS[o.fond]) o.fond = 'creme';
+  const f = cfond(o.fond), surSoleil = o.fond === 'soleil', hl = surSoleil ? CVROSE : CSOLEIL, hlInk = surSoleil ? CCREME : CINK, c = document.createElement('canvas'); c.width = CW; c.height = CH;
   const g = c.getContext('2d'); g.drawImage(paper(o.fond),0,0);
   const ws = words(txt), maxW = 820, maxH = 760;
   let size = 112, L;
@@ -900,15 +911,19 @@ function drawSlide(txt, i, n, o){
   g.textBaseline = 'alphabetic';
   L.lines.forEach((line, k) => {
     const w = line.reduce((a,t,j) => a + t.width + (j?L.sp:0), 0); let x = CW/2 - w/2; const y = top + k*lh + size*.95;
-    line.forEach(t => { t.segs.forEach(z => { g.fillStyle = z.acc ? f.acc : f.ink; g.fillText(z.t, x, y); x += z.w; }); x += L.sp; });
+    line.forEach((t, j) => { t.segs.forEach((z, zi) => {
+      if (z.acc){ // surlignage soleil, coins arrondis ; prolongé sur l'espace si le mot suivant est aussi surligné
+        const suiv = zi === t.segs.length-1 && line[j+1] && line[j+1].segs[0].acc, pad = size*.1;
+        g.fillStyle = hl; g.beginPath(); g.roundRect(x-pad, y-size*.8, z.w+2*pad+(suiv?L.sp-2*pad:0), size*1.02, size*.18); g.fill(); }
+      g.fillStyle = z.acc ? hlInk : CINK; g.fillText(z.t, x, y); x += z.w; }); x += L.sp; });
   });
-  g.font = '800 30px Nunito, sans-serif'; g.fillStyle = f.acc; g.textAlign = 'center';
+  g.font = '800 30px Nunito, sans-serif'; g.fillStyle = surSoleil ? CINK : CVROSE; g.textAlign = 'center';
   if ('letterSpacing' in g) g.letterSpacing = '2px';
   g.fillText('@version_manue', CW/2, CH-82);
   if ('letterSpacing' in g) g.letterSpacing = '0px';
-  if (o.num && n > 1){ g.font = '700 26px Nunito, sans-serif'; g.fillStyle = f.soft; g.textAlign = 'right'; g.fillText(`${i+1} / ${n}`, CW-70, 92); }
-  if (o.sun && (i === 0 || i === n-1)) drawSun(g, CW/2, 150, 46, o.fond==='terra' ? f.acc : '#E9A93A');
-  if (o.swipe && i === 0 && n > 1){ g.font = 'italic 500 34px "'+o.font+'", serif'; g.fillStyle = f.soft; g.textAlign = 'right'; g.fillText('glisse →', CW-70, CH-82); }
+  if (o.num && n > 1){ g.font = '700 26px Nunito, sans-serif'; g.fillStyle = CSOFT; g.textAlign = 'right'; g.fillText(`${i+1} / ${n}`, CW-70, 92); }
+  if (o.sun && (i === 0 || i === n-1)) drawSun(g, CW/2, 150, 46, surSoleil ? CVROSE : CSOLEIL);
+  if (o.swipe && i === 0 && n > 1){ g.font = 'italic 500 34px "'+o.font+'", serif'; g.fillStyle = CSOFT; g.textAlign = 'right'; g.fillText('glisse →', CW-70, CH-82); }
   g.textAlign = 'left';
   return c;
 }
@@ -998,7 +1013,7 @@ function toStudio(x){
 }
 { const t = ls.get('qg-studio', ''); const o = ls.get('qg-studio-o', null);
   $('#cText').value = t || "« Attends, ça va rentrer dans l'ordre. »\nJe n'ai pas *attendu*.\nJ'étais sûre d'être carriériste.\nPuis je suis devenue *maman*.\nUn rôle de plus. Pas une version de moins.\nEt toi, quelle *version* de toi attend son tour ?\nEnvoie-le à celle qui a besoin de l'entendre.";
-  if (o){ $('#cFond').value = o.fond; $('#cPol').value = o.font; $('#cSun').checked = o.sun; $('#cNum').checked = o.num; $('#cSwipe').checked = o.swipe; } }
+  if (o){ $('#cFond').value = CFONDS[o.fond] ? o.fond : 'creme'; $('#cPol').value = o.font; $('#cSun').checked = o.sun; $('#cNum').checked = o.num; $('#cSwipe').checked = o.swipe; } }
 
 // ---------------- Navigation & événements globaux ----------------
 const VIEWS = ['bord','montage','semaine','atelier','studio','veille','communaute','boussole','progres','prompts'];

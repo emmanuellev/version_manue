@@ -5,10 +5,11 @@
 (function () {
   'use strict';
   const W = 1080;
-  const C = {papier: '#F6F3EF', carte: '#FCFAF7', encre: '#1E1A17', terra: '#C8643B', doux: '#8C7E74', trait: '#E4DCD3', gris: '#E6E1DB', rose: '#EEC7C4', sauge: '#D5E4CF', beurre: '#F5EBB5', lilas: '#E8CFE6', vert: '#CFE6C8', vertTexte: '#3E7139', soleil: '#E9A93A'};
+  // Couleurs de la charte version_manue : chocolat (texte), vieux rose (titres forts, rubriques), soleil (surlignage), crème, lin, pastels
+  const C = {papier: '#F6F3EF', carte: '#EBD9C9', encre: '#6C392D', terra: '#955A59', doux: '#7A5A4F', trait: '#E3CDBC', gris: '#EBD9C9', rose: '#EEC7C4', peche: '#F6D2C4', ciel: '#CFDFE8', sauge: '#D5E4CF', beurre: '#F5EBB5', lilas: '#E8CFE6', creme: '#F6F3EF', vert: '#CFE6C8', vertTexte: '#3E7139', soleil: '#E8B464'};
   const SERIF = '"Cormorant Garamond", Georgia, serif';
   const SANS = 'Nunito, "Nunito Sans", system-ui, sans-serif';
-  const PASTELS = [C.rose, C.sauge, C.beurre, C.lilas];
+  const PASTELS = [C.rose, C.sauge, C.beurre, C.lilas, C.peche, C.ciel];
   const ORD = ['La première :', 'La deuxième :', 'La troisième :', 'La quatrième :', 'La cinquième :', 'La sixième :'];
 
   // ---------- Aides de dessin ----------
@@ -29,13 +30,13 @@
   function papier(g, t = 0) {
     const H = g.canvas.height; g.fillStyle = C.papier; g.fillRect(0, 0, W, H);
     const hx = 540 + Math.sin(t * 0.35) * 260, hy = H * 0.45 + Math.cos(t * 0.27) * H * 0.18;
-    let gr = g.createRadialGradient(hx, hy, 0, hx, hy, 700); gr.addColorStop(0, 'rgba(236,196,182,.5)'); gr.addColorStop(0.45, 'rgba(240,214,200,.22)'); gr.addColorStop(1, 'rgba(246,243,239,0)');
+    let gr = g.createRadialGradient(hx, hy, 0, hx, hy, 700); gr.addColorStop(0, 'rgba(238,199,196,.55)'); gr.addColorStop(0.45, 'rgba(246,210,196,.25)'); gr.addColorStop(1, 'rgba(246,243,239,0)');
     g.fillStyle = gr; g.fillRect(0, 0, W, H);
-    gr = g.createRadialGradient(W - hx, H - hy, 0, W - hx, H - hy, 420); gr.addColorStop(0, 'rgba(242,222,196,.4)'); gr.addColorStop(1, 'rgba(246,243,239,0)');
+    gr = g.createRadialGradient(W - hx, H - hy, 0, W - hx, H - hy, 420); gr.addColorStop(0, 'rgba(245,235,181,.55)'); gr.addColorStop(1, 'rgba(246,243,239,0)');
     g.fillStyle = gr; g.fillRect(0, 0, W, H);
     grain(g);
   }
-  function soleil(g, x, y, s, col = C.terra, lw = 0.07) {
+  function soleil(g, x, y, s, col = C.soleil, lw = 0.07) {
     g.save(); g.translate(x, y); g.strokeStyle = col; g.lineWidth = s * lw * 2; g.lineCap = 'round';
     g.beginPath(); g.arc(0, 0, s * 0.33, 0, Math.PI * 2); g.stroke();
     for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; g.beginPath(); g.moveTo(Math.cos(a) * s * 0.58, Math.sin(a) * s * 0.58); g.lineTo(Math.cos(a) * s * 0.85, Math.sin(a) * s * 0.85); g.stroke(); }
@@ -52,16 +53,16 @@
   }
   function progres(g, y, n, rempli) {
     const w = 420, gap = 10, sw = (w - gap * (n - 1)) / n, x0 = W / 2 - w / 2;
-    for (let i = 0; i < n; i++) { rr(g, x0 + i * (sw + gap), y, sw, 5, 2.5); g.fillStyle = C.trait; g.fill(); const p = clamp(rempli - i, 0, 1); if (p > 0) { rr(g, x0 + i * (sw + gap), y, sw * p, 5, 2.5); g.fillStyle = C.terra; g.fill(); } }
+    for (let i = 0; i < n; i++) { rr(g, x0 + i * (sw + gap), y, sw, 5, 2.5); g.fillStyle = C.trait; g.fill(); const p = clamp(rempli - i, 0, 1); if (p > 0) { rr(g, x0 + i * (sw + gap), y, sw * p, 5, 2.5); g.fillStyle = C.soleil; g.fill(); } }
   }
-  function ombre(g, f) { g.save(); g.shadowColor = 'rgba(70,48,36,.12)'; g.shadowBlur = 40; g.shadowOffsetY = 14; f(); g.restore(); }
-  function carte(g, x, y, w, h, r = 24, fond = C.carte) { ombre(g, () => { rr(g, x, y, w, h, r); g.fillStyle = fond; g.fill(); }); }
+  function ombre(g, f) { g.save(); g.shadowColor = 'rgba(108,57,45,.08)'; g.shadowBlur = 36; g.shadowOffsetY = 10; f(); g.restore(); }
+  function carte(g, x, y, w, h, r = 32, fond = C.carte) { ombre(g, () => { rr(g, x, y, w, h, r); g.fillStyle = fond; g.fill(); }); }
   function pastille(g, txt, x, y, fond, taille = 22, col = C.encre, maj = true) {
     g.save(); g.font = `800 ${taille}px ${SANS}`; if ('letterSpacing' in g) g.letterSpacing = maj ? `${taille * 0.16}px` : '0px';
     const t = maj ? txt.toUpperCase() : txt, w = g.measureText(t).width + taille * 1.9, h = taille * 2;
     rr(g, x, y, w, h, h / 2); g.fillStyle = fond; g.fill(); g.fillStyle = col; g.textBaseline = 'middle'; g.fillText(t, x + taille * 0.95, y + h / 2 + 1); g.restore(); return w;
   }
-  // texte riche : *mot* en terracotta ; renvoie la hauteur utilisée
+  // texte riche : *mot* surligné en soleil (charte) ; renvoie la hauteur utilisée
   function mots(txt) {
     const out = []; let acc = false;
     String(txt || '').replace(/'/g, '’').replace(/«\s*/g, '« ').replace(/\s*([»?!:;])/g, ' $1').split('\n').forEach((ligne, li) => {
@@ -90,7 +91,12 @@
       const lw = ligne.reduce((a, m, j) => a + m.w + (j ? L.sp : 0), 0);
       let x = o.align === 'left' ? o.x : o.align === 'right' ? o.x + o.w - lw : o.x + (o.w - lw) / 2;
       const y = o.y + k * s * lh + s * 0.92;
-      ligne.forEach((m) => { m.segs.forEach((z) => { if (reste <= 0) return; const t = reste < z.t.length ? z.t.slice(0, reste) : z.t; reste -= z.t.length; g.fillStyle = z.acc ? (o.acc || C.terra) : (o.col || C.encre); g.fillText(t, x, y); x += z.w; }); reste -= 1; x += L.sp; });
+      ligne.forEach((m, j) => { m.segs.forEach((z, zi) => { if (reste <= 0) return; const t = reste < z.t.length ? z.t.slice(0, reste) : z.t; reste -= z.t.length;
+        if (z.acc && o.acc == null) { // surlignage soleil, coins arrondis, prolongé sur l'espace si le mot suivant l'est aussi
+          const tw = t === z.t ? z.w : g.measureText(t).width, suiv = t === z.t && zi === m.segs.length - 1 && ligne[j + 1] && ligne[j + 1].segs[0].acc && reste > 1, pad = s * 0.1;
+          g.fillStyle = o.surl || C.soleil; rr(g, x - pad, y - s * 0.8, tw + 2 * pad + (suiv ? L.sp - 2 * pad : 0), s * 1.02, s * 0.18); g.fill(); g.fillStyle = o.surlTexte || C.encre;
+        } else g.fillStyle = z.acc ? o.acc : (o.col || C.encre);
+        g.fillText(t, x, y); x += z.w; }); reste -= 1; x += L.sp; });
     });
     return L.lignes.length * s * lh;
   }
@@ -101,7 +107,7 @@
     g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.drawImage(src, x + (w - dw) * fx, y + (h - dh) * fy, dw, dh); g.restore(); return true;
   }
   function vide(g, x, y, w, h, label) {
-    const gr = g.createLinearGradient(x, y, x + w, y + h); gr.addColorStop(0, '#EAD9CF'); gr.addColorStop(1, '#F1E6D8'); g.fillStyle = gr; g.fillRect(x, y, w, h);
+    const gr = g.createLinearGradient(x, y, x + w, y + h); gr.addColorStop(0, '#EBD9C9'); gr.addColorStop(1, '#F6D2C4'); g.fillStyle = gr; g.fillRect(x, y, w, h);
     g.save(); g.fillStyle = C.doux; g.font = `700 ${Math.max(18, Math.min(34, w / 14))}px ${SANS}`; g.textAlign = 'center'; g.textBaseline = 'middle'; if ('letterSpacing' in g) g.letterSpacing = '4px'; g.fillText(label.toUpperCase(), x + w / 2, y + h / 2); g.restore();
   }
   function media(g, m, x, y, w, h, label, zoom = 1, fy = 0.45) { if (!m || !couverture(g, m.el, x, y, w, h, zoom, 0.5, fy)) vide(g, x, y, w, h, label); }
