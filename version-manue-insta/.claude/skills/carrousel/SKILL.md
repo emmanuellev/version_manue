@@ -22,6 +22,7 @@ Choisis la plus adaptée au sujet :
 ## 3. Générer les images
 1. Crée `contenus/AAAA-MM-JJ-sujet/carrousel.json` sur le modèle de `outils/carrousel/exemple.json` :
    - `"slides"` : une liste ; chaque slide a `"texte"` et éventuellement `"mot_cle"` (le mot ou groupe de mots exact à surligner en soleil), `"soleil"` (true/false), `"sous_texte"` (petite phrase sous la phrase principale) et `"rubrique"` (pastille vieux rose, ex. « JE PENSE »).
+   - Photo facultative sur une slide : `"photo"` (chemin relatif au JSON, ex. `photos/lever-soleil.jpg`), `"photo_forme"` (`arche`, `ronde` ou `detouree` pour un PNG détouré) et `"photo_cadrage"` (ex. `center 30%`). Les photos vont dans `photos/`, qui reste hors de git, comme les PNG.
    - En haut du fichier, `"fond"` choisit le fond de tout le carrousel : `creme`, `peche`, `sauge`, `lilas`, `beurre`, `ciel`, `rose` ou `soleil`. Une slide peut avoir son propre `"fond"`.
 2. Lance :
    `python outils/carrousel/render.py contenus/AAAA-MM-JJ-sujet/carrousel.json`

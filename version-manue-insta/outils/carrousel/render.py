@@ -9,7 +9,9 @@ Prérequis (une seule fois) :
     python -m playwright install chromium
 """
 
+import base64
 import html
+import mimetypes
 import json
 import sys
 from pathlib import Path
@@ -66,9 +68,17 @@ GABARIT = """<!doctype html>
   h1 {{ margin: 0; font-size: {taille}px; font-weight: 500; line-height: 1.22;
        text-align: center; }}
   .mot {{ background: {surligne}; color: {surligne_texte}; border-radius: 18px;
-          padding: 0 .12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }}
+          padding: 0 .12em; white-space: nowrap; box-decoration-break: clone; -webkit-box-decoration-break: clone; }}
   .sous {{ margin: 0; font-size: 40px; font-weight: 500; line-height: 1.3;
           text-align: center; color: {doux}; }}
+  .photo {{ display: block; object-fit: cover; flex: none; }}
+  .photo.arche {{ width: 560px; height: 600px; border-radius: 280px 280px 40px 40px;
+                 border: 14px solid {creme}; box-sizing: border-box; }}
+  .photo.ronde {{ width: 520px; height: 520px; border-radius: 50%; border: 14px solid {creme};
+                 box-sizing: border-box; }}
+  .photo.detouree {{ width: auto; height: 640px; object-fit: contain;
+                    filter: drop-shadow(0 18px 30px rgba(108,57,45,.18)); }}
+  .avec-photo {{ gap: 34px; }}
   .pseudo {{ position: absolute; left: 0; right: 0; bottom: 72px; margin: 0;
             text-align: center; font-size: 32px; font-weight: 500; color: {vieux_rose}; }}
 </style></head>
@@ -83,7 +93,7 @@ GABARIT = """<!doctype html>
     <path fill="{blob2}" d="M1150 1010 C 1010 930 800 990 790 1130 C 780 1270 930 1400 1060 1390 C 1190 1380 1260 1080 1150 1010 Z"/>
   </svg>
   <p class="numero">{numero}</p>
-  <div class="centre">{soleil}{rubrique_html}<h1>{texte_html}</h1>{sous_html}</div>
+  <div class="centre{classe_centre}">{soleil}{rubrique_html}{photo_html}<h1>{texte_html}</h1>{sous_html}</div>
   <p class="pseudo">{pseudo}</p>
 </div></body></html>"""
 
@@ -109,8 +119,31 @@ def texte_en_html(texte: str, mot_cle: str | None) -> str:
     return rendu
 
 
-def construire_html(slide: dict, numero: str, pseudo: str, fond_defaut: str = "creme") -> str:
+def photo_en_html(slide: dict, dossier: Path | None) -> str:
+    """Photo facultative : "photo" (chemin relatif au JSON) et "photo_forme" (arche, ronde ou detouree)."""
+    nom = slide.get("photo")
+    if not nom:
+        return ""
+    chemin = Path(nom)
+    if dossier and not chemin.is_absolute():
+        chemin = dossier / chemin
+    if not chemin.exists():
+        print(f"  ! photo introuvable : {chemin}")
+        return ""
+    forme = slide.get("photo_forme", "arche")
+    if forme not in ("arche", "ronde", "detouree"):
+        forme = "arche"
+    type_mime = mimetypes.guess_type(chemin.name)[0] or "image/jpeg"
+    donnees = base64.b64encode(chemin.read_bytes()).decode()
+    cadrage = html.escape(slide.get("photo_cadrage", "center"))
+    return (f'<img class="photo {forme}" style="object-position:{cadrage}" '
+            f'src="data:{type_mime};base64,{donnees}" alt="">')
+
+
+def construire_html(slide: dict, numero: str, pseudo: str, fond_defaut: str = "creme",
+                    dossier: Path | None = None) -> str:
     texte = slide["texte"]
+    photo_html = photo_en_html(slide, dossier)
     sous = slide.get("sous_texte")
     rubrique = slide.get("rubrique")
     nom_fond = slide.get("fond", fond_defaut)
@@ -132,7 +165,9 @@ def construire_html(slide: dict, numero: str, pseudo: str, fond_defaut: str = "c
         rubrique_html=f'<p class="rubrique">{html.escape(rubrique)}</p>' if rubrique else "",
         w=LARGEUR,
         h=HAUTEUR,
-        taille=taille_police(texte),
+        taille=min(taille_police(texte), 58) if photo_html else taille_police(texte),
+        photo_html=photo_html,
+        classe_centre=" avec-photo" if photo_html else "",
         numero=numero,
         soleil=SOLEIL.format(couleur=couleur_soleil) if slide.get("soleil") else "",
         texte_html=texte_en_html(texte, slide.get("mot_cle")),
@@ -161,7 +196,7 @@ def main() -> None:
         page = navigateur.new_page(viewport={"width": LARGEUR, "height": HAUTEUR})
         for i, slide in enumerate(slides, start=1):
             numero = f"{i}/{total}" if numeroter and total > 1 else ""
-            page.set_content(construire_html(slide, numero, pseudo, fond_defaut), wait_until="networkidle")
+            page.set_content(construire_html(slide, numero, pseudo, fond_defaut, chemin.parent), wait_until="networkidle")
             page.evaluate("document.fonts.ready")
             sortie = chemin.parent / f"slide-{i:02d}.png"
             page.screenshot(path=str(sortie), clip={"x": 0, "y": 0, "width": LARGEUR, "height": HAUTEUR})

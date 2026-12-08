@@ -1,0 +1,49 @@
+{
+  "pseudo": "@version_manue",
+  "numeroter": true,
+  "fond": "peche",
+  "slides": [
+    {
+      "rubrique": "Mon histoire",
+      "photo": "photos/profil-veste.jpg",
+      "photo_cadrage": "center 30%",
+      "texte": "Carriériste, puis maman.\nAujourd'hui, un rôle de plus.",
+      "mot_cle": "un rôle de plus"
+    },
+    {
+      "texte": "Des études en gestion de patrimoine, puis la banque. J'étais carriériste.",
+      "mot_cle": "carriériste"
+    },
+    {
+      "texte": "Puis la grossesse.\n[Ce que tu as ressenti, en une phrase.]",
+      "mot_cle": "grossesse"
+    },
+    {
+      "texte": "Le retour de congé maternité.\n[Ce que tu as ressenti ce jour-là.]",
+      "mot_cle": "retour"
+    },
+    {
+      "texte": "Autour de moi, on me disait :\n« Attends, ça va rentrer dans l'ordre. »",
+      "mot_cle": "rentrer dans l'ordre",
+      "sous_texte": "Je n'ai pas attendu."
+    },
+    {
+      "texte": "Un jour, j'ai eu envie d'autre chose.\n[Le déclic, en quelques mots.]",
+      "mot_cle": "autre chose",
+      "fond": "sauge"
+    },
+    {
+      "photo": "photos/plage-filles.jpg",
+      "photo_forme": "ronde",
+      "texte": "Aujourd'hui : 38 ans, trois filles, l'Aude.\nEt un rôle de plus : [ton rôle].",
+      "mot_cle": "un rôle de plus"
+    },
+    {
+      "fond": "soleil",
+      "soleil": true,
+      "texte": "Et toi, quelle version de toi te manque ?",
+      "mot_cle": "version",
+      "sous_texte": "Dis-le-moi en commentaire, ou envoie-le à celle qui a besoin de l'entendre."
+    }
+  ]
+}
