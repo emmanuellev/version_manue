@@ -1,0 +1,52 @@
+{
+ "id": "03-panier",
+ "accroche": "Personne ne m'a jamais vidé. Sauf elle.",
+ "chute": "Lundi : le miroir parle.",
+ "sous_y": 1500,
+ "segments": [
+  {
+   "video": "A_parle.mp4",
+   "sous": [
+    [
+     0.05,
+     1.84,
+     "Je suis le panier à linge."
+    ],
+    [
+     2.0,
+     3.2,
+     "Tout le monde me connaît."
+    ],
+    [
+     3.4,
+     5.2,
+     "Personne ne m'a jamais vidé."
+    ]
+   ]
+  },
+  {
+   "video": "milieu.mp4",
+   "sous": []
+  },
+  {
+   "video": "F_parle.mp4",
+   "sous": [
+    [
+     0.5,
+     3.1,
+     "Cette année, j'ai vu passer 400 chaussettes."
+    ],
+    [
+     4.0,
+     5.3,
+     "Et zéro « merci »."
+    ],
+    [
+     6.5,
+     9.1,
+     "Bon. J'en ai perdu quelques-unes, moi aussi."
+    ]
+   ]
+  }
+ ]
+}

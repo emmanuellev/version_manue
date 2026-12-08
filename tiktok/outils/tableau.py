@@ -5,6 +5,7 @@ Usage : python3 tableau.py script.json fond.jpg audio.wav sortie.mp4 polices_dir
 script.json :
 {"titre": "Ouvertures du frigo", "sous_titre": "aujourd'hui",
  "compteur": [[t, 4], [t, 9], ...],                       le gros chiffre en haut à droite
+ "compteur_label": "merci",                                 optionnel : un mot sous le chiffre
  "lignes": [{"t": 0.3, "heure": "7:00", "qui": "Le grand",
              "notes": [[t, "« Y a rien à manger. »"], [t, "42 produits dedans", "rouge"]]}, ...],
  "tampon": [t, "30 s"]}                                     optionnel : cercle rouge posé sur la dernière ligne
@@ -35,6 +36,7 @@ h2{font:400 54px/1 Main;color:#8a7c6c;margin:4px 0 14px}
 .q{font:700 60px/1.05 Main;color:#2a1d3a}
 .n{font:400 54px/1.1 Main;color:#2a1d3a}
 .n.rouge{color:#c0392b}
+.cl{position:absolute;right:52px;top:250px;width:200px;text-align:center;font:700 46px/1 Main;color:#2a1d3a}
 .tp{position:absolute;right:-10px;top:-6px;font:700 84px/1 Main;color:#c0392b;border:8px solid #c0392b;border-radius:50%;width:180px;height:180px;display:grid;place-items:center;transform:rotate(-12deg)}
 </style></head><body><div id="bg"></div><div class="f" id="f"></div>
 <script>
@@ -43,7 +45,7 @@ const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const ecrit=(txt,t0,t)=>t<t0?'':esc(txt.slice(0,Math.min(txt.length,Math.floor((t-t0)*CPS)+1)));
 function render(t){
  let n=0;for(const[a,v]of S.compteur)if(t>=a)n=v;
- let h='<div class="mg a"></div><div class="mg b"></div><h1>'+esc(S.titre)+'</h1><h2>'+esc(S.sous_titre||'')+'</h2><div class="cpt">'+n+'</div>';
+ let h='<div class="mg a"></div><div class="mg b"></div><h1>'+esc(S.titre)+'</h1><h2>'+esc(S.sous_titre||'')+'</h2><div class="cpt">'+n+'</div>'+(S.compteur_label?'<div class="cl">'+esc(S.compteur_label)+'</div>':'');
  S.lignes.forEach((l,k)=>{
   if(t<l.t)return;
   h+='<div class="r"><div class="h">'+ecrit(l.heure,l.t,t)+'</div><div><div class="q">'+ecrit(l.qui,l.t+0.2,t)+'</div>';

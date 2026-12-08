@@ -1,0 +1,84 @@
+{
+ "titre": "Journal du panier",
+ "sous_titre": "semaine du 7 décembre",
+ "compteur": [
+  [
+   0,
+   0
+  ]
+ ],
+ "compteur_label": "merci",
+ "lignes": [
+  {
+   "t": 0.49,
+   "heure": "Lun.",
+   "qui": "Lui : un t-shirt à côté",
+   "notes": [
+    [
+     4.08,
+     "à 10 cm. si près du but.",
+     "rouge"
+    ]
+   ]
+  },
+  {
+   "t": 7.58,
+   "heure": "Mar.",
+   "qui": "Le petit : 1 chaussette",
+   "notes": [
+    [
+     11.76,
+     "l'autre vit sa vie.",
+     "rouge"
+    ]
+   ]
+  },
+  {
+   "t": 13.57,
+   "heure": "Mer.",
+   "qui": "Moi : je déborde",
+   "notes": [
+    [
+     15.01,
+     "photo, rires… et ils partent.",
+     "rouge"
+    ]
+   ]
+  },
+  {
+   "t": 19.73,
+   "heure": "Jeu.",
+   "qui": "Elle : trie, « c'est à qui ? »",
+   "notes": [
+    [
+     24.91,
+     "plie à minuit, devant une série."
+    ]
+   ]
+  },
+  {
+   "t": 28.89,
+   "heure": "Ven.",
+   "qui": "« Il est où mon jean ? »",
+   "notes": [
+    [
+     32.6,
+     "placard. plié. par magie.",
+     "rouge"
+    ]
+   ]
+  },
+  {
+   "t": 36.63,
+   "heure": "Sam.",
+   "qui": "2 machines. le bip sonne.",
+   "notes": [
+    [
+     41.6,
+     "elle seule l'entend. du jardin.",
+     "rouge"
+    ]
+   ]
+  }
+ ]
+}
