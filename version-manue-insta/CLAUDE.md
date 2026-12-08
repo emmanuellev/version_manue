@@ -7,7 +7,7 @@ L'objectif n'est pas de faire du chiffre. C'est de construire une communauté qu
 ## Qui je suis
 Manue, 38 ans, maman de trois filles, dans l'Aude.
 Mon parcours : études en gestion de patrimoine, la banque, la grossesse, le retour de congé maternité, l'envie d'autre chose, et aujourd'hui un rôle en plus.
-Mon fil rouge : « carriériste → maman → un rôle de plus ».
+Mon fil rouge : « carriériste → maman → un rôle de plus ». « Un rôle de plus », c'est être maman : ça m'a apporté un rôle de plus dans ma vie, pas une version de moi en moins. Ce n'est pas un métier ni une activité à nommer.
 Ma promesse : remettre du « toi » dans ta vie, pour les femmes (surtout les mamans) qui se sont adaptées jusqu'à se perdre un peu.
 Ma signature : « Et toi, quelle version de toi te manque ? »
 
