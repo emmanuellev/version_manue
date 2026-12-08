@@ -14,14 +14,15 @@ Choisis la plus adaptée au sujet :
 
 ## 2. Écrire
 - Propose 3 accroches pour la slide 1 (voir `references/accroches.md`) et dis laquelle tu recommandes et pourquoi.
-- Slides du milieu : une idée par slide, 20 mots maximum, un seul mot-clé en terracotta.
+- Slides du milieu : une idée par slide, 20 mots maximum, un ou deux mots clés surlignés en soleil. Varie le fond pastel d'un carrousel à l'autre (`"fond"`).
 - Dernière slide : une question à la communauté + un appel à l'action (« Envoie-le à celle qui a besoin de l'entendre », « Commente [MOT] » ou « Enregistre-le pour [moment] »).
 - Tout ce qui touche à ma vie et n'est pas dans le journal va entre [crochets].
 - Relis à voix haute dans ta tête : si une phrase sonne IA ou cliché mindset, réécris-la.
 
 ## 3. Générer les images
 1. Crée `contenus/AAAA-MM-JJ-sujet/carrousel.json` sur le modèle de `outils/carrousel/exemple.json` :
-   - `"slides"` : une liste ; chaque slide a `"texte"` et éventuellement `"mot_cle"` (le mot ou groupe de mots exact à colorer en terracotta), `"soleil"` (true/false) et `"sous_texte"` (petite phrase sous la phrase principale).
+   - `"slides"` : une liste ; chaque slide a `"texte"` et éventuellement `"mot_cle"` (le mot ou groupe de mots exact à surligner en soleil), `"soleil"` (true/false), `"sous_texte"` (petite phrase sous la phrase principale) et `"rubrique"` (pastille vieux rose, ex. « JE PENSE »).
+   - En haut du fichier, `"fond"` choisit le fond de tout le carrousel : `creme`, `peche`, `sauge`, `lilas`, `beurre`, `ciel`, `rose` ou `soleil`. Une slide peut avoir son propre `"fond"`.
 2. Lance :
    `python outils/carrousel/render.py contenus/AAAA-MM-JJ-sujet/carrousel.json`
 3. Les PNG sont créés dans le même dossier (`slide-01.png`, etc.). Ouvre-en un ou deux pour vérifier que rien ne déborde. Si une phrase est trop longue, raccourcis-la plutôt que de réduire la taille.

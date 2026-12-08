@@ -1,10 +1,12 @@
 {
   "pseudo": "@version_manue",
   "numeroter": true,
+  "fond": "peche",
   "slides": [
     {
       "texte": "« Attends, ça va rentrer dans l'ordre. »\nJe n'ai pas attendu.",
       "mot_cle": "pas attendu",
+      "rubrique": "Mon histoire",
       "soleil": true
     },
     {
@@ -30,6 +32,7 @@
     {
       "texte": "Et toi, quelle version de toi te manque ?",
       "mot_cle": "version",
+      "fond": "soleil",
       "soleil": true,
       "sous_texte": "Envoie-le à celle qui a besoin de l'entendre."
     }

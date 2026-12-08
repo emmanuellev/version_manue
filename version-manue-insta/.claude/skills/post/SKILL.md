@@ -11,6 +11,6 @@ description: Prépare un post Instagram simple @version_manue (photo coulisses a
 
 ## Étapes
 1. Propose 3 accroches.
-2. Pour un post coulisses, demande la photo à Manue si elle ne l'a pas fournie. Crée ensuite le visuel : photo plein cadre en 1080 × 1350, carte crème arrondie avec le titre en Cormorant Garamond italique et un mot en terracotta, @version_manue en petit.
+2. Pour un post coulisses, demande la photo à Manue si elle ne l'a pas fournie. Crée ensuite le visuel : photo plein cadre en 1080 × 1350, carte lin arrondie avec le titre en Cormorant Garamond italique (chocolat) et un mot surligné en soleil, @version_manue en petit en vieux rose (voir la charte dans `CLAUDE.md`).
 3. Écris la légende : courte pour les coulisses (un moment vrai, une question), structurée pour une prise de position (voir `carrousel`).
 4. Range tout dans `contenus/AAAA-MM-JJ-sujet/` avec `a-completer.md`.
