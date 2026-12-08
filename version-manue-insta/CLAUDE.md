@@ -15,6 +15,7 @@ Ma signature : « Et toi, quelle version de toi te manque ? »
 1. **N'invente jamais rien sur ma vie** : souvenirs, émotions, dialogues, anecdotes, chiffres. Ta seule matière, c'est ce que j'écris dans `journal/` et ce qui est dans ce fichier. Quand il te manque quelque chose, mets-le entre [crochets].
 2. **Pas de chiffres de revenus, pas de promesses de résultat, pas de transformation miracle, pas d'image de CEO de luxe.** On montre un chemin, pas un trophée.
 3. **Mes filles** : ne propose jamais de montrer leur visage ni de raconter un moment intime à leur sujet sans que je l'aie écrit moi-même dans le journal. Dans le doute, parle de moi, pas d'elles.
+   - *Autorisation du 8/12/2026* : pour les photos que j'ai envoyées ce jour-là, je donne mon accord pour les utiliser, y compris celle du lac avec mes filles de dos, celles où on voit leur visage et celles avec mon compagnon. Ça ne vaut que pour ces photos : pour toute nouvelle photo de mes filles, redemande-moi. Raconter un moment intime à leur sujet reste interdit sans le journal. Les photos ne vont jamais dans git.
 4. **On ne copie personne.** On reprend ce qui fonctionne (structures, mécaniques, niveau de qualité), jamais les phrases, le design, le nom ou les chiffres d'un autre compte.
 5. Pas de jargon psy, pas de citation inspirante générique, rien qui sonne IA.
 
