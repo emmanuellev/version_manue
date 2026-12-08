@@ -126,6 +126,12 @@ footer{color:var(--mute);font-size:14px}
 .flag{font-size:13px;font-weight:800;color:var(--coral)}
 .cost td:last-child,.cost th:last-child{text-align:right;white-space:nowrap}
 .src{font-size:14px;color:var(--mute);margin-top:14px}
+.vid{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:18px;align-items:start;background:var(--sun);color:#2a1d3a;border-radius:16px;padding:14px}
+.vid video{width:100%;aspect-ratio:9/16;border-radius:12px;background:#000;display:block}
+.vid ol{margin:8px 0 0;padding-left:20px;font-size:15px}
+.vid button{border-color:#2a1d3a;color:#2a1d3a}
+.vid button.ok{background:#2a1d3a;color:var(--sun)}
+@media(max-width:600px){.vid{grid-template-columns:minmax(0,1fr)}.vid video{max-width:300px;margin:0 auto}}
 .gen{grid-column:1/-1;background:var(--soft);border-radius:14px;padding:14px;display:grid;gap:8px}
 .gen textarea{font:16px Nunito,sans-serif;min-height:64px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);resize:vertical;width:100%}
 .gen .msg{font-size:14px;font-weight:700;margin:0;min-height:1.2em}
@@ -290,12 +296,12 @@ footer{color:var(--mute);font-size:14px}
 const BIO="La maison parle. Elle a des choses à dire sur toi 🤍\nUne série sur celle qui fait tout.";
 const H="#simesobjetsparlaient #lamaisonquiparle #chargementale #maman #objetsquiparlent";
 const EP=[
-{o:"Le téléphone",d:"2026-12-07",t:"Émouvant",ok:1,a:"Ce qu'elle efface tous les soirs…",
+{o:"Le téléphone",d:"2026-12-07",t:"Émouvant",ok:1,f:"videos/01-telephone.mp4",a:"Ce qu'elle efface tous les soirs…",
 v:"Tous les soirs, elle tape le même message. Et tous les soirs… elle l'efface.\nMoi, c'est son téléphone. Je vois tout. Absolument tout.\nSept heures douze. Marc : « Tu peux récupérer le petit ? » « Oui, pas de souci ! »\nNeuf heures. Le groupe des mamans : « Qui peut faire les crêpes pour vendredi ? » « Moi ! » Elle n'a pas de poêle à crêpes.\nMidi quarante. Claire, du boulot : « Tu peux me remplacer jeudi ? » « Oui, je peux ! »\nSeize heures. L'école : « Il manque un parent pour la sortie piscine. » Elle a répondu en quatre secondes. Record battu.\nVingt-deux heures. Maman : « Tu me rends un service, ma chérie ? » Devinez.\nEt puis vers minuit, quand tout le monde dort… elle écrit ça. « En fait… je suis épuisée. J'aurais besoin… » Effacé.\nJ'ai relu un an de messages. Elle n'a jamais écrit « non ». Pas une seule fois.",
 s:"Le téléphone parle en gros plan, puis ses écrans de messages défilent heure par heure, et on la voit taper puis effacer.",
 l:"Elle tape. Elle efface. Tous les soirs.\nEt toi, c'est quoi le message que tu n'envoies jamais ?",
 p:"C'est quoi le message que tu as déjà tapé… puis effacé ? 👇"},
-{o:"Le frigo",d:"2026-12-09",t:"Drôle",ok:1,a:"On m'a ouvert 23 fois aujourd'hui.",
+{o:"Le frigo",d:"2026-12-09",t:"Drôle",ok:1,f:"videos/02-frigo.mp4",a:"On m'a ouvert 23 fois aujourd'hui.",
 v:"Je suis le frigo. Aujourd'hui, on m'a ouvert vingt-trois fois.\nSept heures. Le grand ouvre. Il regarde. Il dit : « Y a rien à manger. » Il referme. Il y avait quarante-deux produits.\nDix heures. Lui : « Il est où, le beurre ? » Devant lui. Depuis toujours.\nSeize heures trente. Les enfants. Ouvrir, regarder, refermer. Trois fois. Comme si j'allais changer d'avis.\nDix-neuf heures. Elle ouvre. Elle ne regarde même pas. Elle sait déjà : il manque le lait, les œufs, et un plan pour demain.\nVingt-deux heures. Tout le monde dort. Elle m'ouvre une dernière fois. Elle ne prend rien. Elle reste là, dans le froid, trente secondes.\nC'est le seul endroit de la maison où personne ne lui demande rien.\n… Bon. Ferme la porte, quand même.",
 s:"Un compteur d'ouvertures écrit au feutre sur la porte (post-it et bâtons), une ligne par personne. Pour elle, la case reste vide jusqu'à 22 h.",
 l:"23 ouvertures. 1 seule personne qui sait ce qu'il manque.\nTague celle qui fait les courses chez toi.",
@@ -340,7 +346,7 @@ document.getElementById('tiles').innerHTML=shapes.map((s,i)=>'<div class="tile" 
 document.getElementById('week').innerHTML=EP.map(e=>'<li><div><b>'+esc(fmt(e.d))+' à 20 h 30 : '+esc(e.o)+'</b><p>'+(e.ok?'Vidéo prête, tu peux la publier.':'Texte prêt ci-dessous. Appuie sur « Générer la vidéo » dans l\'épisode.')+'</p></div></li>').join('');
 document.getElementById('next').textContent=NEXT.join(' · ');
 
-document.getElementById('list').innerHTML=EP.map((e,i)=>'<details class="ep" data-i="'+i+'"'+(i===0?' open':'')+'><summary><span class="date">'+esc(fmt(e.d))+'</span><span class="obj">'+(i+1)+'. '+esc(e.o)+'<small>'+esc(e.t)+'</small></span><span class="state'+(e.ok?' go':'')+'">'+(e.ok?'Vidéo prête':'Texte prêt')+'</span></summary><div class="body"><div><div class="lab">Accroche (1re seconde)</div><p class="hook">'+esc(e.a)+'</p><div class="lab">Texte de la voix</div><div class="script">'+esc(e.v)+'</div><div class="lab">Ce qu\'on voit au milieu</div><p>'+esc(e.s)+'</p></div><div><div class="lab">Légende et hashtags</div><p style="white-space:pre-line">'+esc(cap(e))+'</p><div class="row"><button class="ok" data-a="l">Copier la légende</button></div><div class="lab">Commentaire à épingler</div><p>'+esc(e.p)+'</p><div class="row"><button data-a="p">Copier le commentaire</button><button data-a="v">Copier le texte de la voix</button></div></div><div class="gen"><label class="lab" for="n'+i+'" style="margin:0">Tes remarques avant que je la produise (facultatif)</label><textarea id="n'+i+'" placeholder="Ex. : change la dernière phrase, plus drôle au début…"></textarea><div class="row" style="margin:0"><button class="ok" data-a="g">'+(e.ok?'Refaire la vidéo':'Générer la vidéo')+'</button></div><p class="msg" id="g'+i+'" role="status"></p></div></div></details>').join('');
+document.getElementById('list').innerHTML=EP.map((e,i)=>'<details class="ep" data-i="'+i+'"'+(i===0?' open':'')+'><summary><span class="date">'+esc(fmt(e.d))+'</span><span class="obj">'+(i+1)+'. '+esc(e.o)+'<small>'+esc(e.t)+'</small></span><span class="state'+(e.ok?' go':'')+'">'+(e.ok?'Vidéo prête':'Texte prêt')+'</span></summary><div class="body">'+(e.f?'<div class="vid"><video controls playsinline preload="none" poster="'+e.f.replace('.mp4','-couverture.jpg')+'" src="'+e.f+'"></video><div><h3>Prête à publier le '+esc(fmt(e.d))+' à 20 h 30</h3><div class="row"><button class="ok" data-a="dl">Télécharger la vidéo</button><button data-a="l">Copier la légende</button><button data-a="p">Copier le commentaire</button></div><p class="msg" id="d'+i+'" role="status"></p><ol><li>Télécharge la vidéo (sur iPhone : « Enregistrer la vidéo » dans Photos).</li><li>Dans TikTok, touche + et choisis-la dans ta galerie.</li><li>Colle la légende, active « Contenu généré par l\'IA », publie.</li><li>Colle le commentaire sous ta vidéo et épingle-le.</li></ol></div></div>':'')+'<div><div class="lab">Accroche (1re seconde)</div><p class="hook">'+esc(e.a)+'</p><div class="lab">Texte de la voix</div><div class="script">'+esc(e.v)+'</div><div class="lab">Ce qu\'on voit au milieu</div><p>'+esc(e.s)+'</p></div><div><div class="lab">Légende et hashtags</div><p style="white-space:pre-line">'+esc(cap(e))+'</p><div class="row"><button class="ok" data-a="l">Copier la légende</button></div><div class="lab">Commentaire à épingler</div><p>'+esc(e.p)+'</p><div class="row"><button data-a="p">Copier le commentaire</button><button data-a="v">Copier le texte de la voix</button></div></div><div class="gen"><label class="lab" for="n'+i+'" style="margin:0">Tes remarques avant que je la produise (facultatif)</label><textarea id="n'+i+'" placeholder="Ex. : change la dernière phrase, plus drôle au début…"></textarea><div class="row" style="margin:0"><button class="ok" data-a="g">'+(e.ok?'Refaire la vidéo':'Générer la vidéo')+'</button></div><p class="msg" id="g'+i+'" role="status"></p></div></div></details>').join('');
 const cP=(window.claude&&window.claude.use)?window.claude.use("comments").catch(()=>null):Promise.resolve(null);
 const MSG={writers_only:"Seule la propriétaire du tableau peut lancer une vidéo."};
 async function gen(i,b){
@@ -361,7 +367,22 @@ async function gen(i,b){
     out.textContent=code==="consent_required"?"Autorise la page à commenter en ton nom, puis réappuie. Tes remarques sont gardées.":code==="rate_limited"?"Trop de demandes d'un coup : réessaie dans une minute.":"La demande n'est pas partie. "+fallback;
   }finally{b.disabled=false}
 }
-document.getElementById('list').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const i=+b.closest('details').dataset.i,e=EP[i];if(b.dataset.a==='g'){gen(i,b);return}copy(b.dataset.a==='l'?cap(e):b.dataset.a==='p'?e.p:e.v)};
+const dP=(window.claude&&window.claude.use)?window.claude.use("downloads").catch(()=>null):Promise.resolve(null);
+async function dl(i,b){
+  const e=EP[i],out=document.getElementById('d'+i),name=e.f.split('/').pop();
+  const d=await dP;
+  if(!d){out.textContent="Le téléchargement n'est pas possible depuis cette vue : ouvre le tableau de bord sur claude.ai, ou récupère la vidéo dans notre conversation.";return}
+  b.disabled=true;out.textContent="Préparation de la vidéo…";
+  try{
+    const r=await fetch(e.f);if(!r.ok)throw{code:'fetch'};
+    await d.save({filename:name,data:await r.blob()});
+    out.textContent="Vidéo enregistrée. Prochaine étape : la légende.";
+  }catch(x){
+    const c=x&&x.code;
+    out.textContent=c==='declined'?"Téléchargement annulé.":c==='host_unavailable'?"Cette appli ne peut pas enregistrer de fichiers : ouvre le tableau de bord dans un navigateur.":c==='rate_limited'?"Une demande est déjà ouverte : réessaie dans un instant.":"Le téléchargement n'a pas marché : récupère la vidéo dans notre conversation.";
+  }finally{b.disabled=false}
+}
+document.getElementById('list').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const i=+b.closest('details').dataset.i,e=EP[i];if(b.dataset.a==='g'){gen(i,b);return}if(b.dataset.a==='dl'){dl(i,b);return}copy(b.dataset.a==='l'?cap(e):b.dataset.a==='p'?e.p:e.v)};
 
 const F=[['v','Vues à 48 h'],['r','Encore là à 3 s (%)'],['m','Visionnage moyen (s)'],['s','Partages'],['a','Abonnés gagnés']];
 document.querySelector('#trk tbody').innerHTML=EP.map((e,i)=>'<tr><td><b>'+esc(e.o)+'</b><br><small>'+esc(fmt(e.d))+'</small></td>'+F.map(([k,l])=>'<td class="n"><input type="number" inputmode="numeric" min="0" id="t'+i+k+'" data-i="'+i+'" data-k="'+k+'" aria-label="'+esc(l+' : '+e.o)+'" value="'+esc((st[i]||{})[k]??'')+'"></td>').join('')+'<td class="flag" id="f'+i+'"></td></tr>').join('');
