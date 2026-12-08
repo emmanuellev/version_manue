@@ -4,8 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QG version_manue</title>
+<meta name="claude:search" content="Tableau de bord personnel pour animer un compte Instagram : montages de reels, carrousels, photos et stories prêts à personnaliser, planning de la semaine, veille, prompts et suivi des progrès. On choisit un montage selon le temps disponible, on ajoute ses photos ou clips et la page fabrique les images ou la vidéo. Style papier crème, terracotta et soleil.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Playfair+Display:ital,wght@1,400;1,500&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Playfair+Display:ital,wght@1,400;1,500&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, solaire : l'agenda d'une créatrice qui a enfin un système
    IDEA un planner papier de la semaine, posé sur une table au soleil
@@ -93,6 +94,15 @@ svg text{paint-order:stroke;stroke:var(--paper);stroke-width:4px;font:13px Nunit
 .cprev figcaption{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:700;color:var(--soft)}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:4px 12px}
 .ck{display:flex;gap:8px;align-items:center;font-weight:700;margin-top:10px}.ck input{width:20px;height:20px;accent-color:var(--terra)}
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px;margin-top:18px}
+.mcard{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.mthumb{width:100%;aspect-ratio:9/16;object-fit:cover;object-position:top;display:block;max-height:300px;background:#F6F3EF}
+.mthumb.carrousel,.mthumb.photo{aspect-ratio:4/5}
+.mbody{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}.mbody h3{margin:4px 0 0}.mbody p{margin:0}.mbody button{margin-top:auto;align-self:flex-start}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.mcv{width:100%;max-width:360px;aspect-ratio:9/16;height:auto;border-radius:16px;box-shadow:0 6px 24px rgba(60,30,10,.15);display:block;margin:0 auto;background:#F6F3EF}
+.slot{padding:4px 0 10px;border-bottom:1px dashed var(--line)}
+@media(max-width:760px){.mgrid{grid-template-columns:1fr}.mgrid .card[style*=sticky]{position:static!important}}
 .view{display:none}.view.on{display:block}
 .sig label{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--bg);margin-bottom:6px;font-family:Fraunces,serif;font-size:19px;color:var(--deep);cursor:pointer}
 .sig input{width:20px;height:20px;accent-color:var(--terra)}
@@ -105,9 +115,22 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 6px;
 <div class="top">
   <div class="brand"><svg width="30" height="30" viewBox="0 0 200 200" aria-hidden="true"><g stroke="#C8643B" stroke-width="12" stroke-linecap="round"><line x1="100" y1="12" x2="100" y2="38"/><line x1="100" y1="162" x2="100" y2="188"/><line x1="12" y1="100" x2="38" y2="100"/><line x1="162" y1="100" x2="188" y2="100"/><line x1="38" y1="38" x2="56" y2="56"/><line x1="144" y1="144" x2="162" y2="162"/><line x1="38" y1="162" x2="56" y2="144"/><line x1="144" y1="56" x2="162" y2="38"/></g><circle cx="100" cy="100" r="44" fill="#F2B84B"/></svg>Le QG de Manue</div>
   <nav aria-label="Sections">
-    <a href="#semaine">Ma semaine</a><a href="#atelier">Atelier</a><a href="#studio">Carrousels</a><a href="#veille">Veille</a><a href="#communaute">Communauté</a><a href="#boussole">Boussole</a><a href="#progres">Progrès</a><a href="#prompts">Prompts</a>
+    <a href="#bord">Tableau de bord</a><a href="#semaine">Ma semaine</a><a href="#atelier">Atelier</a><a href="#studio">Carrousels</a><a href="#veille">Veille</a><a href="#communaute">Communauté</a><a href="#boussole">Boussole</a><a href="#progres">Progrès</a><a href="#prompts">Prompts</a>
   </nav>
 </div>
+
+<!-- ========== TABLEAU DE BORD ========== -->
+<section class="view" id="v-bord"><div class="band sunband"><div class="wrap">
+  <h1>Tes montages prêts à l'emploi</h1>
+  <p class="sub" id="mSub">Choisis selon le temps que tu as. Tout est prêt, il ne manque que toi.</p>
+  <div class="row" id="mTemps" role="group" aria-label="Le temps que tu as"></div>
+  <div class="row" id="mFmt" role="group" aria-label="Format" style="margin-top:8px"></div>
+  <div class="mlist" id="mList"></div>
+  <p class="small muted" style="margin-top:16px">Tes photos et tes clips restent sur ton appareil : le montage se fabrique ici, dans ton navigateur.</p>
+</div></div></section>
+
+<!-- ========== ATELIER MONTAGE ========== -->
+<section class="view" id="v-montage"><div class="band"><div class="wrap"></div></div></section>
 
 <!-- ========== MA SEMAINE ========== -->
 <section class="view" id="v-semaine">
@@ -284,6 +307,7 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 6px;
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="montages.js"></script>
 <script>
 {
 // ---------------- Données fixes : ta stratégie ----------------
@@ -526,10 +550,10 @@ function weekItems(){
   const v = latest(); const items = [];
   (v?.plan || []).forEach((p,i) => { const key = 'p-'+v.id+'-'+i; items.push({...p, key, ...(S.posts[key]||{})}); });
   const start = v?.debut || iso(mondayOf(new Date())); const end = v?.fin || iso(new Date(mondayOf(new Date()).getTime()+6*864e5));
-  Object.entries(S.posts).forEach(([k,p]) => { if ((k.startsWith('a-') || k.startsWith('b-')) && p.date >= start && p.date <= end) items.push({...p, key:k}); });
+  Object.entries(S.posts).forEach(([k,p]) => { if ((k.startsWith('a-') || k.startsWith('b-') || k.startsWith('m-')) && p.date >= start && p.date <= end) items.push({...p, key:k}); });
   return {items, start, end};
 }
-function renderWeek(){
+function renderWeek(){ if (window.Montages) Montages.rendre();
   const v = latest(); const {items, start} = weekItems();
   const s0 = parse(start);
   $('#wkTitle').textContent = `Ta semaine du ${frDate(start)} au ${frDate(iso(new Date(s0.getTime()+6*864e5)))}`;
@@ -569,7 +593,7 @@ function openItem(key){
     <div class="sec"><h3>${x.format==='carrousel'?'Les slides':x.format==='reel'?'Le script':'Le contenu'}</h3>${contentBlock(x)}</div>
     ${x.visuel?`<div class="sec"><h3>Le visuel</h3><p>${esc(x.visuel)}</p></div>`:''}
     <div class="sec"><h3>La légende</h3><textarea id="dLeg" style="min-height:180px">${esc(x.legende||'')}</textarea>${x.hashtags?`<p class="small muted">${esc((x.hashtags||[]).join(' '))}</p>`:''}</div>
-    <div class="sec row"><button id="dCopy">Copier accroche + légende</button>${x.format==='carrousel'?'<button class="ghost" id="dStudio">Créer les visuels</button>':''}<a class="btn ghost" href="https://www.instagram.com/" target="_blank" rel="noopener">Ouvrir Instagram</a>
+    <div class="sec row"><button id="dCopy">Copier accroche + légende</button>${x.format==='carrousel'&&!x.modele?'<button class="ghost" id="dStudio">Créer les visuels</button>':''}${x.modele?'<button class="ghost" id="dMont">Ouvrir le montage</button>':''}<a class="btn ghost" href="https://www.instagram.com/" target="_blank" rel="noopener">Ouvrir Instagram</a>
       <label class="small" for="dSt" style="font-weight:800">Statut</label><select id="dSt" style="width:auto">${ST.map(([k,l]) => `<option value="${k}" ${ (x.statut||'afaire')===k?'selected':''}>${l}</option>`).join('')}</select></div>
     <div class="sec row"><label class="small" for="dDate" style="font-weight:800">Programmer</label><input id="dDate" type="date" value="${esc(x.date||today)}" style="width:auto"><input id="dHour" type="time" value="${esc(x.heure||'20:45')}" style="width:auto" aria-label="Heure"><button class="ghost" id="dPlan">${x.date?'Déplacer':'Ajouter à ma semaine'}</button><button class="ghost" id="dCal">Ajouter à mon agenda</button></div>
     <div class="sec card sun"><h3>Retravailler avec l'IA</h3><div class="mic"><textarea id="dAsk" style="min-height:70px" placeholder="Ex. : rends-le plus drôle, ajoute la scène du dîner chez mes parents…"></textarea><button class="small mic-btn" data-target="dAsk" hidden>Dicter</button></div><div class="row" style="margin-top:8px"><button id="dRe">Retravailler</button><span class="small muted" id="dReS"></span></div></div>`;
@@ -577,6 +601,7 @@ function openItem(key){
   const cur = () => ({...x, hook_choisi: hooks[+(document.querySelector('input[name=hk]:checked')?.value ?? 0)] || chosen, legende: $('#dLeg').value, statut: $('#dSt').value});
   $('#dClose').onclick = () => $('#dlg').close();
   if ($('#dStudio')) $('#dStudio').onclick = () => toStudio(cur());
+  if ($('#dMont')) $('#dMont').onclick = () => { $('#dlg').close(); Montages.ouvrir(key); };
   $('#dCopy').onclick = () => { const c = cur(); copy(c.hook_choisi + '\n\n' + c.legende + (x.hashtags?'\n\n'+x.hashtags.join(' '):'')); };
   $('#dSt').onchange = () => savePost(key, cur());
   $('#dLeg').onchange = () => savePost(key, cur());
@@ -949,6 +974,10 @@ function showLeg(leg, tags){
   if (!leg){ $('#cLeg').innerHTML = ''; return; }
   $('#cLeg').innerHTML = `<div class="sec"><h3>Ta légende</h3><p id="cLegT" style="white-space:pre-line" class="small">${esc(leg)}${tags?.length ? '\n\n'+esc(tags.join(' ')) : ''}</p><button class="ghost small" data-copy="#cLegT">Copier la légende</button></div>`;
 }
+function openStudio(slides, leg, tags){
+  $('#cText').value = (slides || []).join('\n'); showLeg(leg, tags);
+  location.hash = '#studio'; renderStudio();
+}
 function toStudio(x){
   const c = Array.isArray(x.contenu) ? x.contenu : String(x.contenu||'').split('\n');
   const slides = c.map(s => String(s).replace(/^\s*(slide\s*)?\d+\s*[:.)\-–]\s*/i,'').trim()).filter(Boolean);
@@ -960,8 +989,9 @@ function toStudio(x){
   if (o){ $('#cFond').value = o.fond; $('#cPol').value = o.font; $('#cSun').checked = o.sun; $('#cNum').checked = o.num; $('#cSwipe').checked = o.swipe; } }
 
 // ---------------- Navigation & événements globaux ----------------
-const VIEWS = ['semaine','atelier','studio','veille','communaute','boussole','progres','prompts'];
-function route(){ const h = location.hash.slice(1); const v = VIEWS.includes(h) ? h : 'semaine';
+const VIEWS = ['bord','montage','semaine','atelier','studio','veille','communaute','boussole','progres','prompts'];
+function route(){ let h = location.hash.slice(1); if (h === 'montage' && !(window.Montages && Montages.actif())) h = 'bord'; const v = VIEWS.includes(h) ? h : 'bord';
+  if (v !== 'montage' && window.Montages) Montages.quitter();
   VIEWS.forEach(n => $('#v-'+n).classList.toggle('on', n===v));
   document.querySelectorAll('nav a').forEach(a => { if (a.getAttribute('href')==='#'+v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   if (v==='progres') requestAnimationFrame(drawChart);
@@ -981,6 +1011,7 @@ document.addEventListener('change', e => {
 $('#modeBtn').onclick = () => { busyMode = !busyMode; ls.set('qg-busy', busyMode); renderWeek(); };
 
 // ---------------- Démarrage ----------------
+if (window.Montages) Montages.init({S, ls, today, frDate, savePost, toast, copy, ST, openStudio});
 route(); renderProfil(); renderWeek(); renderNotes(); renderStats(); wireMics();
 (async () => {
   if (!window.claude?.use) return;
