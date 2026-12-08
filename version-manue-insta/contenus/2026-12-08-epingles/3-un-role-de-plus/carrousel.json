@@ -5,45 +5,74 @@
   "slides": [
     {
       "rubrique": "Je pense",
-      "photo": "photos/profil-coucher.jpg",
-      "photo_cadrage": "10% center",
-      "texte": "Devenir maman, c'est un rôle de plus.\nPas une version de moi en moins.",
-      "mot_cle": "un rôle de plus"
+      "photo": "photos/detour-profil.png",
+      "photo_forme": "detouree",
+      "texte": "Depuis que tu es maman,\ntu t'es oubliée ?",
+      "mot_cle": "oubliée",
+      "sous_texte": "Et si c'était un rôle de plus, pas une version de toi en moins ?"
     },
     {
-      "texte": "On s'adapte. Aux horaires, au travail, aux besoins de chacun.",
-      "mot_cle": "s'adapte"
+      "titre": "Un rôle de plus",
+      "mot_cle": "rôle de plus",
+      "texte": "Devenir maman m'a apporté un rôle de plus dans ma vie. Pas une version de moi en moins.",
+      "encadre": {
+        "type": "À retenir",
+        "texte": "Tu as ajouté un rôle. Tu n'as pas à en effacer un autre."
+      }
     },
     {
-      "texte": "Et à force de s'adapter, on finit par se perdre un peu.",
-      "mot_cle": "se perdre"
+      "titre": "On s'adapte",
+      "mot_cle": "s'adapte",
+      "texte": "Aux horaires, au travail, au linge, aux besoins de chacun. C'est normal.",
+      "encadre": {
+        "type": "Essaie",
+        "texte": "Liste 3 choses auxquelles tu t'es adaptée cette semaine."
+      }
     },
     {
-      "texte": "Le problème, ce n'est pas d'être maman. C'est d'avoir rangé tout le reste dans un tiroir.",
-      "mot_cle": "rangé",
+      "titre": "Et on se perd un peu",
+      "mot_cle": "se perd",
+      "texte": "À force, on range le reste dans un tiroir : ce qu'on aimait, ce qu'on voulait.",
+      "encadre": {
+        "type": "Essaie",
+        "texte": "Qu'est-ce que tu as rangé dans ton tiroir ?"
+      },
       "fond": "rose"
     },
     {
-      "texte": "Remettre du toi dans ta vie, ça ne veut pas dire tout quitter.",
-      "mot_cle": "tout quitter"
+      "titre": "Sans tout quitter",
+      "mot_cle": "tout quitter",
+      "texte": "Remettre du toi dans ta vie, ce n'est pas tout plaquer.",
+      "encadre": {
+        "type": "À retenir",
+        "texte": "On ne change pas tout. On remet un peu de toi."
+      }
     },
     {
-      "texte": "Ça commence par une question :\nde quoi j'ai besoin, moi ?",
-      "mot_cle": "besoin"
+      "titre": "Une question",
+      "mot_cle": "question",
+      "texte": "Avant d'agir, demande-toi : de quoi j'ai besoin, moi ?",
+      "encadre": {
+        "type": "Essaie",
+        "texte": "Réponds en une phrase, sans te justifier."
+      }
     },
     {
-      "photo": "photos/pins-aube.jpg",
-      "photo_forme": "ronde",
-      "texte": "Puis un petit pas. Un seul.\nCette semaine.",
+      "titre": "Un petit pas",
       "mot_cle": "petit pas",
-      "sous_texte": "[Ton petit pas à toi, en exemple.]"
+      "texte": "Un seul, cette semaine. Le mien : [ton petit pas à toi].",
+      "encadre": {
+        "type": "À retenir",
+        "texte": "Un petit pas tenu vaut mieux qu'un grand plan repoussé à « plus tard »."
+      }
     },
     {
       "fond": "soleil",
-      "soleil": true,
+      "photo": "photos/pins-aube.jpg",
+      "photo_forme": "ronde",
       "texte": "Et toi, quelle version de toi te manque ?",
       "mot_cle": "version",
-      "sous_texte": "Enregistre-le pour le jour où tu l'oublies."
+      "sous_texte": "Enregistre-le pour le jour où tu t'oublies."
     }
   ]
 }

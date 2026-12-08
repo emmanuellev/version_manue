@@ -59,7 +59,11 @@ Les jours, les heures et le mix évoluent selon `references/ce-qui-marche.md`.
   - `communaute` : stories interactives, réponses aux commentaires et aux DM, rituels.
   - `veille` : analyser des comptes qui marchent et mettre à jour les références.
   - `bilan` : analyser mes statistiques et en tirer les leçons.
-- **Avant chaque création (post, carrousel, reel, story, légende), lis d'abord `references/strategie-instagram-version-manue.md` et `references/charte/charte-version-manue.md`.** Puis relis `references/ce-qui-marche.md`, `references/accroches.md` et le dernier fichier de `journal/`.
+- **Avant chaque création (post, carrousel, reel, story, légende), lis d'abord `references/strategie-instagram-version-manue.md` et `references/charte/charte-version-manue.md`.**
+  - Si la stratégie et ce fichier ne disent pas la même chose, ce fichier gagne (choix confirmés le 8/12/2026) :
+    - **Polices** : Cormorant Garamond italique et Nunito Sans, pas Fraunces ni Allura.
+    - **Visuel** : la charte soleil telle qu'on l'utilise (fonds pastel, mots surlignés en soleil, pastilles vieux rose).
+    - **Mes filles** : l'autorisation du 8/12/2026 (règle 3) vaut pour ces photos-là, visages compris. Pour toute autre photo, on suit la stratégie : de dos uniquement. Puis relis `references/ce-qui-marche.md`, `references/accroches.md` et le dernier fichier de `journal/`.
 - Range tout ce que tu produis dans `contenus/AAAA-MM-JJ-sujet/`.
 - Propose toujours 3 accroches au choix. Ne valide pas trop vite mes idées : si une accroche est faible, dis-le et propose mieux.
 - Quand je te corrige (ton, style, erreur), mets à jour ce fichier ou la compétence concernée pour que je n'aie pas à le répéter.
